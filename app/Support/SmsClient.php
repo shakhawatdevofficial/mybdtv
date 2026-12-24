@@ -63,13 +63,18 @@ class SmsClient
     {
         $answer = $this->request('GET', 'balance');
 
-        foreach ($answer['smsinfo']['balance_info'] ?? [] as $sender) {
+        $senders = $answer['smsinfo']['balance_info'] ?? [];
+
+        foreach ($senders as $sender) {
             if (Str::lower((string) ($sender['sender_id'] ?? '')) === Str::lower($this->setting->sid)) {
                 return (float) ($sender['sms_balance'] ?? 0);
             }
         }
 
-        throw new RuntimeException("GenNet accepted the token, but this account has no sender ID called \"{$this->setting->sid}\".");
+        $available = implode(', ', array_filter(array_column($senders, 'sender_id')));
+
+        throw new RuntimeException("GenNet accepted the token, but this account has no sender ID called \"{$this->setting->sid}\". "
+            .($available === '' ? 'Ask GenNet for your sender ID.' : "Use this instead: {$available}."));
     }
 
     /**

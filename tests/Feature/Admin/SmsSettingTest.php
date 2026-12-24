@@ -156,7 +156,7 @@ class SmsSettingTest extends TestCase
             && $request['api_token'] === 'test-sms-token');
 
         $setting->update(['sid' => 'Unknown']);
-        $this->post('/admin/sms-settings/balance')->assertSessionHas('error', fn (string $error): bool => str_contains($error, '"Unknown"'));
+        $this->post('/admin/sms-settings/balance')->assertSessionHas('error', fn (string $error): bool => str_contains($error, '"Unknown"') && str_contains($error, 'Use this instead: Other, MyBDTV.'));
     }
 
     public function test_customers_only_get_sms_while_it_is_active(): void
