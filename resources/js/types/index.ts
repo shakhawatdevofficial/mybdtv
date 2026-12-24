@@ -28,6 +28,38 @@ export interface RoleOption {
     label: string;
 }
 
+/** Matches App\Http\Resources\ChannelCategoryResource. */
+export interface ChannelCategoryData {
+    id: number;
+    name: string;
+    slug: string;
+    image_url: string | null;
+    is_active: boolean;
+    is_featured: boolean;
+    sort_order: number;
+    channels_count?: number;
+}
+
+/** Matches App\Http\Resources\ChannelResource. */
+export interface ChannelData {
+    id: number;
+    name: string;
+    slug: string;
+    logo_url: string | null;
+    category_id: number;
+    category_name?: string;
+    pricing: 'free' | 'paid';
+    pricing_label: string;
+    is_active: boolean;
+    is_featured: boolean;
+    sort_order: number;
+}
+
+export interface SelectOption {
+    value: string;
+    label: string;
+}
+
 export interface Paginated<Item> {
     data: Item[];
     meta: {

@@ -1,5 +1,5 @@
 import { usePage } from '@inertiajs/react';
-import { KeyRound, LayoutDashboard, type LucideIcon, Mail, MailCheck, Megaphone, Send, User, Users } from 'lucide-react';
+import { FolderOpen, KeyRound, LayoutDashboard, type LucideIcon, Mail, MailCheck, Megaphone, Send, Tv, User, Users } from 'lucide-react';
 import type { AuthUser, Role } from '@/types';
 
 interface NavItem {
@@ -16,6 +16,13 @@ interface NavSection {
 /** Links only one role can open. The server enforces access; this only decides what is shown. */
 const roleSections: Partial<Record<Role, NavSection[]>> = {
     admin: [
+        {
+            title: 'Channels',
+            items: [
+                { label: 'Channel Categories', href: '/admin/channel-categories', icon: FolderOpen },
+                { label: 'Channels', href: '/admin/channels', icon: Tv },
+            ],
+        },
         {
             title: 'Management',
             items: [
