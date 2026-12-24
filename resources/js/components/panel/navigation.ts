@@ -1,5 +1,5 @@
 import { usePage } from '@inertiajs/react';
-import { FolderOpen, KeyRound, LayoutDashboard, type LucideIcon, Mail, MailCheck, Megaphone, Send, Tv, User, Users } from 'lucide-react';
+import { CreditCard, FolderOpen, KeyRound, LayoutDashboard, type LucideIcon, Mail, MailCheck, Megaphone, MessageSquareText, Send, Tv, User, Users } from 'lucide-react';
 import type { AuthUser, Role } from '@/types';
 
 interface NavItem {
@@ -19,7 +19,7 @@ const roleSections: Partial<Record<Role, NavSection[]>> = {
         {
             title: 'Channels',
             items: [
-                { label: 'Channel Categories', href: '/admin/channel-categories', icon: FolderOpen },
+                { label: 'Categories', href: '/admin/channel-categories', icon: FolderOpen },
                 { label: 'Channels', href: '/admin/channels', icon: Tv },
             ],
         },
@@ -37,7 +37,14 @@ const roleSections: Partial<Record<Role, NavSection[]>> = {
                 { label: 'Campaigns', href: '/admin/campaigns', icon: Send },
             ],
         },
-        { title: 'Settings', items: [{ label: 'Mail Settings', href: '/admin/mail-settings', icon: Mail }] },
+        {
+            title: 'Settings',
+            items: [
+                { label: 'Payment Gateway', href: '/admin/payment-gateway', icon: CreditCard },
+                { label: 'Mail Settings', href: '/admin/mail-settings', icon: Mail },
+                { label: 'SMS Settings', href: '/admin/sms-settings', icon: MessageSquareText },
+            ],
+        },
     ],
 };
 

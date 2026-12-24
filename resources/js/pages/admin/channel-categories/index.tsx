@@ -1,9 +1,8 @@
 import { Link } from '@inertiajs/react';
-import { Plus } from 'lucide-react';
+import { ListActions } from '@/components/panel/list-actions';
 import { activeOptions, FilterSelect, SearchBox } from '@/components/panel/list-filters';
 import { ListFooter } from '@/components/panel/list-footer';
 import { RowActions } from '@/components/panel/row-actions';
-import { buttonClass } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Switch } from '@/components/ui/switch';
@@ -27,14 +26,9 @@ export default function ChannelCategoriesIndex({ categories, filters }: ChannelC
 
     return (
         <PanelLayout
-            title="Channel Categories"
+            title="Categories"
             description="Group channels, and choose which groups viewers see first."
-            action={
-                <Link href={`${URL}/create`} className={buttonClass()}>
-                    <Plus className="size-4" />
-                    Add category
-                </Link>
-            }
+            action={<ListActions url={URL} addLabel="Add category" />}
         >
             <Card>
                 <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:px-6">
