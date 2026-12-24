@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone, Send } from 'lucide-react';
 import { type FormEvent, type ReactNode, useState } from 'react';
 import { supportTopics } from '@/data/home';
+import { phoneInputProps } from '@/lib/phone';
 
 interface FieldProps {
     label: string;
@@ -44,7 +45,7 @@ function SupportForm() {
                     <input name="name" required autoComplete="name" placeholder="e.g. Tanvir Hasan" className={`${inputClass} bg-white/10`} />
                 </Field>
                 <Field label="Phone Number" isRequired>
-                    <input name="phone" type="tel" required autoComplete="tel" placeholder="e.g. 01712345678" className={`${inputClass} bg-white/10`} />
+                    <input name="phone" {...phoneInputProps} required className={`${inputClass} bg-white/10`} />
                 </Field>
                 <Field label="Email Address" isRequired>
                     <input name="email" type="email" required autoComplete="email" placeholder="e.g. name@example.com" className={`${inputClass} bg-white/10`} />

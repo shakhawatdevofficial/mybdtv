@@ -4,7 +4,7 @@ import type { RoleOption } from '@/types';
 
 export default function CreateUser({ roles }: { roles: RoleOption[] }) {
     return (
-        <PanelLayout title="Add user" description="The user can sign in straight away with this password.">
+        <PanelLayout title="Add user" description="An active user can sign in straight away with this password.">
             <UserForm roles={roles} />
         </PanelLayout>
     );

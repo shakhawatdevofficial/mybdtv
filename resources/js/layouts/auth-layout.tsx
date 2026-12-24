@@ -23,7 +23,7 @@ export function AuthLayout({ title, description, footer, children }: AuthLayoutP
                 </p>
             </div>
             <main className="flex flex-col items-center justify-center px-4 py-12 sm:px-8">
-                <div className="w-full max-w-md">
+                <div className="w-full max-w-md animate-fade-up">
                     <Link href="/" aria-label="MyBDTV home" className="inline-block">
                         <img src="/images/logo.svg" alt="MyBDTV" width={168} height={45} />
                     </Link>
@@ -38,4 +38,4 @@ export function AuthLayout({ title, description, footer, children }: AuthLayoutP
     );
 }
 
-export const authLinkClass = 'font-semibold text-emerald-700 hover:underline';
+export const authLinkClass = 'font-semibold text-accent-700 hover:underline';

@@ -15,7 +15,7 @@ export function Avatar({ name, photoUrl, className = 'size-9 text-sm' }: AvatarP
     return (
         <span
             aria-hidden="true"
-            className={`flex shrink-0 items-center justify-center rounded-full bg-emerald-100 font-semibold text-emerald-800 uppercase ${className}`}
+            className={`flex shrink-0 items-center justify-center rounded-full bg-accent-100 font-semibold text-accent-800 uppercase ${className}`}
         >
             {initials}
         </span>

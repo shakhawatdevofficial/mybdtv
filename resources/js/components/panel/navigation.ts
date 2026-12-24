@@ -1,0 +1,58 @@
+import { usePage } from '@inertiajs/react';
+import { KeyRound, LayoutDashboard, type LucideIcon, Mail, MailCheck, Megaphone, Send, User, Users } from 'lucide-react';
+import type { AuthUser, Role } from '@/types';
+
+interface NavItem {
+    label: string;
+    href: string;
+    icon: LucideIcon;
+}
+
+interface NavSection {
+    title: string;
+    items: NavItem[];
+}
+
+/** Links only one role can open. The server enforces access; this only decides what is shown. */
+const roleSections: Partial<Record<Role, NavSection[]>> = {
+    admin: [
+        {
+            title: 'Management',
+            items: [
+                { label: 'Users', href: '/admin/users', icon: Users },
+                { label: 'Announcements', href: '/admin/announcements', icon: Megaphone },
+            ],
+        },
+        {
+            title: 'Email marketing',
+            items: [
+                { label: 'Subscribers', href: '/admin/subscribers', icon: MailCheck },
+                { label: 'Campaigns', href: '/admin/campaigns', icon: Send },
+            ],
+        },
+        { title: 'Settings', items: [{ label: 'Mail Settings', href: '/admin/mail-settings', icon: Mail }] },
+    ],
+};
+
+const accountSection: NavSection = {
+    title: 'Account',
+    items: [
+        { label: 'My Profile', href: '/account/profile', icon: User },
+        { label: 'Change Password', href: '/account/password', icon: KeyRound },
+    ],
+};
+
+/** The menu of the user's panel. Each panel draws it in its own way. */
+export function useNavigation(user: AuthUser) {
+    const path = usePage().url.split('?')[0];
+    const sections: NavSection[] = [
+        { title: 'Overview', items: [{ label: 'Dashboard', href: user.dashboard_url, icon: LayoutDashboard }] },
+        ...(roleSections[user.role] ?? []),
+        accountSection,
+    ];
+
+    return sections.map((section) => ({
+        ...section,
+        items: section.items.map((item) => ({ ...item, isCurrent: path === item.href || path.startsWith(`${item.href}/`) })),
+    }));
+}

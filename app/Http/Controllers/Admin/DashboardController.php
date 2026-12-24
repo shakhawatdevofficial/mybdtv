@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
+use App\Models\MailSetting;
 use App\Models\User;
 use App\Support\UserCounts;
 use Illuminate\Http\Request;
@@ -19,6 +20,8 @@ class DashboardController extends Controller
 
         return Inertia::render('admin/dashboard', [
             'userCounts' => $userCounts->byRole(),
+            'newUsers' => $userCounts->newPerDay(),
+            'isMailConfigured' => MailSetting::query()->exists(),
             'roles' => UserRole::options(),
             'recentUsers' => UserResource::collection($recentUsers)->resolve($request),
         ]);

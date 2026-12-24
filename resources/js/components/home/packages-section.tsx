@@ -1,6 +1,7 @@
 import { ArrowRight, Banknote, Crown, Smartphone, Tv, User, Zap } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { type Plan, plans } from '@/data/home';
+import { phoneInputProps } from '@/lib/phone';
 
 function PlanCard({ plan }: { plan: Plan }) {
     const { icon: Icon, isPopular } = plan;
@@ -86,6 +87,7 @@ function QuickRecharge() {
                             type={type}
                             min={type === 'number' ? 1 : undefined}
                             required
+                            {...(type === 'tel' && phoneInputProps)}
                             placeholder={label}
                             className="h-[38px] w-full rounded-xl border border-slate-200 bg-slate-50 pr-3 pl-9 text-xs text-slate-900 placeholder:text-slate-500"
                         />

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Models\User;
 use App\Support\PhoneNumber;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
@@ -36,6 +37,7 @@ class LoginRequest extends FormRequest
 
     /**
      * Sign the user in, or fail with a message that does not reveal whether the account exists.
+     * Only someone who knows the password learns that the account is inactive.
      *
      * @throws ValidationException
      */
@@ -45,10 +47,18 @@ class LoginRequest extends FormRequest
 
         [$field, $value] = $this->identifier();
 
-        if (! Auth::attempt([$field => $value, 'password' => $this->validated('password')], $this->boolean('remember'))) {
+        $isInactive = false;
+        $mayEnter = function (User $user) use (&$isInactive): bool {
+            $isInactive = ! $user->is_active;
+
+            return $user->is_active;
+        };
+        $credentials = [$field => $value, 'password' => $this->validated('password')];
+
+        if (! Auth::attemptWhen($credentials, $mayEnter, $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
-            throw ValidationException::withMessages(['login' => __('auth.failed')]);
+            throw ValidationException::withMessages(['login' => $isInactive ? User::INACTIVE_MESSAGE : __('auth.failed')]);
         }
 
         RateLimiter::clear($this->throttleKey());

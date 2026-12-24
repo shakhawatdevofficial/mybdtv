@@ -1,5 +1,6 @@
 import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react';
 import { AppleIcon, FacebookIcon, GooglePlayIcon, InstagramIcon, LinkedinIcon, XIcon, YoutubeIcon } from '@/components/brand-icons';
+import { SubscribeForm } from '@/components/subscribe-form';
 import { PLAY_STORE_URL } from '@/data/home';
 
 const supportLinks = [
@@ -122,6 +123,8 @@ export function SiteFooter() {
                     />
                 </div>
             </div>
+
+            <SubscribeForm />
 
             <p className="border-t border-[#1d3a35] py-4 text-center text-xs leading-4 text-slate-300">
                 © 2026 MyBDtv. All Rights Reserved.

@@ -40,7 +40,7 @@ trait NormalizesContactDetails
     public function messages(): array
     {
         return [
-            'phone.regex' => 'Enter a valid Bangladeshi mobile number, for example 01712345678.',
+            'phone.regex' => 'Enter an 11-digit Bangladeshi mobile number, for example 01712345678.',
         ];
     }
 }

@@ -3,13 +3,15 @@ import { type ChangeEvent, type SyntheticEvent, useState } from 'react';
 import { Avatar } from '@/components/ui/avatar';
 import { Button, buttonClass } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Input, PhoneInput } from '@/components/ui/input';
 import { PanelLayout } from '@/layouts/panel-layout';
 import type { UserData } from '@/types';
 
 function PhotoCard({ account }: { account: UserData }) {
     const [isUploading, setIsUploading] = useState(false);
     const [error, setError] = useState<string>();
+    const [isConfirmingRemoval, setIsConfirmingRemoval] = useState(false);
 
     const options = {
         preserveScroll: true,
@@ -37,7 +39,7 @@ function PhotoCard({ account }: { account: UserData }) {
                 <div>
                     <div className="flex flex-wrap gap-3">
                         <label
-                            className={`${buttonClass('secondary')} cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-emerald-500 ${isUploading ? 'pointer-events-none opacity-60' : ''}`}
+                            className={`${buttonClass('secondary')} cursor-pointer has-focus-visible:outline-2 has-focus-visible:outline-accent-500 ${isUploading ? 'pointer-events-none opacity-60' : ''}`}
                         >
                             {isUploading ? 'Saving…' : 'Choose photo'}
                             <input
@@ -53,7 +55,7 @@ function PhotoCard({ account }: { account: UserData }) {
                                 type="button"
                                 variant="secondary"
                                 disabled={isUploading}
-                                onClick={() => router.delete('/account/photo', options)}
+                                onClick={() => setIsConfirmingRemoval(true)}
                             >
                                 Remove
                             </Button>
@@ -64,6 +66,17 @@ function PhotoCard({ account }: { account: UserData }) {
                     </p>
                 </div>
             </div>
+            <ConfirmDialog
+                isOpen={isConfirmingRemoval}
+                title="Remove your photo?"
+                description="Your initials will be shown instead. You can upload a new photo at any time."
+                confirmLabel="Remove photo"
+                isProcessing={isUploading}
+                onConfirm={() =>
+                    router.delete('/account/photo', { ...options, onSuccess: () => setIsConfirmingRemoval(false) })
+                }
+                onClose={() => setIsConfirmingRemoval(false)}
+            />
         </Card>
     );
 }
@@ -103,10 +116,8 @@ function DetailsCard({ account }: { account: UserData }) {
                         onChange={(event) => setData('email', event.target.value)}
                         error={errors.email}
                     />
-                    <Input
+                    <PhoneInput
                         label="Phone number"
-                        type="tel"
-                        autoComplete="tel"
                         required
                         value={data.phone}
                         onChange={(event) => setData('phone', event.target.value)}

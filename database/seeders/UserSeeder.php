@@ -27,6 +27,7 @@ class UserSeeder extends Seeder
                 'phone' => '0170000000'.($index + 1),
                 'password' => 'password',
                 'role' => $role,
+                'is_active' => true,
                 'email_verified_at' => now(),
             ])->save();
         }

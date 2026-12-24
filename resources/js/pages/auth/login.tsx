@@ -31,7 +31,7 @@ export default function Login() {
                         />
                         <div className="flex items-center justify-between text-sm">
                             <label className="flex items-center gap-2 text-slate-700">
-                                <input type="checkbox" name="remember" value="1" className="size-4 accent-emerald-600" />
+                                <input type="checkbox" name="remember" value="1" className="size-4 accent-accent-600" />
                                 Remember me
                             </label>
                             <Link href="/forgot-password" className={authLinkClass}>

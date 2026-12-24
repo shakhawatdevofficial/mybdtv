@@ -3,7 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
-use Illuminate\Auth\Notifications\ResetPassword;
+use App\Notifications\ResetPasswordLink;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -26,7 +26,7 @@ class PasswordResetTest extends TestCase
         $this->assertNotNull($knownMessage);
         $this->assertSame($knownMessage, session('success'));
         $this->assertSame($known->getStatusCode(), $unknown->getStatusCode());
-        Notification::assertSentTo($user, ResetPassword::class);
+        Notification::assertSentTo($user, ResetPasswordLink::class);
         Notification::assertCount(1);
     }
 

@@ -10,7 +10,7 @@ interface CardProps {
 
 export function Card({ title, description, action, className = '', children }: CardProps) {
     return (
-        <section className={`rounded-2xl border border-slate-200 bg-white ${className}`}>
+        <section className={`rounded-2xl border border-slate-200/80 bg-white ${className}`}>
             {title && (
                 <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 sm:px-6">
                     <div>

@@ -12,7 +12,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class UserResource extends JsonResource
 {
     /** Columns this resource needs. */
-    public const array COLUMNS = ['id', 'name', 'email', 'phone', 'role', 'photo', 'created_at'];
+    public const array COLUMNS = ['id', 'name', 'email', 'phone', 'role', 'is_active', 'photo', 'created_at'];
 
     /**
      * @return array<string, mixed>
@@ -26,6 +26,7 @@ class UserResource extends JsonResource
             'phone' => $this->phone,
             'role' => $this->role->value,
             'role_label' => $this->role->label(),
+            'is_active' => $this->is_active,
             'photo_url' => $this->photoUrl(),
             'joined_at' => $this->created_at?->format('d M Y'),
         ];

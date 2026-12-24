@@ -1,7 +1,7 @@
 import { Form, Link } from '@inertiajs/react';
 import { Button, buttonClass } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Input, Select } from '@/components/ui/input';
+import { Input, PhoneInput, Select } from '@/components/ui/input';
 import type { RoleOption, UserData } from '@/types';
 
 interface UserFormProps {
@@ -23,13 +23,21 @@ export function UserForm({ user, roles }: UserFormProps) {
                         <div className="grid gap-5 sm:grid-cols-2">
                             <Input label="Full name" name="name" defaultValue={user?.name} required error={errors.name} />
                             <Select label="Role" name="role" defaultValue={user?.role ?? 'user'} options={roles} error={errors.role} />
+                            <Select
+                                label="Status"
+                                name="is_active"
+                                defaultValue={(user?.is_active ?? true) ? '1' : '0'}
+                                options={[
+                                    { value: '1', label: 'Active' },
+                                    { value: '0', label: 'Inactive' },
+                                ]}
+                                error={errors.is_active}
+                            />
                             <Input label="Email" name="email" type="email" defaultValue={user?.email} required error={errors.email} />
-                            <Input
+                            <PhoneInput
                                 label="Phone number"
                                 name="phone"
-                                type="tel"
                                 defaultValue={user?.phone}
-                                placeholder="01712345678"
                                 required
                                 error={errors.phone}
                             />
@@ -51,7 +59,7 @@ export function UserForm({ user, roles }: UserFormProps) {
                             />
                         </div>
                         {user && (
-                            <p className="mt-5 text-sm text-slate-500">Changing the role or password signs this user out everywhere.</p>
+                            <p className="mt-5 text-sm text-slate-500">Only active users can sign in. Changing the role, status or password signs this user out everywhere.</p>
                         )}
                         <div className="mt-6 flex gap-3">
                             <Button disabled={processing}>{processing ? 'Saving…' : user ? 'Save changes' : 'Create user'}</Button>

@@ -16,7 +16,7 @@ export default function Home() {
         <>
             <Head title="Live TV, Sports & Entertainment" />
             <SiteHeader />
-            <main>
+            <main className="reveal-sections">
                 <HeroSection />
                 <LiveChannelsSection />
                 <SportsEventsSection />

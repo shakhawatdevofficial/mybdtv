@@ -18,6 +18,7 @@ export interface UserData {
     phone: string;
     role: Role;
     role_label: string;
+    is_active: boolean;
     photo_url: string | null;
     joined_at: string | null;
 }
@@ -37,4 +38,15 @@ export interface Paginated<Item> {
         total: number;
         links: { url: string | null; label: string; active: boolean }[];
     };
+}
+
+/** Matches App\Http\Resources\NotificationResource. */
+export interface NotificationData {
+    id: string;
+    kind: 'announcement' | 'account' | 'new-user' | 'security';
+    title: string;
+    body: string;
+    is_read: boolean;
+    sent_at: string;
+    sent_ago: string;
 }

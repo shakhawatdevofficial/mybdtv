@@ -11,6 +11,86 @@
     --color-green-500: #22c55e;
     --color-green-600: #16a34a;
     --color-green-700: #15803d;
+    --color-accent-50: #ecfdf5;
+    --color-accent-100: #d0fae5;
+    --color-accent-300: #5ee9b5;
+    --color-accent-500: #00bc7d;
+    --color-accent-600: #009966;
+    --color-accent-700: #007a55;
+    --color-accent-800: #006045;
+    --animate-fade-up: fade-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-pop: pop 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-grow: grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    @keyframes fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+    }
+
+    @keyframes pop {
+        from {
+            opacity: 0;
+            transform: translateY(-6px) scale(0.97);
+        }
+    }
+
+    @keyframes grow {
+        from {
+            transform: scaleY(0);
+        }
+    }
+}
+
+/* Every panel has its own accent colour and corner shape. Admin and the public pages use the defaults. */
+[data-panel='admin'] {
+    --radius-md: 0.25rem;
+    --radius-lg: 0.25rem;
+    --radius-xl: 0.3125rem;
+    --radius-2xl: 0.375rem;
+
+    /* A smaller base unit makes every size and gap in the admin panel denser. Touch screens keep the full size. */
+    @media (width >= 64rem) {
+        --spacing: 0.21rem;
+        --text-sm: 0.8125rem;
+        --text-2xl: 1.25rem;
+    }
+}
+
+[data-panel='reseller'] {
+    --color-accent-50: #fff7ed;
+    --color-accent-100: #ffedd4;
+    --color-accent-300: #ffb86a;
+    --color-accent-500: #ff6900;
+    --color-accent-600: #ca3500;
+    --color-accent-700: #9f2d00;
+    --color-accent-800: #7e2a0c;
+}
+
+[data-panel='isp'] {
+    --color-accent-50: #eff6ff;
+    --color-accent-100: #dbeafe;
+    --color-accent-300: #8ec5ff;
+    --color-accent-500: #2b7fff;
+    --color-accent-600: #155dfc;
+    --color-accent-700: #1447e6;
+    --color-accent-800: #193cb8;
+    --radius-lg: 0.25rem;
+    --radius-xl: 0.25rem;
+    --radius-2xl: 0.375rem;
+}
+
+[data-panel='user'] {
+    --color-accent-50: #f5f3ff;
+    --color-accent-100: #ede9fe;
+    --color-accent-300: #c4b4ff;
+    --color-accent-500: #8e51ff;
+    --color-accent-600: #7f22fe;
+    --color-accent-700: #7008e7;
+    --color-accent-800: #5d0ec0;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
 }
 
 @layer base {
@@ -24,13 +104,34 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--color-emerald-500);
+        outline: 2px solid var(--color-accent-500);
         outline-offset: 2px;
     }
 
     @media (prefers-reduced-motion: reduce) {
         html {
             scroll-behavior: auto;
+        }
+
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            animation-delay: 0s !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* Home page sections fade in while scrolling. Browsers without scroll timelines simply show them. */
+@layer components {
+    @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+            .reveal-sections > section:not(:first-child) > div {
+                animation: fade-up linear both;
+                animation-timeline: view();
+                animation-range: entry 0% entry 35%;
+            }
         }
     }
 }

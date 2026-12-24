@@ -8,5 +8,5 @@ const colors: Record<Role, string> = {
 };
 
 export function RoleBadge({ role, label }: { role: Role; label: string }) {
-    return <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${colors[role]}`}>{label}</span>;
+    return <span className={`inline-flex rounded-md px-2 py-0.5 text-xs font-medium ${colors[role]}`}>{label}</span>;
 }

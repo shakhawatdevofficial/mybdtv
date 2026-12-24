@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\CheckRole;
+use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
@@ -20,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
             __DIR__.'/../routes/reseller.php',
             __DIR__.'/../routes/isp.php',
             __DIR__.'/../routes/user.php',
+            __DIR__.'/../routes/subscription.php',
         ],
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
@@ -28,7 +30,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustHosts();
         $middleware->append(SecurityHeaders::class);
         $middleware->authenticateSessions();
+        // Mail apps post here without a session. The link itself is signed.
+        $middleware->validateCsrfTokens(except: ['unsubscribe']);
         $middleware->web(append: [
+            EnsureUserIsActive::class,
             HandleInertiaRequests::class,
         ]);
         $middleware->alias(['role' => CheckRole::class]);

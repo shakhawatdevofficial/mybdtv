@@ -1,6 +1,6 @@
 import { Form, Link } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Input, PhoneInput } from '@/components/ui/input';
 import { AuthLayout, authLinkClass } from '@/layouts/auth-layout';
 
 export default function Register() {
@@ -22,15 +22,7 @@ export default function Register() {
                     <>
                         <Input label="Full name" name="name" autoComplete="name" required autoFocus error={errors.name} />
                         <Input label="Email" name="email" type="email" autoComplete="email" required error={errors.email} />
-                        <Input
-                            label="Phone number"
-                            name="phone"
-                            type="tel"
-                            autoComplete="tel"
-                            placeholder="01712345678"
-                            required
-                            error={errors.phone}
-                        />
+                        <PhoneInput label="Phone number" name="phone" required error={errors.phone} />
                         <Input
                             label="Password"
                             name="password"

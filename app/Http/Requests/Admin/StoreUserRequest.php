@@ -20,6 +20,7 @@ class StoreUserRequest extends FormRequest
         return [
             ...$this->contactRules(),
             'role' => ['required', Rule::enum(UserRole::class)],
+            'is_active' => ['required', 'boolean'],
             'password' => ['required', 'string', 'confirmed', Password::defaults()],
         ];
     }

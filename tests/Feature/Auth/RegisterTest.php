@@ -35,6 +35,7 @@ class RegisterTest extends TestCase
 
         $user = User::query()->sole();
         $this->assertAuthenticatedAs($user);
+        $this->assertTrue($user->fresh()->is_active);
         $this->assertSame('new@example.com', $user->email);
         $this->assertSame('01812345678', $user->phone);
         $this->assertNotSame('secret123', $user->password);
@@ -56,6 +57,11 @@ class RegisterTest extends TestCase
             'email already used' => [['email' => 'TAKEN@example.com'], 'email'],
             'phone already used in another format' => [['phone' => '+880 1912-345678'], 'phone'],
             'landline number' => [['phone' => '0212345678'], 'phone'],
+            'foreign number' => [['phone' => '+14155552671'], 'phone'],
+            'Indian number' => [['phone' => '+919812345678'], 'phone'],
+            'ten digits' => [['phone' => '0181234567'], 'phone'],
+            'twelve digits' => [['phone' => '018123456789'], 'phone'],
+            'operator code that does not exist' => [['phone' => '01212345678'], 'phone'],
             'phone as a list' => [['phone' => ['01812345678']], 'phone'],
             'short password' => [['password' => 'abc123', 'password_confirmation' => 'abc123'], 'password'],
             'password without a number' => [['password' => 'onlyletters', 'password_confirmation' => 'onlyletters'], 'password'],

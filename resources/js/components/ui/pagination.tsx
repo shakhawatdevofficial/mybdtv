@@ -20,7 +20,7 @@ export function Pagination({ meta }: { meta: Paginated<unknown>['meta'] }) {
             {meta.links.map((link, index) => {
                 const label = linkLabel(link.label, index, meta.links.length);
                 const className = `flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium ${
-                    link.active ? 'bg-emerald-600 text-white' : 'text-slate-600'
+                    link.active ? 'bg-accent-600 text-white' : 'text-slate-600'
                 }`;
 
                 return link.url ? (

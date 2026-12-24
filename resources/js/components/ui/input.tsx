@@ -1,8 +1,9 @@
 import { Eye, EyeOff } from 'lucide-react';
-import { type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, useId, useState } from 'react';
+import { type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes, useId, useState } from 'react';
+import { phoneInputProps } from '@/lib/phone';
 
 const controlClass =
-    'h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 disabled:bg-slate-100';
+    'h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition-[border-color,box-shadow] duration-200 hover:border-slate-400 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 focus:outline-none disabled:bg-slate-100';
 
 function borderClass(error?: string) {
     return error ? 'border-red-400' : 'border-slate-300';
@@ -24,7 +25,7 @@ function Field({ id, label, error, hint, children }: FieldProps) {
             </label>
             {children}
             {error ? (
-                <p id={`${id}-note`} role="alert" className="mt-1.5 text-sm text-red-600">
+                <p id={`${id}-note`} role="alert" className="mt-1.5 animate-fade-up text-sm text-red-600">
                     {error}
                 </p>
             ) : (
@@ -75,6 +76,20 @@ export function Input({ label, error, hint, type = 'text', ...props }: InputProp
     );
 }
 
+/** Accepts only an 11-digit Bangladeshi mobile number. The server checks it again. */
+export function PhoneInput({ onChange, ...props }: InputProps) {
+    return (
+        <Input
+            {...phoneInputProps}
+            {...props}
+            onChange={(event) => {
+                phoneInputProps.onChange(event);
+                onChange?.(event);
+            }}
+        />
+    );
+}
+
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
     label: string;
     error?: string;
@@ -93,6 +108,27 @@ export function Select({ label, error, options, ...props }: SelectProps) {
                     </option>
                 ))}
             </select>
+        </Field>
+    );
+}
+
+interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+    label: string;
+    error?: string;
+}
+
+export function Textarea({ label, error, ...props }: TextareaProps) {
+    const id = useId();
+
+    return (
+        <Field id={id} label={label} error={error}>
+            <textarea
+                id={id}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? `${id}-note` : undefined}
+                className={`${controlClass} h-auto py-2.5 ${borderClass(error)}`}
+                {...props}
+            />
         </Field>
     );
 }

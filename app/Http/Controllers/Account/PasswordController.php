@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Account;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Account\UpdatePasswordRequest;
+use App\Notifications\SignInDetailsChanged;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
@@ -26,6 +27,7 @@ class PasswordController extends Controller
         $request->user()->update(['password' => $password]);
         Auth::logoutOtherDevices($password);
         $request->session()->regenerate();
+        $request->user()->notify(new SignInDetailsChanged('Your password was changed.'));
 
         return back()->with('success', 'Your password has been changed. Other devices have been signed out.');
     }

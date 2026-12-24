@@ -28,6 +28,7 @@ class UpdateUserRequest extends FormRequest
         return [
             ...$this->contactRules($this->route('user')->id),
             'role' => ['required', Rule::enum(UserRole::class)],
+            'is_active' => ['required', 'boolean'],
             'password' => ['nullable', 'string', 'confirmed', Password::defaults()],
         ];
     }

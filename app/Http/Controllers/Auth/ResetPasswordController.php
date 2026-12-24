@@ -6,6 +6,7 @@ use App\Actions\EndUserSessions;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Models\User;
+use App\Notifications\SignInDetailsChanged;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -35,6 +36,7 @@ class ResetPasswordController extends Controller
             $endUserSessions->handle($user);
 
             event(new PasswordReset($user));
+            $user->notify(new SignInDetailsChanged('Your password was reset with an email link.'));
         });
 
         if ($status !== Password::PasswordReset) {
