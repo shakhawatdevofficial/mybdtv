@@ -4,10 +4,12 @@ import { NotificationBell } from '@/components/panel/notification-bell';
 import { PageHeading } from '@/components/panel/page-heading';
 import { UserMenu } from '@/components/panel/user-menu';
 import type { PanelProps } from '@/layouts/panel-layout';
+import { useKeptScroll } from '@/lib/use-kept-scroll';
 
 /** Navy top bar with tabs and square corners, using the full width for content. */
 export function IspPanel({ user, heading, description, action, children }: PanelProps) {
     const items = useNavigation(user).flatMap((section) => section.items);
+    const keptScroll = useKeptScroll<HTMLUListElement>();
 
     return (
         <div className="min-h-screen bg-slate-100">
@@ -28,7 +30,7 @@ export function IspPanel({ user, heading, description, action, children }: Panel
                     </div>
                 </div>
                 <nav aria-label="Panel" className="border-t border-white/10">
-                    <ul className="no-scrollbar mx-auto flex max-w-7xl overflow-x-auto px-1 sm:px-3">
+                    <ul {...keptScroll} className="no-scrollbar mx-auto flex max-w-7xl overflow-x-auto px-1 sm:px-3">
                         {items.map(({ label, href, icon: Icon, isCurrent }) => (
                             <li key={href} className="shrink-0">
                                 <Link

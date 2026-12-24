@@ -1,0 +1,3718 @@
+[
+    {
+        "name": "Bangla",
+        "image": "bangla.webp",
+        "is_featured": true,
+        "channels": [
+            {
+                "name": "Boishakhi TV",
+                "logo": "boishakhi-tv.webp",
+                "stream_url": "https://boishakhi.sonarbanglatv.com/boishakhi/boishakhitv/index.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "Madani Channel Bangla",
+                "logo": "madani-channel-bangla.webp",
+                "stream_url": "https://streaming.madanichannel.tv/static/streaming-playlists/hls/d3e49b76-ac06-4689-a641-9200445b647f/master.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "ABP Ananda",
+                "logo": "abp-ananda.webp",
+                "stream_url": "https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ananda-livetv/master.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "News18 Bangla",
+                "logo": "news18-bangla.webp",
+                "stream_url": "https://amg01448-samsungin-news18bangla-samsungin-ad-qy.amagi.tv/playlist/amg01448-samsungin-news18bangla-samsungin/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TV9 Bangla",
+                "logo": "tv9-bangla.webp",
+                "stream_url": "https://amg01106-amg01106c1-amgplt0747.playout.now3.amagi.tv/amg01106c1/hls.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "Kolkata TV",
+                "logo": "kolkata-tv.webp",
+                "stream_url": "https://cdn.ottlive.co.in/kolkatatv/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Bangla",
+                "logo": "dd-bangla.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7ff57cc9046b4c188b51a0d506f36e7f/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "R Plus",
+                "logo": "r-plus.webp",
+                "stream_url": "https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e5dcc9dc-3a33-4b19-a361-5a5b3aa022f7/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Enterr 10 Bangla",
+                "logo": "enterr-10-bangla.webp",
+                "stream_url": "https://amg01448-samsungin-enterr10bangla-samsungin-ad-gg.amagi.tv/playlist/amg01448-samsungin-enterr10bangla-samsungin/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Ananda Barta",
+                "logo": "ananda-barta.webp",
+                "stream_url": "https://account19.livebox.co.in/Anandabarta2hls/live.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Azan TV",
+                "logo": "azan-tv.webp",
+                "stream_url": "https://dbcanada.sonarbanglatv.com/azantv/atv/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Bangla Jago",
+                "logo": "bangla-jago.webp",
+                "stream_url": "https://banglajagotv.livebox.co.in/banglajagohls/24x7.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Tripura",
+                "logo": "dd-tripura.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/52b998e9510d41c29ad2ceca8ea3d849/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DesheBideshe TV",
+                "logo": "deshebideshe-tv.webp",
+                "stream_url": "https://dbcanada.sonarbanglatv.com/deshebideshe/dbtv/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Deshi TV",
+                "logo": "deshi-tv.webp",
+                "stream_url": "https://deshitv.deshitv24.net/live/myStream/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Doyel TV",
+                "logo": "doyel-tv.webp",
+                "stream_url": "https://3d46w.doyeltv.com/memfs/aa3aa6f7-ec12-41a2-8183-a891e157bbf8.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Headlines Tripura",
+                "logo": "headlines-tripura.webp",
+                "stream_url": "https://distro.ottlive.co.in/headlinestripura/headlinestripura/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "High News",
+                "logo": "high-news.webp",
+                "stream_url": "https://highmedia.livebox.co.in/HIGHNEWShls/LIVE.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "KTV Bangla",
+                "logo": "ktv-bangla.webp",
+                "stream_url": "https://stream.ottlive.co.in/ktvbangla/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Onkar News",
+                "logo": "onkar-news.webp",
+                "stream_url": "https://stream.ottlive.co.in/onkarnews/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "R Plus Gold",
+                "logo": "r-plus-gold.webp",
+                "stream_url": "https://stream.ottlive.co.in/rplusgold/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Sristi TV",
+                "logo": "sristi-tv.webp",
+                "stream_url": "https://stream.ottlive.co.in/sristitv/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Tara TV",
+                "logo": "tara-tv.webp",
+                "stream_url": "https://stream.ottlive.co.in/taratv/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "U Bangla",
+                "logo": "u-bangla.webp",
+                "stream_url": "https://stream.ottlive.co.in/ubangla/index.m3u8",
+                "is_featured": false
+            }
+        ]
+    },
+    {
+        "name": "News",
+        "image": "news.webp",
+        "is_featured": true,
+        "channels": [
+            {
+                "name": "Al Jazeera English",
+                "logo": "al-jazeera-english.webp",
+                "stream_url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "DW English",
+                "logo": "dw-english.webp",
+                "stream_url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "France 24 English",
+                "logo": "france-24-english.webp",
+                "stream_url": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TRT World",
+                "logo": "trt-world.webp",
+                "stream_url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "CNA",
+                "logo": "cna.webp",
+                "stream_url": "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Euronews English",
+                "logo": "euronews-english.webp",
+                "stream_url": "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NHK World Japan",
+                "logo": "nhk-world-japan.webp",
+                "stream_url": "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "WION",
+                "logo": "wion.webp",
+                "stream_url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NDTV",
+                "logo": "ndtv.webp",
+                "stream_url": "https://web-ndtv24x7-uk.akamaized.net/hls/live/2109290/ndtv24x7uk/master.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "India Today",
+                "logo": "india-today.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/d4435039c7d1433d9b9d0b6cdc9dd4ff/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Aaj Tak",
+                "logo": "aaj-tak.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/7b044d82f0bc462b8be3e2dec0bf2bd2/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ABP News",
+                "logo": "abp-news.webp",
+                "stream_url": "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ABC News Australia",
+                "logo": "abc-news-australia.webp",
+                "stream_url": "https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "CBS News 24/7",
+                "logo": "cbs-news-24-7.webp",
+                "stream_url": "https://cbsn-us-vtt.cbsnstream.cbsnews.com/out/v1/ef868690d34144509eda696884bf1619/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NBC News NOW",
+                "logo": "nbc-news-now.webp",
+                "stream_url": "https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001",
+                "is_featured": false
+            },
+            {
+                "name": "Reuters TV",
+                "logo": "reuters-tv.webp",
+                "stream_url": "https://amg00453-reuters-amg00453c1-rakuten-uk-2110.playouts.now.amagi.tv/playlist/amg00453-reuters-reuters-rakutenuk/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "CGTN",
+                "logo": "cgtn.webp",
+                "stream_url": "https://english-livebkali.cgtn.com/live/encgtn.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Arirang TV",
+                "logo": "arirang-tv.webp",
+                "stream_url": "https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Aaj Ki Khabar",
+                "logo": "aaj-ki-khabar.webp",
+                "stream_url": "https://stream.ottlive.co.in/aajkikhabar/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Abante TV",
+                "logo": "abante-tv.webp",
+                "stream_url": "https://amg19223-amg19223c12-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c12-amgplt0352/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ABC News Live",
+                "logo": "abc-news-live.webp",
+                "stream_url": "https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ABP Ganga",
+                "logo": "abp-ganga.webp",
+                "stream_url": "https://d2l4ar6y3mrs4k.cloudfront.net/live-streaming/ganga-livetv/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "AccuWeather NOW",
+                "logo": "accuweather-now.webp",
+                "stream_url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00684-accuweather-accuweather-plex/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ACN TV",
+                "logo": "acn-tv.webp",
+                "stream_url": "https://cdn.acnlive.net/LiveApp/streams/hold_the_line.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Afghanistan International",
+                "logo": "afghanistan-international.webp",
+                "stream_url": "https://hls.afintl.com/hls/stream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Africanews English",
+                "logo": "africanews-english.webp",
+                "stream_url": "https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Al Arabiya",
+                "logo": "al-arabiya.webp",
+                "stream_url": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Al Araby TV",
+                "logo": "al-araby-tv.webp",
+                "stream_url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=5616",
+                "is_featured": false
+            },
+            {
+                "name": "Al Araby TV 2",
+                "logo": "al-araby-tv-2.webp",
+                "stream_url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=5617",
+                "is_featured": false
+            },
+            {
+                "name": "Al Jazeera Mubasher",
+                "logo": "al-jazeera-mubasher.webp",
+                "stream_url": "https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Al Jazeera Mubasher 2",
+                "logo": "al-jazeera-mubasher-2.webp",
+                "stream_url": "https://live-hls-apps-ajm2-fa.getaj.net/AJM2/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Al Jazeera Mubasher 24",
+                "logo": "al-jazeera-mubasher-24.webp",
+                "stream_url": "https://live-hls-apps-ajm24-fa.getaj.net/AJM24/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Al Najah News",
+                "logo": "al-najah-news.webp",
+                "stream_url": "https://streaming.najah.edu:8443/hls/AlNajah.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Al Yaum TV",
+                "logo": "al-yaum-tv.webp",
+                "stream_url": "https://hlspackager.akamaized.net/live/DB/ALYAUM_TV/HLS/ALYAUM_TV.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ANB News",
+                "logo": "anb-news.webp",
+                "stream_url": "https://stream.ottlive.co.in/anb/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "APN",
+                "logo": "apn.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/apnnews/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Argus News",
+                "logo": "argus-news.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/argusnews/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Asian News",
+                "logo": "asian-news.webp",
+                "stream_url": "https://stream.ottlive.co.in/asiannews/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Bansal News",
+                "logo": "bansal-news.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f8d92312b9a4783bbd706cf7ed86085/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Bharat Samachar",
+                "logo": "bharat-samachar.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/bharatsamachar/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Bharat24",
+                "logo": "bharat24.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/2774c390ad884e06a7b0257c8489e23d/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "BSTV",
+                "logo": "bstv.webp",
+                "stream_url": "https://zkpywwqbybeg-hls-live.5centscdn.com/bstv/d0dbe915091d400bd8ee7f27f0791303.sdp/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "CGTN Arabic",
+                "logo": "cgtn-arabic.webp",
+                "stream_url": "https://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "CityNews Calgary",
+                "logo": "citynews-calgary.webp",
+                "stream_url": "https://citynewsregional.akamaized.net/hls/live/1024053/Regional_Live_8/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "CityNews Edmonton",
+                "logo": "citynews-edmonton.webp",
+                "stream_url": "https://citynewsregional.akamaized.net/hls/live/1024053/Regional_Live_8/Video-2Mbps.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "CityNews Toronto",
+                "logo": "citynews-toronto.webp",
+                "stream_url": "https://citynewsregional.akamaized.net/hls/live/1024052/Regional_Live_7/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "CityNews Vancouver",
+                "logo": "citynews-vancouver.webp",
+                "stream_url": "https://citynewsregional.akamaized.net/hls/live/1024054/Regional_Live_9/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Dabanga TV",
+                "logo": "dabanga-tv.webp",
+                "stream_url": "https://hls.dabangasudan.org/hls/stream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD India",
+                "logo": "dd-india.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/ceda14583477426aa162a65392d8ea07/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Mizoram",
+                "logo": "dd-mizoram.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/eea48c6b61074052a2fa8532ff795ff1/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD News",
+                "logo": "dd-news.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/0811cd8c37ca4c409d5385a6cd2fa18b/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Diya TV",
+                "logo": "diya-tv.webp",
+                "stream_url": "https://stream.diyatvinc.com/diya.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DNN",
+                "logo": "dnn.webp",
+                "stream_url": "https://stream.ottlive.co.in/dnnnews/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "EAC News TV",
+                "logo": "eac-news-tv.webp",
+                "stream_url": "https://live.eac-news.com/LiveApp/streams/eacnews.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Elyssa TV",
+                "logo": "elyssa-tv.webp",
+                "stream_url": "https://tv.elyssatv.com/live/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Fox Weather",
+                "logo": "fox-weather.webp",
+                "stream_url": "https://247wlive.foxweather.com/stream/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Galaxy TV",
+                "logo": "galaxy-tv.webp",
+                "stream_url": "https://www.galaxytvonline.com/hls/flip/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "GB News",
+                "logo": "gb-news.webp",
+                "stream_url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-gbnewsnz-samsungnz/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Good News Today",
+                "logo": "good-news-today.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/75f3183e143240a29fbddd502a6a3f8d/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Hindi Khabar",
+                "logo": "hindi-khabar.webp",
+                "stream_url": "https://livingindiaottlive.akamaized.net/hindikhabar/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Hornbill TV",
+                "logo": "hornbill-tv.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/hornbilltv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "I News",
+                "logo": "i-news.webp",
+                "stream_url": "https://live.i-news.tv/hls/stream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "IBC 24",
+                "logo": "ibc-24.webp",
+                "stream_url": "https://ott-prasar.ibc24.in/livestream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "IN 24 News",
+                "logo": "in-24-news.webp",
+                "stream_url": "https://stream.ottlive.co.in/in24news/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "India Daily Live",
+                "logo": "india-daily-live.webp",
+                "stream_url": "https://indiadaily.ottlive.co.in/indiadailylive/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "India TV",
+                "logo": "india-tv.webp",
+                "stream_url": "https://pl-indiatvnews.akamaized.net/out/v1/db79179b608641ceaa5a4d0dd0dca8da/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "India TV Speed News",
+                "logo": "india-tv-speed-news.webp",
+                "stream_url": "https://cc-lyf4c0hwzg5dd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lyf4c0hwzg5dd/v1/vglive-sk-479089/main.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "India Voice",
+                "logo": "india-voice.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/indiavoice/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "INH 24x7",
+                "logo": "inh-24x7.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/inh24x7/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Jan TV",
+                "logo": "jan-tv.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/jantv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Jantantra TV",
+                "logo": "jantantra-tv.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/jantantratv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Kadak",
+                "logo": "kadak.webp",
+                "stream_url": "https://n18syndication.akamaized.net/bpk-tv/Kadak_NW18_MOB/output01/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Kashish News",
+                "logo": "kashish-news.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/kashishnews/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Khabrain Abhi Tak",
+                "logo": "khabrain-abhi-tak.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/khabreinabhitak/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Kurdsat News",
+                "logo": "kurdsat-news.webp",
+                "stream_url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Live Times",
+                "logo": "live-times.webp",
+                "stream_url": "https://stream.ottlive.co.in/livetimetv/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Lokmat Bharat",
+                "logo": "lokmat-bharat.webp",
+                "stream_url": "https://stream.ottlive.co.in/lokmatbharat/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Media9",
+                "logo": "media9.webp",
+                "stream_url": "https://media9news.akamaized.net/media9/hls/media9tv.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Munsif TV",
+                "logo": "munsif-tv.webp",
+                "stream_url": "https://stream.ottlive.co.in/munsiftv/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NDTV India",
+                "logo": "ndtv-india.webp",
+                "stream_url": "https://backupndtvindiaelemarchana.akamaized.net/hls/live/2004134/ndtvindia/master_1.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NDTV Madhya Pradesh Chhattisgarh",
+                "logo": "ndtv-madhya-pradesh-chhattisgarh.webp",
+                "stream_url": "https://ndtvregional.akamaized.net/hls/live/2102726-b/ndtvmpcg/master_1.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NDTV Rajasthan",
+                "logo": "ndtv-rajasthan.webp",
+                "stream_url": "https://ndtvregional.akamaized.net/hls/live/2102726-b/ndtvraj/master_1.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Network 10",
+                "logo": "network-10.webp",
+                "stream_url": "https://network10.livebox.co.in/network10outhls/live.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News 1 India",
+                "logo": "news-1-india.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/news1india/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News 11",
+                "logo": "news-11.webp",
+                "stream_url": "https://live1.ottlive.co.in/news11/news11/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News 21",
+                "logo": "news-21.webp",
+                "stream_url": "https://stream.ottlive.co.in/news21/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News 24 India",
+                "logo": "news-24-india.webp",
+                "stream_url": "https://stream.ottlive.co.in/news24/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News Central",
+                "logo": "news-central.webp",
+                "stream_url": "https://wf.newscentral.ng:8443/hls/stream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News Nation",
+                "logo": "news-nation.webp",
+                "stream_url": "https://cc-52950m0v2qv0p.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-52950m0v2qv0p/nntv/national/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News Nation 81",
+                "logo": "news-nation-81.webp",
+                "stream_url": "https://live.newsnation81.com/newsnation81/newsnation81/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News TV India",
+                "logo": "news-tv-india.webp",
+                "stream_url": "https://streamlive.livebox.co.in/NewsTVIndiahls/live.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News12 New York",
+                "logo": "news12-new-york.webp",
+                "stream_url": "https://cda7bae2.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTmV3czEyTmV3WW9ya19ITFM/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News18 Assam North East",
+                "logo": "news18-assam-north-east.webp",
+                "stream_url": "https://n18syndication.akamaized.net/bpk-tv/News18_Assam_North_East_NW18_MOB/output01/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News18 Bihar Jharkhand",
+                "logo": "news18-bihar-jharkhand.webp",
+                "stream_url": "https://n18syndication.akamaized.net/bpk-tv/News18_Bihar_Jharkhand_NW18_MOB/output01/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News18 Delhi NCR JK",
+                "logo": "news18-delhi-ncr-jk.webp",
+                "stream_url": "https://n18syndication.akamaized.net/bpk-tv/News18_JKLH_NW18_MOB/output01/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News18 India",
+                "logo": "news18-india.webp",
+                "stream_url": "https://n18syndication.akamaized.net/bpk-tv/News18_India_NW18_MOB/output01/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News18 Madhya Pradesh Chhattisgarh",
+                "logo": "news18-madhya-pradesh-chhattisgarh.webp",
+                "stream_url": "https://n18syndication.akamaized.net/bpk-tv/News18_MP_Chhattisgarh_NW18_MOB/output01/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News18 Punjab Haryana Himachal",
+                "logo": "news18-punjab-haryana-himachal.webp",
+                "stream_url": "https://n18syndication.akamaized.net/bpk-tv/News18_Punjab_Haryana_HP_NW18_MOB/output01/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News18 Rajasthan",
+                "logo": "news18-rajasthan.webp",
+                "stream_url": "https://n18syndication.akamaized.net/bpk-tv/News18_Rajasthan_NW18_MOB/output01/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News18 Urdu",
+                "logo": "news18-urdu.webp",
+                "stream_url": "https://n18syndication.akamaized.net/bpk-tv/News18_Urdu_NW18_MOB/output01/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News18 Uttar Pradesh Uttarakhand",
+                "logo": "news18-uttar-pradesh-uttarakhand.webp",
+                "stream_url": "https://n18syndication.akamaized.net/bpk-tv/News18_UP_Uttarakhand_NW18_MOB/output01/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News24 Australia",
+                "logo": "news24-australia.webp",
+                "stream_url": "https://skynewsau-live-premium.akamaized.net/hls/live/2105299/skynews/live.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News24 Weather",
+                "logo": "news24-weather.webp",
+                "stream_url": "https://skynewsau-live-premium.akamaized.net/hls/live/2105305/skynewsweather/live_540p.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News24 World",
+                "logo": "news24-world.webp",
+                "stream_url": "https://skynewsau-live-premium.akamaized.net/hls/live/2105306/skynewsextra/live_540p.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "News9Live",
+                "logo": "news9live.webp",
+                "stream_url": "https://amg01106-amg01106c3-amgplt0747.playout.now3.amagi.tv/amg01106c3/hls.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Newsmax 2",
+                "logo": "newsmax-2.webp",
+                "stream_url": "https://amg00217-newsmax-newsmax-zeasn-022k9.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Newsmax TV",
+                "logo": "newsmax-tv.webp",
+                "stream_url": "https://nmx1ota.akamaized.net/hls/live/2107010/Live_1/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NewsWorld",
+                "logo": "newsworld.webp",
+                "stream_url": "https://amg01076-lightning-amg01076c5-rakuten-us-1788.playouts.now.amagi.tv/playlist/amg01076-lightning-newsworld-rakutenus/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NTD TV",
+                "logo": "ntd-tv.webp",
+                "stream_url": "https://live.ntdtv.com/uwlive990/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NTD TV Canada",
+                "logo": "ntd-tv-canada.webp",
+                "stream_url": "https://live.ntdtv.com/mllive860/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NTD TV English",
+                "logo": "ntd-tv-english.webp",
+                "stream_url": "https://ntd02.akamaized.net/NTD-UK/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NW Info 2",
+                "logo": "nw-info-2.webp",
+                "stream_url": "https://hls.newworldtv.com/nw-info-2/video/live.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "OAN Plus",
+                "logo": "oan-plus.webp",
+                "stream_url": "https://2-fss-2.streamhoster.com/pl_118/206858-4404458-1/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Press TV",
+                "logo": "press-tv.webp",
+                "stream_url": "https://live.presstv.co.uk/hls/presstv.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Prime News",
+                "logo": "prime-news.webp",
+                "stream_url": "https://stream.ottlive.co.in/primenews/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Pulse 24",
+                "logo": "pulse-24.webp",
+                "stream_url": "https://stream.ottlive.co.in/pulse24news/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Raftaar Media",
+                "logo": "raftaar-media.webp",
+                "stream_url": "https://6n3yorwpy9ok-hls-live.5centscdn.com/raftaarmedia/243bd1ce0387f18005abfc43b001646a.sdp/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Real America's Voice",
+                "logo": "real-americas-voice.webp",
+                "stream_url": "https://2-fss-2.streamhoster.com/pl_118/206858-4404454-1/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Republic TV",
+                "logo": "republic-tv.webp",
+                "stream_url": "https://samsung-republictv.amagi.tv/ts-ap-s1-n1/playlist/samsungin-republictv-samsungindia/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Sahara 24",
+                "logo": "sahara-24.webp",
+                "stream_url": "https://live.saharamedias.net:3317/live/shara24live.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Salaam TV",
+                "logo": "salaam-tv.webp",
+                "stream_url": "https://d2o3r1shda7xvv.cloudfront.net/index_5.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Salem News Channel",
+                "logo": "salem-news-channel.webp",
+                "stream_url": "https://amg00732-salemmediagroup-snc-ono-ekp8j.amagi.tv/playlist/amg00732-salemmediagroup-snc-ono/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Scripps News",
+                "logo": "scripps-news.webp",
+                "stream_url": "https://c58daada.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fU2NyaXBwc05ld3NfSExT/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Shams TV",
+                "logo": "shams-tv.webp",
+                "stream_url": "https://stream.shams.tv/hls/stream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Sky News Arabia",
+                "logo": "sky-news-arabia.webp",
+                "stream_url": "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Surya Samachar",
+                "logo": "surya-samachar.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/suryasamachar/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Syria TV",
+                "logo": "syria-tv.webp",
+                "stream_url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=6017",
+                "is_featured": false
+            },
+            {
+                "name": "TalkTV",
+                "logo": "talktv.webp",
+                "stream_url": "https://488f4ce4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfVGFsa19ITFM/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "The First TV",
+                "logo": "the-first-tv.webp",
+                "stream_url": "https://thefirst-oando.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "The Hill TV",
+                "logo": "the-hill-tv.webp",
+                "stream_url": "https://linear-1178.frequency.stream/mt/vizio/1178/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "The Young Turks",
+                "logo": "the-young-turks.webp",
+                "stream_url": "https://tyt-samsungus.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Times Now Navbharat",
+                "logo": "times-now-navbharat.webp",
+                "stream_url": "https://yupprestreamliveus.akamaized.net/v1/vglive-sk-717514/main.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TNP News",
+                "logo": "tnp-news.webp",
+                "stream_url": "https://stream.ottlive.co.in/tnpnews/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Total TV Haryana",
+                "logo": "total-tv-haryana.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/4836fb71b5764f70ab1f3815e0295dfd/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TV27 News",
+                "logo": "tv27-news.webp",
+                "stream_url": "https://stream.ottlive.co.in/tv27/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TV45",
+                "logo": "tv45.webp",
+                "stream_url": "https://stream.ottlive.co.in/tv45/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TV7 National",
+                "logo": "tv7-national.webp",
+                "stream_url": "https://stream.ottlive.co.in/tv7national/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TV9 Bharatvarsh",
+                "logo": "tv9-bharatvarsh.webp",
+                "stream_url": "https://amg01106-amg01106c2-amgplt0747.playout.now3.amagi.tv/amg01106c2/hls.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "USA TODAY",
+                "logo": "usa-today.webp",
+                "stream_url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00731-gannettcoinc-usatodaynews-plex/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Vande Bharat News",
+                "logo": "vande-bharat-news.webp",
+                "stream_url": "https://stream.ottlive.co.in/vandebharatnews/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Vistaar News",
+                "logo": "vistaar-news.webp",
+                "stream_url": "https://stream.ottlive.co.in/vistaartv/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "VoA TV",
+                "logo": "voa-tv.webp",
+                "stream_url": "https://voa-ingest.akamaized.net/hls/live/2033874/tvmc06/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "WeatherNation",
+                "logo": "weathernation.webp",
+                "stream_url": "https://stream.weathernationtv.com/WNTVStirr_eokxldieulowixkdimn/ND1/playlistSCTE35.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "WeatherSpy",
+                "logo": "weatherspy.webp",
+                "stream_url": "https://jukin-weatherspy-2-au.samsung.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            }
+        ]
+    },
+    {
+        "name": "Sports",
+        "image": "sports.webp",
+        "is_featured": true,
+        "channels": [
+            {
+                "name": "FIFA+",
+                "logo": "fifa-plus.webp",
+                "stream_url": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "Red Bull TV",
+                "logo": "red-bull-tv.webp",
+                "stream_url": "https://freqsyndlin.redbull.com/644/vizio/hls/master/playlist.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "Real Madrid TV English",
+                "logo": "real-madrid-tv-english.webp",
+                "stream_url": "https://rmtv.akamaized.net/hls/live/2043154/rmtv-en-web/master.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "MUTV",
+                "logo": "mutv.webp",
+                "stream_url": "https://fastly.live.brightcove.com/6374054671112/eu-west-1/6058004203001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiYXplMnp5LmVncmVzcy55ODN1ZWIiLCJhY2NvdW50X2lkIjoiNjA1ODAwNDIwMzAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU4MDA0MjAzMDAxIl0sImp0aSI6IjYzNzQwNTQ2NzExMTIifQ.3FmuTna3DAmY7xlhK5fk6LMrosrtrR5VsU2QOgYO5y4/playlist-hls.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Cricket Gold",
+                "logo": "cricket-gold.webp",
+                "stream_url": "https://d382r3rgbxdixq.cloudfront.net/scheduler/scheduleMaster/418.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "DD Sports",
+                "logo": "dd-sports.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Tennis Channel",
+                "logo": "tennis-channel.webp",
+                "stream_url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischannelnl-samsungnl/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Eurovision Sport",
+                "logo": "eurovision-sport.webp",
+                "stream_url": "https://amg26268-amg26268c34-amgplt0018.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg26268-amg26268c34-amgplt0018/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "talkSPORT",
+                "logo": "talksport.webp",
+                "stream_url": "https://af7a8b4e.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfdGFsa1NQT1JUX0hMUw/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "PFL MMA",
+                "logo": "pfl-mma.webp",
+                "stream_url": "https://a883593c.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X1BGTE1NQV9ITFM/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ACC Digital Network",
+                "logo": "acc-digital-network.webp",
+                "stream_url": "https://raycom-accdn-firetv.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ACL Cornhole TV",
+                "logo": "acl-cornhole-tv.webp",
+                "stream_url": "https://bbb-aclco-victoryplus.otteravision.com/bbb/aclco/aclco.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "American Ninja Warrior",
+                "logo": "american-ninja-warrior.webp",
+                "stream_url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99951318/hls/master.m3u8?ads._fw_app_bundle=web.xumo.com&ads._fw_app_store_url=&ads._fw_content_category=&ads._fw_content_genre=&ads._fw_content_language=en&ads._fw_content_rating=&ads._fw_coppa=0&ads._fw_deviceMake=GitHubAction&ads._fw_deviceType=3-Connected_TV&ads._fw_device_model=PythonScript&ads._fw_did=a5090924-15b1-4b7f-b6cd-2f06e2ba51e1&ads._fw_is_lat=0&ads._fw_us_privacy=&ads._fw_vcid2=512116:a5090924-15b1-4b7f-b6cd-2f06e2ba51e1&ads.afid=405342864&ads.appName=XumoPlay&ads.appVersion=1.0.0&ads.asnw=169843&ads.channelId=99951318&ads.csid=xumo_web_NBCUAmericanNinjaWarrior_ssai_cro&ads.sfid=19647852&ads.xumo_channelId=99951318&ads.xumo_contentId=4063&ads.xumo_contentName=NBCUAmericanNinjaWarrior&ads.xumo_providerId=4063&ads.xumo_providerName=NBCUAmericanNinjaWarrior",
+                "is_featured": false
+            },
+            {
+                "name": "ESPN8 The Ocho",
+                "logo": "espn8-the-ocho.webp",
+                "stream_url": "https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "FIFA+ Women",
+                "logo": "fifa-plus-women.webp",
+                "stream_url": "https://cffda8ff.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c3dvbWVuX0hMUw/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "FloHockey",
+                "logo": "flohockey.webp",
+                "stream_url": "https://amg02278-amg02278c2-flosports-worldwide-9916.playouts.now.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "FloRacing",
+                "logo": "floracing.webp",
+                "stream_url": "https://amg02278-amg02278c1-flosports-worldwide-7592.playouts.now.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "FUEL TV",
+                "logo": "fuel-tv.webp",
+                "stream_url": "https://amg01074-fueltv-fueltvau-samsungau-g09kq.amagi.tv/playlist/amg01074-fueltv-fueltvau-samsungau/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Glory Kickboxing",
+                "logo": "glory-kickboxing.webp",
+                "stream_url": "https://6f972d29.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0dsb3J5S2lja2JveGluZ19ITFM/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Monster Jam",
+                "logo": "monster-jam.webp",
+                "stream_url": "https://4b9627c7.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X01vbnN0ZXJKYW1fSExT/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Mpira TV",
+                "logo": "mpira-tv.webp",
+                "stream_url": "https://dm5q5evajzvnz.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-svz5xbnmxjdsz/93a2b497-526d-4838-8e13-a059766eecb5/0.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NBC Sports NOW",
+                "logo": "nbc-sports-now.webp",
+                "stream_url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99993008/hls/master.m3u8?ads.xumo_channelId=99993008",
+                "is_featured": false
+            },
+            {
+                "name": "Pac-12 Insider",
+                "logo": "pac-12-insider.webp",
+                "stream_url": "https://pac12-roku-us.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "PGA Tour",
+                "logo": "pga-tour.webp",
+                "stream_url": "https://d11k1mnrgfposz.cloudfront.net/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "RACER International",
+                "logo": "racer-international.webp",
+                "stream_url": "https://amg00378-mavtv-amg00378c2-rakuten-us-1048.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetwork-rakutenus/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Racer Network",
+                "logo": "racer-network.webp",
+                "stream_url": "https://amg00378-mavtv-amg00378c3-sportstribal-emea-1325.playouts.now.amagi.tv/mavtv-smn-xm/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Racer Select",
+                "logo": "racer-select.webp",
+                "stream_url": "https://amg00378-amg00378c4-freelivesports-emea-5637.playouts.now.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Rally TV",
+                "logo": "rally-tv.webp",
+                "stream_url": "https://rally-tv-live.akamaized.net/hls/live/2117704/RallyTV-Pri/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Right Now TV",
+                "logo": "right-now-tv.webp",
+                "stream_url": "https://2-fss-1.streamhoster.com/pl_154/amlst:205448-2145652/rightnowtv.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Sports First TV",
+                "logo": "sports-first-tv.webp",
+                "stream_url": "https://do5w74cshknmq.cloudfront.net/scheduler/scheduleMaster/442.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "SportsGrid",
+                "logo": "sportsgrid.webp",
+                "stream_url": "https://sportsgrid-tribal.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Strongman",
+                "logo": "strongman.webp",
+                "stream_url": "https://rightsboosterltd-scl-1-eu.rakuten.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Strongman Champions League",
+                "logo": "strongman-champions-league.webp",
+                "stream_url": "https://rightsboosterltd-scl-1-us.xumo.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Swerve Combat",
+                "logo": "swerve-combat.webp",
+                "stream_url": "https://linear-253.frequency.stream/mt/roku/253/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Talent TV",
+                "logo": "talent-tv.webp",
+                "stream_url": "https://cast.talenttv.lk/hls/mcrlo1ygwpu8x4bj/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Tennis Channel 2",
+                "logo": "tennis-channel-2.webp",
+                "stream_url": "https://amg01444-tennischannel-amg01444c2-vizio-us-2327.playouts.now.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "The Cowboy Channel Canada",
+                "logo": "the-cowboy-channel-canada.webp",
+                "stream_url": "https://amg17292-amg17292c1-distrotv-us-4170.playouts.now.amagi.tv/playlist/amg17292-tetonridgellc-tetonridgefast-distrotvus/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TNA Wrestling Channel",
+                "logo": "tna-wrestling-channel.webp",
+                "stream_url": "https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883039",
+                "is_featured": false
+            },
+            {
+                "name": "TOP Barca",
+                "logo": "top-barca.webp",
+                "stream_url": "https://amg17560-fcb-amg17560c1-rakuten-uk-4891.playouts.now.amagi.tv/playlist/amg17560-fcbarcelona-topbarcaenglish-rakutenuk/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Unbeaten",
+                "logo": "unbeaten.webp",
+                "stream_url": "https://d1t5afz6qed3xk.cloudfront.net/Unbeaten.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Women's Sports Network",
+                "logo": "womens-sports-network.webp",
+                "stream_url": "https://d39accvx65hq9o.cloudfront.net/Womens_Sports_Network.m3u8",
+                "is_featured": false
+            }
+        ]
+    },
+    {
+        "name": "Entertainment",
+        "image": "entertainment.webp",
+        "is_featured": true,
+        "channels": [
+            {
+                "name": "Shemaroo TV",
+                "logo": "shemaroo-tv.webp",
+                "stream_url": "https://airtelapp.shemaroo.com/shemarootv/smil:shemarootvadp.smil/playlist.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "Dangal TV",
+                "logo": "dangal-tv.webp",
+                "stream_url": "https://live-dangal.akamaized.net/liveabr/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD National",
+                "logo": "dd-national.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/40492a64c1db4a1385ba1a397d357d3a/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Mr Bean Live Action",
+                "logo": "mr-bean-live-action.webp",
+                "stream_url": "https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Top Gear",
+                "logo": "top-gear.webp",
+                "stream_url": "https://amg00793-amg00793c5-vizio-us-2666.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbctopgear8minother-vizious/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Epic TV",
+                "logo": "epic-tv.webp",
+                "stream_url": "https://d1fodel5fjpe8b.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-68r9vf9490xt2/master.m3u8?ads.ads_cdn=cf&ads.cdn=cf",
+                "is_featured": false
+            },
+            {
+                "name": "FailArmy",
+                "logo": "failarmy.webp",
+                "stream_url": "https://bd93cfed.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZhaWxBcm15X0hMUw/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "30A Ridiculous TV",
+                "logo": "30a-ridiculous-tv.webp",
+                "stream_url": "https://30a-tv.com/feeds/720p/63.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "30A Television Channel",
+                "logo": "30a-television-channel.webp",
+                "stream_url": "https://30a-tv.com/feeds/masters/30atv.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Absolute Reality by WE TV",
+                "logo": "absolute-reality-by-we-tv.webp",
+                "stream_url": "https://amc-absolutereality-1-us.plex.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Ace TV",
+                "logo": "ace-tv.webp",
+                "stream_url": "https://2-fss-1.streamhoster.com/pl_154/amlst:205432-2055980/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "AfroLandTV",
+                "logo": "afrolandtv.webp",
+                "stream_url": "https://alt-al.otteravision.com/alt/al/al.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "AFV",
+                "logo": "afv.webp",
+                "stream_url": "https://linear-1208.frequency.stream/mt/vizio/1208/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "All Reality by WE tv",
+                "logo": "all-reality-by-we-tv.webp",
+                "stream_url": "https://amc-absolutereality-1-us.vizio.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "All Weddings WE tv",
+                "logo": "all-weddings-we-tv.webp",
+                "stream_url": "https://amc-allweddings-1-us.xumo.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ALLBLK Gems",
+                "logo": "allblk-gems.webp",
+                "stream_url": "https://amc-allblk-gems-1-us.vizio.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Alright! TV",
+                "logo": "alright-tv.webp",
+                "stream_url": "https://d3c7vdfq3tyeyw.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/rusk_media/v1/channel/ruskmedia/germane.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Always Funny Videos",
+                "logo": "always-funny-videos.webp",
+                "stream_url": "https://linear-12.frequency.stream/mt/vizio/12/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "American Crime Channel",
+                "logo": "american-crime-channel.webp",
+                "stream_url": "https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883104",
+                "is_featured": false
+            },
+            {
+                "name": "AMG TV",
+                "logo": "amg-tv.webp",
+                "stream_url": "https://2-fss-2.streamhoster.com/pl_138/201660-1270634-1/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Anger Management Channel",
+                "logo": "anger-management-channel.webp",
+                "stream_url": "https://amg00353-lionsgatestudio-angermgmt-samsungau-o9jg9.amagi.tv/playlist/amg00353-lionsgatestudio-angermgmt-samsungau/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Are We There Yet?",
+                "logo": "are-we-there-yet.webp",
+                "stream_url": "https://amg00353-lionsgatestudio-arewethereyet-samsunguk-6h2ju.amagi.tv/playlist/amg00353-lionsgatestudio-arewethereyet-samsunguk/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "AsianCrush",
+                "logo": "asiancrush.webp",
+                "stream_url": "https://linear-900.frequency.stream/dist/cineverse/900/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "AWE Plus",
+                "logo": "awe-plus.webp",
+                "stream_url": "https://2-fss-2.streamhoster.com/pl_120/206858-4404552-1/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Bark TV",
+                "logo": "bark-tv.webp",
+                "stream_url": "https://bbb-barkt-streamstak.otteravision.com/bbb/barkt/barkt.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Best of Dr Phil",
+                "logo": "best-of-dr-phil.webp",
+                "stream_url": "https://44afb29d.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRHJQaGlsX0hMUw/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Bounce XL",
+                "logo": "bounce-xl.webp",
+                "stream_url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-bouncexl-tablo/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "BritBox Mysteries",
+                "logo": "britbox-mysteries.webp",
+                "stream_url": "https://linear-796.frequency.stream/mt/vizio/796/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Buzzr",
+                "logo": "buzzr.webp",
+                "stream_url": "https://buzzrota-ono.amagi.tv/playlist720p.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Choppertown",
+                "logo": "choppertown.webp",
+                "stream_url": "https://linear-11.frequency.stream/dist/glewedtv/11/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Comedy Dynamics",
+                "logo": "comedy-dynamics.webp",
+                "stream_url": "https://linear-903.frequency.stream/dist/xumo/903/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Court TV",
+                "logo": "court-tv.webp",
+                "stream_url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Crime 360",
+                "logo": "crime-360.webp",
+                "stream_url": "https://f82e592c.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQ3JpbWUzNjBfSExT/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "CTV India",
+                "logo": "ctv-india.webp",
+                "stream_url": "https://stream.ottlive.co.in/ctv/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Dangal 2",
+                "logo": "dangal-2.webp",
+                "stream_url": "https://live-dangal2.akamaized.net/liveabr/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Dateline 24/7",
+                "logo": "dateline-24-7.webp",
+                "stream_url": "https://d1si3n1st4nkgb.cloudfront.net/10502/88896029/hls/master.m3u8?ads.xumo_channelId=88896029",
+                "is_featured": false
+            },
+            {
+                "name": "Deadly Women",
+                "logo": "deadly-women.webp",
+                "stream_url": "https://d1mgh147xpmgs8.cloudfront.net/DeadlyWomen_GB.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Deal or No Deal",
+                "logo": "deal-or-no-deal.webp",
+                "stream_url": "https://amg00627-banijaygroup-dealornodeal-samsungau-si7xg.amagi.tv/playlist/amg00627-banijaygroup-dealornodeal-samsungau/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Doctor Who Classic",
+                "logo": "doctor-who-classic.webp",
+                "stream_url": "https://bbc-classicdrwho-1-us.roku.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Dog the Bounty Hunter",
+                "logo": "dog-the-bounty-hunter.webp",
+                "stream_url": "https://amg00276-amg00276c11-rakuten-uk-3446.playouts.now.amagi.tv/playlist/amg00276-aetelevisionnetworksfast-dogthebountyhunterall-rakutenuk/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Dry Bar Comedy+",
+                "logo": "dry-bar-comedy-plus.webp",
+                "stream_url": "https://drybar-drybarcomedy-1-au.samsung.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Epic Bharat",
+                "logo": "epic-bharat.webp",
+                "stream_url": "https://dt4psgz92awc5.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/naazara_tv/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Epic Crimes",
+                "logo": "epic-crimes.webp",
+                "stream_url": "https://cc-wsuyg2uxeak04.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wsuyg2uxeak04/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Fear Factor",
+                "logo": "fear-factor.webp",
+                "stream_url": "https://amg00627-banijaygroup-fearfactor-samsungau-9vdod.amagi.tv/playlist/amg00627-banijaygroup-fearfactor-samsungau/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "FEVA TV",
+                "logo": "feva-tv.webp",
+                "stream_url": "https://d3c1w351ahk83d.cloudfront.net/scheduler/scheduleMaster/416.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "FilmRise Classic TV",
+                "logo": "filmrise-classic-tv.webp",
+                "stream_url": "https://d2tv4k5moji5m7.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lu4pzh9l4b57p/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Game Show Central",
+                "logo": "game-show-central.webp",
+                "stream_url": "https://d56be438.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fR2FtZVNob3dDZW50cmFsX0hMUw/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Grit Xtra",
+                "logo": "grit-xtra.webp",
+                "stream_url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-gritxtra-tablo/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "HauntTV",
+                "logo": "haunttv.webp",
+                "stream_url": "https://amg01446-blueantmediacan-haunttvaussam-samsungau-vcnai.amagi.tv/playlist/amg01446-blueantmediacan-haunttvaussam-samsungau/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Heartland",
+                "logo": "heartland.webp",
+                "stream_url": "https://2-fss-2.streamhoster.com/pl_120/201950-2724904-1/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Hell's Kitchen",
+                "logo": "hells-kitchen.webp",
+                "stream_url": "https://itv-hellskitchen-rakuten.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Hi-YAH!",
+                "logo": "hi-yah.webp",
+                "stream_url": "https://linear-59.frequency.stream/dist/plex/59/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "HollyWire",
+                "logo": "hollywire.webp",
+                "stream_url": "https://di1slo8304ver.cloudfront.net/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Impossible Quiz Show",
+                "logo": "impossible-quiz-show.webp",
+                "stream_url": "https://bbc-impossible-1-us.roku.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Inside Crime",
+                "logo": "inside-crime.webp",
+                "stream_url": "https://amg00841-aenetworksukane-insidecrime-samsunguk-o968i.amagi.tv/playlist/amg00841-aenetworksukane-insidecrime-samsunguk/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ION Mystery",
+                "logo": "ion-mystery.webp",
+                "stream_url": "https://bdd9b4ef.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fSU9OTXlzdGVyeV9ITFM/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ION Plus",
+                "logo": "ion-plus.webp",
+                "stream_url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionplus-tablo/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Johnny Carson TV",
+                "logo": "johnny-carson-tv.webp",
+                "stream_url": "https://vizioaaaa-johnnycarson-vizio-8fyqr.amagi.tv/playlist/vizioAAAA-johnnycarson-vizio/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Judge Nosey",
+                "logo": "judge-nosey.webp",
+                "stream_url": "https://amg00514-noseybaxterllc-realnosey-cineverse-tqbpv.amagi.tv/playlist/amg00514-noseybaxterllc-realnosey-cineverse/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Just for Laughs Gags",
+                "logo": "just-for-laughs-gags.webp",
+                "stream_url": "https://distributionsjustepourrire-justforlaughsgags-1-be.samsung.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "K-Content by CJ ENM",
+                "logo": "k-content-by-cj-enm.webp",
+                "stream_url": "https://d2q0mzb9bm4w5z.cloudfront.net/68fee8e1_605a_437b_b968_244c3c0d5f24/hls/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Law & Crime",
+                "logo": "law-and-crime.webp",
+                "stream_url": "https://d7fab335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTGF3YW5kQ3JpbWUtMV9ITFM/playlist-absolute_scte_v2.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "MHZ",
+                "logo": "mhz.webp",
+                "stream_url": "https://mhz-samsung-linear-ca.samsung.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Midnight Pulp",
+                "logo": "midnight-pulp.webp",
+                "stream_url": "https://linear-897.frequency.stream/dist/cineverse/897/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Midsomer Murders",
+                "logo": "midsomer-murders.webp",
+                "stream_url": "https://all3media-midsomer-1-us.roku.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Mystery Science Theater 3000",
+                "logo": "mystery-science-theater-3000.webp",
+                "stream_url": "https://vizioaaaa-mst3k-vizio-eclzp.amagi.tv/playlist/vizioAAAA-mst3k-vizio/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Mystery TV",
+                "logo": "mystery-tv.webp",
+                "stream_url": "https://amg00841-aenetworksukane-mysterytv-samsunguk-mggb7.amagi.tv/playlist/amg00841-aenetworksukane-mysterytv-samsunguk/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NHK World Premium",
+                "logo": "nhk-world-premium.webp",
+                "stream_url": "https://media-tyo.hls.nhkworld.jp/hls/wp/live/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "On Patrol: Live",
+                "logo": "on-patrol-live.webp",
+                "stream_url": "https://linear-1287.frequency.stream/mt/vizio/1287/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "People Are Awesome",
+                "logo": "people-are-awesome.webp",
+                "stream_url": "https://3ab76e42.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X1Blb3BsZUFyZUF3ZXNvbWVfSExT/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Portlandia",
+                "logo": "portlandia.webp",
+                "stream_url": "https://amc-portlandia-1-us.vizio.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Reelz Famous & Infamous",
+                "logo": "reelz-famous-and-infamous.webp",
+                "stream_url": "https://linear-190.frequency.stream/mt/vizio/190/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "RetroCrush",
+                "logo": "retrocrush.webp",
+                "stream_url": "https://linear-899.frequency.stream/dist/cineverse/899/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Roar",
+                "logo": "roar.webp",
+                "stream_url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg02104-imagicommcommun-kokibreaking-ono/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Shemaroo Umang",
+                "logo": "shemaroo-umang.webp",
+                "stream_url": "https://airtelapp.shemaroo.com/shemarooumang/smil:shemarooumangadp.smil/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "SNL Vault",
+                "logo": "snl-vault.webp",
+                "stream_url": "https://d4whmvwm0rdvi.cloudfront.net/10007/99993017/hls/master.m3u8?ads.xumo_channelId=99993017",
+                "is_featured": false
+            },
+            {
+                "name": "Spark TV",
+                "logo": "spark-tv.webp",
+                "stream_url": "https://candlelightmedia-sparklightlove-4-us.roku.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Survivor",
+                "logo": "survivor.webp",
+                "stream_url": "https://amg00627-banijaygroup-surviour-uk-samsunguk-uyz22.amagi.tv/playlist/amg00627-banijaygroup-survivor-samsunguk/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Swastik Stories",
+                "logo": "swastik-stories.webp",
+                "stream_url": "https://amg14122-amg14122c1-amgplt0835.playout.now3.amagi.tv/playout/amg14122/amg14122c1/amgplt0835/amgplt0835.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "The Carol Burnett Show",
+                "logo": "the-carol-burnett-show.webp",
+                "stream_url": "https://vizioaaaa-carol-burnett-vizio-xam92.amagi.tv/playlist/vizioAAAA-carol-burnett-vizio/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "The Graham Norton Show",
+                "logo": "the-graham-norton-show.webp",
+                "stream_url": "https://amg00654-itv-amg00654c35-rakuten-gb-7598.playouts.now.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "The Pet Collective",
+                "logo": "the-pet-collective.webp",
+                "stream_url": "https://the-pet-collective-international-au.samsung.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "The Walking Dead Universe",
+                "logo": "the-walking-dead-universe.webp",
+                "stream_url": "https://amc-twdfanexperience-1-us.vizio.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TheGrio TV",
+                "logo": "thegrio-tv.webp",
+                "stream_url": "https://blacknewschannel-xumo-us.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "True Crime",
+                "logo": "true-crime.webp",
+                "stream_url": "https://b6cca454.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9UcnVlQ3JpbWVVS2Zyb21DQlNSZWFsaXR5X0hMUw/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Undercover Boss Global",
+                "logo": "undercover-boss-global.webp",
+                "stream_url": "https://all3media-international-undercoverboss-1-au.samsung.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Unsolved Mysteries",
+                "logo": "unsolved-mysteries.webp",
+                "stream_url": "https://d31z96rdrmwfsp.cloudfront.net/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "wedotv Amor",
+                "logo": "wedotv-amor.webp",
+                "stream_url": "https://amg00735-videosolutions-amg00735c15-wedotv-eu-1915.playouts.now.amagi.tv/playlist/amg00735-videosolutionsagfast-wedoamor-wedotveu/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Wipeout Xtra",
+                "logo": "wipeout-xtra.webp",
+                "stream_url": "https://amg00627-banijaygroup-wipeoutxtraau-samsungau-ashbl.amagi.tv/playlist/amg00627-banijaygroup-wipeoutxtraau-samsungau/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Xplore TV",
+                "logo": "xplore-tv.webp",
+                "stream_url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00111-hearstmediaprod-xploreintlnl-samsungnl/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Young Hollywood",
+                "logo": "young-hollywood.webp",
+                "stream_url": "https://younghollywood-rakuten-samsung.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Z Nation",
+                "logo": "z-nation.webp",
+                "stream_url": "https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883098",
+                "is_featured": false
+            },
+            {
+                "name": "Zingabad",
+                "logo": "zingabad.webp",
+                "stream_url": "https://stream.ottlive.co.in/zingabad/index.m3u8",
+                "is_featured": false
+            }
+        ]
+    },
+    {
+        "name": "Movies",
+        "image": "movies.webp",
+        "is_featured": true,
+        "channels": [
+            {
+                "name": "MovieSphere",
+                "logo": "moviesphere.webp",
+                "stream_url": "https://amg00353-lionsgatefilmsi-moviesphereaus-samsungau-7qzhf.amagi.tv/playlist/amg00353-lionsgatefilmsi-moviesphereaus-samsungau/playlist.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "The Movie Club",
+                "logo": "the-movie-club.webp",
+                "stream_url": "https://d3gnyty2vddhsg.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ytipwjqub3kf8/TMC2_IN.m3u8?ads.ads_cdn=cf&ads.cdn=cf",
+                "is_featured": false
+            },
+            {
+                "name": "Shubh Cinema TV",
+                "logo": "shubh-cinema-tv.webp",
+                "stream_url": "https://d393sxaxig6bax.cloudfront.net/out/v1/589cf2cf44bf42bb941e817a2240d62e/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "24 Hour Free Movies",
+                "logo": "24-hour-free-movies.webp",
+                "stream_url": "https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Allo Cine",
+                "logo": "allo-cine.webp",
+                "stream_url": "https://d1yl6bf4hrzbr0.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-5km3zs4zs9sp0/allo.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ARTFLIX Movie Classics",
+                "logo": "artflix-movie-classics.webp",
+                "stream_url": "https://amogonetworx-artflix-1-nl.samsung.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Cine Romantico",
+                "logo": "cine-romantico.webp",
+                "stream_url": "https://d1si3n1st4nkgb.cloudfront.net/10502/88886011/hls/master.m3u8?ads.xumo_channelId=88886011",
+                "is_featured": false
+            },
+            {
+                "name": "FilmRise Western",
+                "logo": "filmrise-western.webp",
+                "stream_url": "https://dz05z8iljgvbe.cloudfront.net/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Gravitas Movies",
+                "logo": "gravitas-movies.webp",
+                "stream_url": "https://d6dg3ebeih71x.cloudfront.net/Gravitas_Movies.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Grjngo Western Movies",
+                "logo": "grjngo-western-movies.webp",
+                "stream_url": "https://amogonetworx-grjngo-3-dk.samsung.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "KCM",
+                "logo": "kcm.webp",
+                "stream_url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg02159-kcglobalmediasi-kcm-asia-hls-sooka-sooka/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Made In Hollywood",
+                "logo": "made-in-hollywood.webp",
+                "stream_url": "https://connection3-ent-nz.samsung.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Maverick Black Cinema",
+                "logo": "maverick-black-cinema.webp",
+                "stream_url": "https://maverick-maverick-black-cinema-3-us.roku.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Movies!",
+                "logo": "movies.webp",
+                "stream_url": "https://2-fss-2.streamhoster.com/pl_120/206858-4412962-1/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "MovieSphere Gold",
+                "logo": "moviesphere-gold.webp",
+                "stream_url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionmystery-tablo/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "OuterSphere",
+                "logo": "outersphere.webp",
+                "stream_url": "https://d3o593mz1glx8d.cloudfront.net/OuterSphere_US.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Pocket Films",
+                "logo": "pocket-films.webp",
+                "stream_url": "https://vglivessai.akamaized.net/sg/v1/manifest/611d79b11b77e2f571934fd80ca1413453772ac7/b8ada260-bb81-472b-b7c1-3a79213a84b8/e02a0ce5-6c42-4cca-bb53-e5cfecff74a9/0.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Scares by Shudder",
+                "logo": "scares-by-shudder.webp",
+                "stream_url": "https://d3pxo1qcgzxtxs.cloudfront.net/10005/99951349/hls/playlist.m3u8?ads.xumo_channelId=99951349",
+                "is_featured": false
+            },
+            {
+                "name": "South Station",
+                "logo": "south-station.webp",
+                "stream_url": "https://cc-yw7ztecy8do3q.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-yw7ztecy8do3q/SS_IN.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Wu Tang Collection",
+                "logo": "wu-tang-collection.webp",
+                "stream_url": "https://dbrb49pjoymg4.cloudfront.net/10001/99991745/hls/master.m3u8?ads.xumo_channelId=99991745",
+                "is_featured": false
+            }
+        ]
+    },
+    {
+        "name": "Music",
+        "image": "music.webp",
+        "is_featured": false,
+        "channels": [
+            {
+                "name": "9XM",
+                "logo": "9xm.webp",
+                "stream_url": "https://cc-706183qeo55ez.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-706183qeo55ez/DIYC/PMSL/9X/9XMusic_IN/9XMusic_IN.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "Zoom",
+                "logo": "zoom.webp",
+                "stream_url": "https://d2esfk1pb9cdob.cloudfront.net/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "YRF Music",
+                "logo": "yrf-music.webp",
+                "stream_url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01412-xiaomiasia-yrfmusic-xiaomi/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Epic Music",
+                "logo": "epic-music.webp",
+                "stream_url": "https://cc-3cyxq80qusspd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-3cyxq80qusspd/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Vevo Pop",
+                "logo": "vevo-pop.webp",
+                "stream_url": "https://amg00056-amg00056c9-rakuten-fr-3243.playouts.now.amagi.tv/playlist/amg00056-vevotvfast-vevopopfr-rakutenfr/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Trace Urban",
+                "logo": "trace-urban.webp",
+                "stream_url": "https://amg01131-tracetv-amg01131c1-rakuten-us-1081.playouts.now.amagi.tv/playlist/amg01131-tracetvfast-traceurban-rakutenus/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "7X Music",
+                "logo": "7x-music.webp",
+                "stream_url": "https://7xshreeshyam.akamaized.net/7XPunjabi/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ACE Country Radio",
+                "logo": "ace-country-radio.webp",
+                "stream_url": "https://2-fss-1.streamhoster.com/pl_122/206858-4412960-1/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Arirang Radio",
+                "logo": "arirang-radio.webp",
+                "stream_url": "https://amdlive-ch02-ctnd-com.akamaized.net/arirang_3ch/smil:arirang_3ch.smil/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "California Music Channel",
+                "logo": "california-music-channel.webp",
+                "stream_url": "https://cmc-cmctv-cineverse.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Hype Radio TV",
+                "logo": "hype-radio-tv.webp",
+                "stream_url": "https://stream.hyperadio.nl/tv/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Insync",
+                "logo": "insync.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/insync/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Luxembourg Global Radio TV",
+                "logo": "luxembourg-global-radio-tv.webp",
+                "stream_url": "https://stream.globalradio.lu/lgr/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Movie Music by Stingray",
+                "logo": "movie-music-by-stingray.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/cmusic-cme004-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Now 70s",
+                "logo": "now-70s.webp",
+                "stream_url": "https://lightning-now70s-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-lightning-now70s-rakuten/CDN/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Now 80s",
+                "logo": "now-80s.webp",
+                "stream_url": "https://lightning-now80s-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-lightning-now80s-rakuten/CDN/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Now 90s00s",
+                "logo": "now-90s00s.webp",
+                "stream_url": "https://amg01076-amg01076c19-rakuten-gb-8653.playouts.now.amagi.tv/playlist/amg01076-lightning-now90s00s-rakutengb/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NOW Rock",
+                "logo": "now-rock.webp",
+                "stream_url": "https://lightning-now90s-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-lightning-now90s-rakuten/CDN/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Panorama FM",
+                "logo": "panorama-fm.webp",
+                "stream_url": "https://d6izdil55uftn.cloudfront.net/out/v1/0a06d1d6377c47edbd48721ed724bd08/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Qello Concerts by Stingray",
+                "logo": "qello-concerts-by-stingray.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/qello-qello001-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Qwest TV",
+                "logo": "qwest-tv.webp",
+                "stream_url": "https://qwestjazz-rakuten.amagi.tv/hls/amagi_hls_data_rakutenAA-qwestjazz-rakuten/CDN/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Qwest TV Jazz & Beyond",
+                "logo": "qwest-tv-jazz-and-beyond.webp",
+                "stream_url": "https://samsungau-qwestjazz-samsungtv-zw2jc.amagi.tv/playlist/samsungau-qwestjazz-samsungtv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Scorch TV",
+                "logo": "scorch-tv.webp",
+                "stream_url": "https://w6oy7x7jlxrg-hls-live.5centscdn.com/MandETV/955ad3298db330b5ee880c2c9e6f23a0.sdp/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Smash Radio TT",
+                "logo": "smash-radio-tt.webp",
+                "stream_url": "https://nginx.smashradiott.com/hls/program/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Alternative",
+                "logo": "stingray-alternative.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-102ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Classic Rock",
+                "logo": "stingray-classic-rock.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-101ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Classica",
+                "logo": "stingray-classica.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/classica-cla008-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray DJAZZ",
+                "logo": "stingray-djazz.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/djazz-djaads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Easy Listening",
+                "logo": "stingray-easy-listening.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-137ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Everything '80s",
+                "logo": "stingray-everything-80s.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-128ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Flashback 70's",
+                "logo": "stingray-flashback-70s.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-115ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Hit List",
+                "logo": "stingray-hit-list.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-107ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Hot Country",
+                "logo": "stingray-hot-country.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-108ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Jukebox Oldies",
+                "logo": "stingray-jukebox-oldies.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-021ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Karaoke",
+                "logo": "stingray-karaoke.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/karaoke-kar000-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Naturescape",
+                "logo": "stingray-naturescape.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/naturescape-a003-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Nothin' But 90s",
+                "logo": "stingray-nothin-but-90s.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-142ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Pop Adult",
+                "logo": "stingray-pop-adult.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-104ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Remember the 80s",
+                "logo": "stingray-remember-the-80s.webp",
+                "stream_url": "https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883071",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Romance Latino",
+                "logo": "stingray-romance-latino.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-202ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Smooth Jazz",
+                "logo": "stingray-smooth-jazz.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-140ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Soul Storm",
+                "logo": "stingray-soul-storm.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-134ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray The Spa",
+                "logo": "stingray-the-spa.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-122ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray TikTok Radio",
+                "logo": "stingray-tiktok-radio.webp",
+                "stream_url": "https://d3f4oii5n0oeqi.cloudfront.net/11701/88814594/hls/master.m3u8?ads.xumo_channelId=88814594",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Today's K-Pop",
+                "logo": "stingray-todays-k-pop.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-317ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Stingray Today's Latin Pop",
+                "logo": "stingray-todays-latin-pop.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/ose-190ads-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Tjil TV",
+                "logo": "tjil-tv.webp",
+                "stream_url": "https://hls-1zdhtxpm-livepush.akamaized.net/live_cdn/nsM12Xw0C1xXdJ/em0Wx71z-ec6EWJb/rewind-3600.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Vantage Classic",
+                "logo": "vantage-classic.webp",
+                "stream_url": "https://hls.vantagetv.ee/vclassic_stream/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Vantage Dance",
+                "logo": "vantage-dance.webp",
+                "stream_url": "https://hls.vantagetv.ee/vdance_stream/main_stream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Vevo Latino",
+                "logo": "vevo-latino.webp",
+                "stream_url": "https://amg00056-amg00056c13-rakuten-es-3246.playouts.now.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Video Mix TV",
+                "logo": "video-mix-tv.webp",
+                "stream_url": "https://2-fss-2.streamhoster.com/pl_118/206436-3189488-1/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ZenLIFE by Stingray",
+                "logo": "zenlife-by-stingray.webp",
+                "stream_url": "https://lotus.stingray.com/manifest/zenlife-zen001-montreal/samsungtvplus/master.m3u8",
+                "is_featured": false
+            }
+        ]
+    },
+    {
+        "name": "Kids",
+        "image": "kids.webp",
+        "is_featured": true,
+        "channels": [
+            {
+                "name": "Baby Shark TV",
+                "logo": "baby-shark-tv.webp",
+                "stream_url": "https://newidco-babysharktv-1-us.roku.wurl.tv/playlist.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "Green Gold TV",
+                "logo": "green-gold-tv.webp",
+                "stream_url": "https://cc-szrmqvu8zkg16.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-szrmqvu8zkg16/greengold/stream/grngld/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "The Jungle Book",
+                "logo": "the-jungle-book.webp",
+                "stream_url": "https://cc-4bhi5osabejc9.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-4bhi5osabejc9/junglebook.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Moonbug Kids",
+                "logo": "moonbug-kids.webp",
+                "stream_url": "https://dq2a9ghraf7sw.cloudfront.net/Moonbug.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "PBS Kids",
+                "logo": "pbs-kids.webp",
+                "stream_url": "https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Lego Channel",
+                "logo": "lego-channel.webp",
+                "stream_url": "https://dltiqboxjw21d.cloudfront.net/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Smurf TV",
+                "logo": "smurf-tv.webp",
+                "stream_url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=4065",
+                "is_featured": false
+            },
+            {
+                "name": "Atfal & Mawaheb TV",
+                "logo": "atfal-and-mawaheb-tv.webp",
+                "stream_url": "https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Brat TV",
+                "logo": "brat-tv.webp",
+                "stream_url": "https://brat-samsung-us.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Duck TV",
+                "logo": "duck-tv.webp",
+                "stream_url": "https://mmm-dk.otteravision.com/DexaYJdJXkLqFxTK_DuckTVHDSAMS/DuckTVHDSAMS.stream/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Epic Kids",
+                "logo": "epic-kids.webp",
+                "stream_url": "https://cc-t8lqe1o99pszu.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-t8lqe1o99pszu/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "FilmRise Anime",
+                "logo": "filmrise-anime.webp",
+                "stream_url": "https://dvu7aia8rjlfm.cloudfront.net/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "HappyKids",
+                "logo": "happykids.webp",
+                "stream_url": "https://dil9xdvretp0f.cloudfront.net/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Iunior TV",
+                "logo": "iunior-tv.webp",
+                "stream_url": "https://5f22d76e220e1.streamlock.net/iuniortv/iuniortv/chunklist_w774879328.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Kartoon Channel!",
+                "logo": "kartoon-channel.webp",
+                "stream_url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-kartoonchannel-samsungnz/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Koogi TV",
+                "logo": "koogi-tv.webp",
+                "stream_url": "https://5d658d7e9f562.streamlock.net/koogi.tv/koogi.smil/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "MeTV Toons",
+                "logo": "metv-toons.webp",
+                "stream_url": "https://sr-live-weigel1.akamaized.net/out/v1/0d1dbf29e64e47bc991796cc24fbeb97/index_2.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Ninja Kidz TV",
+                "logo": "ninja-kidz-tv.webp",
+                "stream_url": "https://playworksdigital-ninjakidztv-1-us.vizio.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Pop",
+                "logo": "pop.webp",
+                "stream_url": "https://amg01753-narrativeentert-popkids-lggb-xyy5k.amagi.tv/ts-eu-w1-n2/playlist/amg01753-narrativeentert-popkids-lggb/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Rainbow Ruby",
+                "logo": "rainbow-ruby.webp",
+                "stream_url": "https://dt9mwqwe98q7o.cloudfront.net/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Ryan and Friends",
+                "logo": "ryan-and-friends.webp",
+                "stream_url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00286-pocketwatch-ryanandfriends-samsungnz/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Super Simple Songs",
+                "logo": "super-simple-songs.webp",
+                "stream_url": "https://janson-supersimplesongs-1-us.roku.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Teletubbies",
+                "logo": "teletubbies.webp",
+                "stream_url": "https://dv8lsrd8fecw9.cloudfront.net/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TG Junior",
+                "logo": "tg-junior.webp",
+                "stream_url": "https://d3i6upqaqzosi1.cloudfront.net/tg/jr_us/tg_jr_us.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ToonGoggles",
+                "logo": "toongoggles.webp",
+                "stream_url": "https://d1eg24xrsfr6kv.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-b4b1bzxkt1uzo-prod/tg/tg/tg.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TVOKids",
+                "logo": "tvokids.webp",
+                "stream_url": "https://fastly.live.brightcove.com/6369851620112/us-east-1/15364602001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoicGZncmlmLmVncmVzcy50N2M3emwiLCJhY2NvdW50X2lkIjoiMTUzNjQ2MDIwMDEiLCJlaG4iOiJmYXN0bHkubGl2ZS5icmlnaHRjb3ZlLmNvbSIsImlzcyI6ImJsaXZlLXBsYXliYWNrLXNvdXJjZS1hcGkiLCJzdWIiOiJwYXRobWFwdG9rZW4iLCJhdWQiOlsiMTUzNjQ2MDIwMDEiXSwianRpIjoiNjM2OTg1MTYyMDExMiJ9.zRE6fD9JwdbNLUIK5zgvlTAvXCQ3HeeE5p0yH0Pd3-Q/playlist-hls.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Yu-Gi-Oh!",
+                "logo": "yu-gi-oh.webp",
+                "stream_url": "https://amg01796-amg01796c19-rakuten-gb-7486.playouts.now.amagi.tv/playlist/amg01796-fastmediafast-yugioh2en-rakutengb/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "ZooMoo",
+                "logo": "zoomoo.webp",
+                "stream_url": "https://amg01553-blueantmediaasi-zoomoonz-samsungnz-rdufn.amagi.tv/playlist/amg01553-blueantmediaasi-zoomoonz-samsungnz/playlist.m3u8",
+                "is_featured": false
+            }
+        ]
+    },
+    {
+        "name": "Islamic",
+        "image": "islamic.webp",
+        "is_featured": false,
+        "channels": [
+            {
+                "name": "Qatar TV The Holy Quran",
+                "logo": "qatar-tv-the-holy-quran.webp",
+                "stream_url": "https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Madani Channel English",
+                "logo": "madani-channel-english.webp",
+                "stream_url": "https://streaming.madanichannel.tv/static/streaming-playlists/hls/c6a600b0-82cb-454a-8953-2bb2bb372edc/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Madani Channel Urdu",
+                "logo": "madani-channel-urdu.webp",
+                "stream_url": "https://streaming.madanichannel.tv/static/streaming-playlists/hls/b9790f10-cb0d-4e30-82bf-84a756234e58/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Alabbassia TV",
+                "logo": "alabbassia-tv.webp",
+                "stream_url": "https://stream.alabbassia.com/live/alabbassia/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Assirat TV",
+                "logo": "assirat-tv.webp",
+                "stream_url": "https://softverse.b-cdn.net/Assirat/assiratobs/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "BeitolAbbas TV Channel",
+                "logo": "beitolabbas-tv-channel.webp",
+                "stream_url": "https://live.beitolabbas.tv/live/beitolabbastv.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Mahaasin TV",
+                "logo": "mahaasin-tv.webp",
+                "stream_url": "https://mahaasintv.livebox.co.in/mahaasintvhls/mahaasintv.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Marjaeyat TV Arabic",
+                "logo": "marjaeyat-tv-arabic.webp",
+                "stream_url": "https://livefa.marjaeyattv.com/mtv_ar/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Marjaeyat TV English",
+                "logo": "marjaeyat-tv-english.webp",
+                "stream_url": "https://livefa.marjaeyattv.com/mtv_en/playlist.m3u8",
+                "is_featured": false
+            }
+        ]
+    },
+    {
+        "name": "Documentary",
+        "image": "documentary.webp",
+        "is_featured": false,
+        "channels": [
+            {
+                "name": "Curiosity NOW",
+                "logo": "curiosity-now.webp",
+                "stream_url": "https://eafbca58.wurl.com/master/319dc4325e352117ff2ba16d22f2fb8968990c39/U2VsZWN0VFZfQ3VyaW9zaXR5Tk9XVVNfSExT/playlist.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "CGTN Documentary",
+                "logo": "cgtn-documentary.webp",
+                "stream_url": "https://english-livebkali.cgtn.com/live/doccgtn.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Real Wild",
+                "logo": "real-wild.webp",
+                "stream_url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realwildnz-samsungnz/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DocuBay TV",
+                "logo": "docubay-tv.webp",
+                "stream_url": "https://cc-mgr91yrk4pehy.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mgr91yrk4pehy/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Mythbusters",
+                "logo": "mythbusters.webp",
+                "stream_url": "https://amg00627-amg00627c14-rakuten-uk-4802.playouts.now.amagi.tv/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Adventure Earth",
+                "logo": "adventure-earth.webp",
+                "stream_url": "https://autentic-adventure-earth-1-eu.rakuten.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Al Arabiya Programs",
+                "logo": "al-arabiya-programs.webp",
+                "stream_url": "https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Asharq Discovery",
+                "logo": "asharq-discovery.webp",
+                "stream_url": "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Asharq Documentary",
+                "logo": "asharq-documentary.webp",
+                "stream_url": "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Bloomberg Originals",
+                "logo": "bloomberg-originals.webp",
+                "stream_url": "https://bloomberg.com/media-manifest/streams/qt.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Buzzfeed Unsolved",
+                "logo": "buzzfeed-unsolved.webp",
+                "stream_url": "https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883099",
+                "is_featured": false
+            },
+            {
+                "name": "CNA Originals",
+                "logo": "cna-originals.webp",
+                "stream_url": "https://amg01082-cna-amg01082c1-rlaxx-us-11304.playouts.now.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Dark Matter TV",
+                "logo": "dark-matter-tv.webp",
+                "stream_url": "https://tricoast-tv-dark-matter-01-us.ono.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DroneTV",
+                "logo": "dronetv.webp",
+                "stream_url": "https://airvuz-dronetv-1-us.ohlscdn.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Get.factual",
+                "logo": "get-factual.webp",
+                "stream_url": "https://d1nhni5l2n8hjt.cloudfront.net/gf.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "INWILD",
+                "logo": "inwild.webp",
+                "stream_url": "https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "InWonder",
+                "logo": "inwonder.webp",
+                "stream_url": "https://amg00861-terninternation-inwonder-samsungau-1k63k.amagi.tv/playlist/amg00861-terninternation-inwonder-samsungau/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Love Pets",
+                "logo": "love-pets.webp",
+                "stream_url": "https://amg01576-blueskyeenterta-lovepetsemea-samsungse-ctamh.amagi.tv/playlist/amg01576-blueskyeenterta-lovepetsemea-samsungse/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Love The Planet",
+                "logo": "love-the-planet.webp",
+                "stream_url": "https://amg01821-lovetvchannels-lovetheplanetuksamsung-samsunguk-apopw.amagi.tv/playlist/amg01821-lovetvchannels-lovetheplanetuksamsung-samsunguk/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NatureTime",
+                "logo": "naturetime.webp",
+                "stream_url": "https://amg00090-blueantllc-lovenature-au-samsungau-wggcn.amagi.tv/playlist/amg00090-blueantllc-lovenature-au-samsungau/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Space Live powered by sen",
+                "logo": "space-live-powered-by-sen.webp",
+                "stream_url": "https://linear-1224.frequency.stream/dist/lg-uk/1224/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Story Television",
+                "logo": "story-television.webp",
+                "stream_url": "https://2-fss-1.streamhoster.com/pl_122/206858-4412976-1/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "WaterBear",
+                "logo": "waterbear.webp",
+                "stream_url": "https://amg01415-waterbearnetwor-waterbear-samsunguk-1h0y8.amagi.tv/playlist/amg01415-waterbearnetwor-waterbear-samsunguk/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "wedotv Big Stories",
+                "logo": "wedotv-big-stories.webp",
+                "stream_url": "https://amg00735-videosolutionsa-wedobigdocs-ono-0urlz.amagi.tv/playlist/amg00735-videosolutionsa-wedobigdocs-ono/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "WildEarth",
+                "logo": "wildearth.webp",
+                "stream_url": "https://dqga3jatxofgx.cloudfront.net/WildEarth.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Wonder",
+                "logo": "wonder.webp",
+                "stream_url": "https://lds-wonder-samsungau.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            }
+        ]
+    },
+    {
+        "name": "Business",
+        "image": "business.webp",
+        "is_featured": false,
+        "channels": [
+            {
+                "name": "Bloomberg TV",
+                "logo": "bloomberg-tv.webp",
+                "stream_url": "https://bloomberg.com/media-manifest/streams/us.m3u8",
+                "is_featured": true
+            },
+            {
+                "name": "NDTV Profit",
+                "logo": "ndtv-profit.webp",
+                "stream_url": "https://ndtvprofit.akamaized.net/hls/live/2107404/ndtvprofit/chunklist_5.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Yahoo! Finance",
+                "logo": "yahoo-finance.webp",
+                "stream_url": "https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Fox Business Network",
+                "logo": "fox-business-network.webp",
+                "stream_url": "https://247preview.foxbusiness.com/hls/live/2020026/fbnv3preview/primary.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "30A Investment Pitch",
+                "logo": "30a-investment-pitch.webp",
+                "stream_url": "https://30a-tv.com/feeds/xodglobal/30atv.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Al Arabiya Business",
+                "logo": "al-arabiya-business.webp",
+                "stream_url": "https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Asharq News",
+                "logo": "asharq-news.webp",
+                "stream_url": "https://live-news.asharq.com/asharq.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Biz TV",
+                "logo": "biz-tv.webp",
+                "stream_url": "https://2-fss-1.streamhoster.com/pl_154/205722-2251224-1/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Bizz TV",
+                "logo": "bizz-tv.webp",
+                "stream_url": "https://stream.bizzmedia.biz/bizz_tv/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DeFiance Media",
+                "logo": "defiance-media.webp",
+                "stream_url": "https://amg01529-defiancetv-defiancemedia-glewed-tre8x.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "FINTECH.TV",
+                "logo": "fintech-tv.webp",
+                "stream_url": "https://ftv247iovescdn1.fintech.tv/hls/main.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "The Bonus",
+                "logo": "the-bonus.webp",
+                "stream_url": "https://stream.ottlive.co.in/thebonus/index.m3u8",
+                "is_featured": false
+            }
+        ]
+    },
+    {
+        "name": "Education & Culture",
+        "image": "education-and-culture.webp",
+        "is_featured": false,
+        "channels": [
+            {
+                "name": "Classic Arts Showcase",
+                "logo": "classic-arts-showcase.webp",
+                "stream_url": "https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Bharati",
+                "logo": "dd-bharati.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/67cec794d8b14f9ba21f73924ac65797/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "EBS Plus 2",
+                "logo": "ebs-plus-2.webp",
+                "stream_url": "https://ebsonair.ebs.co.kr/plus2familypc/familypc1m/playlist.m3u8",
+                "is_featured": false
+            }
+        ]
+    },
+    {
+        "name": "Lifestyle",
+        "image": "lifestyle.webp",
+        "is_featured": false,
+        "channels": [
+            {
+                "name": "30A Luxe Life Discovered",
+                "logo": "30a-luxe-life-discovered.webp",
+                "stream_url": "https://30a-tv.com/feeds/vidaa/luxelife.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "30A We Love Cars",
+                "logo": "30a-we-love-cars.webp",
+                "stream_url": "https://30a-tv.com/feeds/vidaa/cars.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "AKC TV",
+                "logo": "akc-tv.webp",
+                "stream_url": "https://install.akctvcontrol.com/speed/broadcast/138/desktop-playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Antiques Road Trip",
+                "logo": "antiques-road-trip.webp",
+                "stream_url": "https://d3v8uchko88gmi.cloudfront.net/PBSART_GB.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Antiques Roadshow UK",
+                "logo": "antiques-roadshow-uk.webp",
+                "stream_url": "https://bbc-antiquesroadshowuk-1-us.roku.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "At Home with Family Handyman",
+                "logo": "at-home-with-family-handyman.webp",
+                "stream_url": "https://4279a62a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQXRIb21ld2l0aEZhbWlseUhhbmR5bWFuX0hMUw/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Autentic Travel",
+                "logo": "autentic-travel.webp",
+                "stream_url": "https://autentic-autentictravel-1-gb.samsung.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Ayush Next Communication Network",
+                "logo": "ayush-next-communication-network.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/60ab07b02a2942498cdd81f045a625a1/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Beach TV",
+                "logo": "beach-tv.webp",
+                "stream_url": "https://5ed325193d4e1.streamlock.net:444/LiveTV/BTVHD/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Bon Appétit",
+                "logo": "bon-appetit.webp",
+                "stream_url": "https://bonappetit-samsung.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Create",
+                "logo": "create.webp",
+                "stream_url": "https://2-fss-1.streamhoster.com/pl_122/amlst:201814-2122456/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Kisan",
+                "logo": "dd-kisan.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/4f053f2c12a24641bf701fb7f2376750/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Food Food",
+                "logo": "food-food.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/ffc601b3dc8d41c5b09115702538d75a/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Fun Roads",
+                "logo": "fun-roads.webp",
+                "stream_url": "https://www.funroads-hls1.com/funroads.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Gusto TV",
+                "logo": "gusto-tv.webp",
+                "stream_url": "https://563f72af.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0d1c3RvVFZfSExT/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Home.Made.Nation",
+                "logo": "home-made-nation.webp",
+                "stream_url": "https://3cfa9d89.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTGl2ZWx5UGxhY2VfSExT/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Homes Under Hammer",
+                "logo": "homes-under-hammer.webp",
+                "stream_url": "https://all3media-homes-under-the-hammer-1-au.samsung.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Horse & Country TV",
+                "logo": "horse-and-country-tv.webp",
+                "stream_url": "https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "INFAST",
+                "logo": "infast.webp",
+                "stream_url": "https://amg00861-terninternation-lifestyle-samsungau-kdlyy.amagi.tv/playlist/amg00861-terninternation-lifestyle-samsungau/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "INTRAVEL",
+                "logo": "intravel.webp",
+                "stream_url": "https://amg00861-amg00861c10-rakuten-uk-3152.playouts.now.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "InTrouble",
+                "logo": "introuble.webp",
+                "stream_url": "https://amg00861-amg00861c6-stirr-us-8229.playouts.now.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NBC LX Home",
+                "logo": "nbc-lx-home.webp",
+                "stream_url": "https://dn7vkzd5khpp3.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-jnz0hbnuaajo2/b3d9d2ee-94c1-4de2-bb46-b1ed009f4f30/4.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NDTV Good Times",
+                "logo": "ndtv-good-times.webp",
+                "stream_url": "https://d2gvyg6lvauoko.cloudfront.net/230226/ndtvgoodtimes/chunks.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Outdoor America",
+                "logo": "outdoor-america.webp",
+                "stream_url": "https://d1e354daam8g5r.cloudfront.net/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Outside TV",
+                "logo": "outside-tv.webp",
+                "stream_url": "https://desdobebr2wri.cloudfront.net/Outside.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Palm Beaches TV",
+                "logo": "palm-beaches-tv.webp",
+                "stream_url": "https://live.feed.thepalmbeaches.tv/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "PBS Antiques Roadshow",
+                "logo": "pbs-antiques-roadshow.webp",
+                "stream_url": "https://amg00953-pbsusa-antiroadshow-xumo-x6ud5.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Pocono Television Network",
+                "logo": "pocono-television-network.webp",
+                "stream_url": "https://dfoiz3dv1euv7.cloudfront.net/ptnlive-s3/live1.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "PowerNation TV",
+                "logo": "powernation-tv.webp",
+                "stream_url": "https://amg01258-raycomsports-powernationau-samsungau-18bwc.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "PursuitUP",
+                "logo": "pursuitup.webp",
+                "stream_url": "https://d1p1siomv3cm7b.cloudfront.net/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Smart LifeStyle TV",
+                "logo": "smart-lifestyle-tv.webp",
+                "stream_url": "https://brightstar-sls-pull-secure.akamaized.net/brightstarsls/stream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "So... Real",
+                "logo": "so-real.webp",
+                "stream_url": "https://all3media-soreal-1-gb.samsung.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "SPEEDVISION",
+                "logo": "speedvision.webp",
+                "stream_url": "https://linear-1683.frequency.stream/mt/vizio/1683/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Tastemade",
+                "logo": "tastemade.webp",
+                "stream_url": "https://rakutenaa-tm-intl-aus-rakuten-eu-n1gtg.amagi.tv/playlist/rakutenAA-tm-intl-aus-rakuten-eu/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "The Design Network",
+                "logo": "the-design-network.webp",
+                "stream_url": "https://amg00441-amg00441c1-rakuten-us-6050.playouts.now.amagi.tv/playlist/amg00441-thedesignnetworkllcfast-thedesignnetwork-rakutenus/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "The Jamie Oliver Channel",
+                "logo": "the-jamie-oliver-channel.webp",
+                "stream_url": "https://d3i68hpvh19xjd.cloudfront.net/JamieOliver_GB.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "This Old House",
+                "logo": "this-old-house.webp",
+                "stream_url": "https://thisoldhouse-2-us.roku.wurl.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Tiny House Nation",
+                "logo": "tiny-house-nation.webp",
+                "stream_url": "https://42bea5f2.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fVGlueUhvdXNlTmF0aW9uX0hMUw/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Waypoint TV",
+                "logo": "waypoint-tv.webp",
+                "stream_url": "https://djb4ma5fajjay.cloudfront.net/Waypoint_TV.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Wild TV",
+                "logo": "wild-tv.webp",
+                "stream_url": "https://dfhsahpa45kk2.cloudfront.net/scheduler/scheduleMaster/476.m3u8",
+                "is_featured": false
+            }
+        ]
+    },
+    {
+        "name": "Religious",
+        "image": "religious.webp",
+        "is_featured": false,
+        "channels": [
+            {
+                "name": "3:16 Channel",
+                "logo": "3-16-channel.webp",
+                "stream_url": "https://316hls.wns.live/hls/stream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Aastha",
+                "logo": "aastha.webp",
+                "stream_url": "https://aasthaott.akamaized.net/110923/smil:aasthatv.smil/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Aastha Bhajan",
+                "logo": "aastha-bhajan.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/218f9e64bdce42369500e93cff50572f/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Aastha International",
+                "logo": "aastha-international.webp",
+                "stream_url": "https://aasthaott.akamaized.net/110923/smil:aasthausa.smil/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Aastha Prime 1",
+                "logo": "aastha-prime-1.webp",
+                "stream_url": "https://aasthaott.akamaized.net/110923/smil:aasthaprime1.smil/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Alkarma TV Australia",
+                "logo": "alkarma-tv-australia.webp",
+                "stream_url": "https://5a8308add0b31.streamlock.net/alkarmatv.com/alkarmaau.smil/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Almagd TV North America",
+                "logo": "almagd-tv-north-america.webp",
+                "stream_url": "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Amazing Facts TV",
+                "logo": "amazing-facts-tv.webp",
+                "stream_url": "https://hlspackager.akamaized.net/live/DB/AMAZING_FACTS/HLS/AMAZING_FACTS.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Angel TV",
+                "logo": "angel-tv.webp",
+                "stream_url": "https://janya-digimix.akamaized.net/vglive-sk-904559/africa/ngrp:angelafrica_all/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Bhakti Play",
+                "logo": "bhakti-play.webp",
+                "stream_url": "https://cc-pisq3rszc5kpz.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-pisq3rszc5kpz/OTM/OTM_BhaktiFlix-SCTE_SAMSUNG/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Bless TV",
+                "logo": "bless-tv.webp",
+                "stream_url": "https://932y483pdjv8-hls-live.5centscdn.com/blesstv/d0dbe915091d400bd8ee7f27f0791303.sdp/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Catholic Faith Network",
+                "logo": "catholic-faith-network.webp",
+                "stream_url": "https://uni8rtmp.tulix.tv/cfntv/cfntv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Catholic TV",
+                "logo": "catholic-tv.webp",
+                "stream_url": "https://catholictvhd-lh.akamaized.net/hls/live/2043390/CTVLiveHD/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "CBN Family",
+                "logo": "cbn-family.webp",
+                "stream_url": "https://fastly.live.brightcove.com/6380399588112/us-east-1/734546207001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiczFpM3ZpLmVncmVzcy50N2M3emwiLCJhY2NvdW50X2lkIjoiNzM0NTQ2MjA3MDAxIiwiZWhuIjoiZmFzdGx5LmxpdmUuYnJpZ2h0Y292ZS5jb20iLCJpc3MiOiJibGl2ZS1wbGF5YmFjay1zb3VyY2UtYXBpIiwic3ViIjoicGF0aG1hcHRva2VuIiwiYXVkIjpbIjczNDU0NjIwNzAwMSJdLCJqdGkiOiI2MzgwMzk5NTg4MTEyIn0.LYfIeObmX4AEStY_xCnPZwMJHXgOAPFMTKfztq-9F8U/playlist-hls.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "CBN Gospel",
+                "logo": "cbn-gospel.webp",
+                "stream_url": "https://59d39900ebfb8.streamlock.net/ccbn/ccbn/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "CBN News",
+                "logo": "cbn-news.webp",
+                "stream_url": "https://fastly.live.brightcove.com/6380396819112/us-east-1/734546207001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiczFpM3ZpLmVncmVzcy50N2M3emwiLCJhY2NvdW50X2lkIjoiNzM0NTQ2MjA3MDAxIiwiZWhuIjoiZmFzdGx5LmxpdmUuYnJpZ2h0Y292ZS5jb20iLCJpc3MiOiJibGl2ZS1wbGF5YmFjay1zb3VyY2UtYXBpIiwic3ViIjoicGF0aG1hcHRva2VuIiwiYXVkIjpbIjczNDU0NjIwNzAwMSJdLCJqdGkiOiI2MzgwMzk2ODE5MTEyIn0.GDYp4IWtzwPkupEWeeOavnioVknO-Ev3UGlHvM1rE6I/playlist-hls.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "CBN TV",
+                "logo": "cbn-tv.webp",
+                "stream_url": "https://5790d294af2dc.streamlock.net/CBNVI/CBNVI/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Channel Divya",
+                "logo": "channel-divya.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/40f46fa036df45ee9d28b6eda42eb27c/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Charity TV",
+                "logo": "charity-tv.webp",
+                "stream_url": "https://652930de05533.streamlock.net/live/ngrp:livestream_all/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "CTN",
+                "logo": "ctn.webp",
+                "stream_url": "https://d3k5y954fiztgy.cloudfront.net/FREECAST/CTN-2b0dd347-f7b0-e7ed-9096-68966d29db50/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DG:TV",
+                "logo": "dg-tv.webp",
+                "stream_url": "https://mdn.dg.church/673ac57a073a4-1/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Dharm Sandesh",
+                "logo": "dharm-sandesh.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/aed713462c734923aac946a547265288/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Disha TV",
+                "logo": "disha-tv.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/dishatv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Elevation Church Network",
+                "logo": "elevation-church-network.webp",
+                "stream_url": "https://linear-1066.frequency.stream/dist/stirr/1066/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Fateh TV",
+                "logo": "fateh-tv.webp",
+                "stream_url": "https://stream.ottlive.co.in/fatehtv/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Firstlight",
+                "logo": "firstlight.webp",
+                "stream_url": "https://uni01rtmp.tulix.tv/firstlight/firstlight.smil/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Genesis Science Network",
+                "logo": "genesis-science-network.webp",
+                "stream_url": "https://2-fss-1.streamhoster.com/pl_122/amlst:206018-2645902/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "GOD TV",
+                "logo": "god-tv.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/211125/godtv/chunks.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "God's Learning Channel",
+                "logo": "gods-learning-channel.webp",
+                "stream_url": "https://2-fss-1.streamhoster.com/pl_122/200562-1176456-1/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Hare Krsna Music",
+                "logo": "hare-krsna-music.webp",
+                "stream_url": "https://d1y1fq5zo7b6pt.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hkmusic/HKTV/HKMusic/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Hare Krsna Pravachan",
+                "logo": "hare-krsna-pravachan.webp",
+                "stream_url": "https://dcn72a38509t.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hkpravachan/HKTV/HKPravachan/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Hare Krsna TV",
+                "logo": "hare-krsna-tv.webp",
+                "stream_url": "https://zenga.hk.harekrsnatv.com/harekrsna/tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "It Is Written TV",
+                "logo": "it-is-written-tv.webp",
+                "stream_url": "https://itiswrittentv.akamaized.net/xR8gyATuHMVx69u9G79DXnpNRL/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Joel Osteen Network",
+                "logo": "joel-osteen-network.webp",
+                "stream_url": "https://linear-860.frequency.stream/mt/vizio/860/hls/master/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "LLBN His Word",
+                "logo": "llbn-his-word.webp",
+                "stream_url": "https://brightstar-hisword-pull-secure.akamaized.net/brightstarhisword/stream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "LoveWorld Arabic",
+                "logo": "loveworld-arabic.webp",
+                "stream_url": "https://go5lm6a6dawb-hls-live.5centscdn.com/lwarabic/53132d996b4263ec0d7b602292c46eaf.sdp/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Mahotsav TV",
+                "logo": "mahotsav-tv.webp",
+                "stream_url": "https://livetv.mahotsavtv.com/mahotsavtv/playout/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Mercy TV India",
+                "logo": "mercy-tv-india.webp",
+                "stream_url": "https://5dd3981940faa.streamlock.net/mercytv/mercytv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Mercy TV Sierra Leone",
+                "logo": "mercy-tv-sierra-leone.webp",
+                "stream_url": "https://cdn-cloudfront.eu-central-1.prod.ingest.aws-infra.dacast.com/live/bff8bd53-ee89-2c76-6a51-95a0003f7d96/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Moj TV",
+                "logo": "moj-tv.webp",
+                "stream_url": "https://mojhls.wns.live/hls/stream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NRBTV",
+                "logo": "nrbtv.webp",
+                "stream_url": "https://uni6rtmp.tulix.tv/nrbnetwork/myStream.sdp/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Om Shanti",
+                "logo": "om-shanti.webp",
+                "stream_url": "https://webcastcdnbkwsu.b-cdn.net/live/godlywood_1/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Panjab TV",
+                "logo": "panjab-tv.webp",
+                "stream_url": "https://panjabtv.akamaized.net/panjabtv/panjabtvhlsout/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Pent TV",
+                "logo": "pent-tv.webp",
+                "stream_url": "https://playlist.dacast.com/live/a72117af-d78e-7ffe-7c12-1af6cd4a8483-live-42172a86-494b-a866-498f-dbaff4b5e3c0/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Revelation TV",
+                "logo": "revelation-tv.webp",
+                "stream_url": "https://stream.mdc.akamaized.net/live/20260615/ngrp:revelationtvhd.stream_web/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Riddim & Hope TV",
+                "logo": "riddim-and-hope-tv.webp",
+                "stream_url": "https://6zklxwavdw9b-hls-live.5centscdn.com/RIDDIMNHOPE/0954119dc19d9003dd5f4bb37b3f559e.sdp/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "RTN Chicago",
+                "logo": "rtn-chicago.webp",
+                "stream_url": "https://651c69fa2ff4e.streamlock.net/3707/live1/chunklist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Sadhna",
+                "logo": "sadhna.webp",
+                "stream_url": "https://6n3yow8pl9ok-hls-live.5centscdn.com/sadhanalivetv/live.stream/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Sankhya TV",
+                "logo": "sankhya-tv.webp",
+                "stream_url": "https://5c59fd5680a05.streamlock.net/live/_definst_/ngrp:SANKHYATV.stream_all/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Sanskar TV",
+                "logo": "sanskar-tv.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/bc57af15b4df4200af5fa4c1d6ab0a72/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Santvani Channel",
+                "logo": "santvani-channel.webp",
+                "stream_url": "https://d1hyhsds9hb4o2.cloudfront.net/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Sarv Dharm Sangam",
+                "logo": "sarv-dharm-sangam.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/sarvdharmsangam/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Satsang TV",
+                "logo": "satsang-tv.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/e903e03c2b414ee0b74db68d7779ccad/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Sharnam TV",
+                "logo": "sharnam-tv.webp",
+                "stream_url": "https://d1msejlow1t3l4.cloudfront.net/fta/sharanamtv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Shubh TV",
+                "logo": "shubh-tv.webp",
+                "stream_url": "https://d2g1vdc6ozl2o8.cloudfront.net/out/v1/0a0dc7d7911b4fddbb4dfc963fdd4b9e/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Supreme Master TV",
+                "logo": "supreme-master-tv.webp",
+                "stream_url": "https://lbs-us1.suprememastertv.com/720p.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TBN Pacific",
+                "logo": "tbn-pacific.webp",
+                "stream_url": "https://broadcast.tbnpacific.org.au:4430/stream/TBNPacificTV/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TCT",
+                "logo": "tct.webp",
+                "stream_url": "https://d16yptpbiuldtt.cloudfront.net/0b4ebb8be00f40ee83c024f661a85dcd/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Total Bhakti",
+                "logo": "total-bhakti.webp",
+                "stream_url": "https://d34z4embz0hjf6.cloudfront.net/out/v1/d55b3323a9f142638f897378f0b526fe/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Vedic",
+                "logo": "vedic.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/5812b1a12b62482f83c38f9c8d34cb5a/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "World Harvest TV",
+                "logo": "world-harvest-tv.webp",
+                "stream_url": "https://597865f6e4114.streamlock.net/live/leseaorigin.stream/playlist.m3u8",
+                "is_featured": false
+            }
+        ]
+    },
+    {
+        "name": "International",
+        "image": "international.webp",
+        "is_featured": false,
+        "channels": [
+            {
+                "name": "111 TV",
+                "logo": "111-tv.webp",
+                "stream_url": "https://5db313b643fd8.streamlock.net/111/111/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "2M Monde",
+                "logo": "2m-monde.webp",
+                "stream_url": "https://d2qh3gh0k5vp3v.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-n6pess5lwbghr/2M_ES.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Adinkra TV",
+                "logo": "adinkra-tv.webp",
+                "stream_url": "https://59d39900ebfb8.streamlock.net/adinkratvny/adinkratvny/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Al Shallal TV",
+                "logo": "al-shallal-tv.webp",
+                "stream_url": "https://amg01480-alshallalfze-alshallal-ono-q0hfg.amagi.tv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Alawla TV",
+                "logo": "alawla-tv.webp",
+                "stream_url": "https://live.alawla.tv/hls/stream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "C31 Melbourne",
+                "logo": "c31-melbourne.webp",
+                "stream_url": "https://d1k6kax80wecy5.cloudfront.net/RLnAKY/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Canaf54 TV",
+                "logo": "canaf54-tv.webp",
+                "stream_url": "https://5caf24a595d94.streamlock.net:1937/pvyugfkzkc/pvyugfkzkc/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Channel 44",
+                "logo": "channel-44.webp",
+                "stream_url": "https://d1k6kax80wecy5.cloudfront.net/WFqZJc/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DBS TV",
+                "logo": "dbs-tv.webp",
+                "stream_url": "https://stream.dbstvstlucia.com/hls/dbstv_main.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Arun Prabha",
+                "logo": "dd-arun-prabha.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/308556d9fd1246adb479ef012a39bbfe/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Assam",
+                "logo": "dd-assam.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/d380bf5c167b4319a46cdd8204bc26b2/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Bihar",
+                "logo": "dd-bihar.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/380b0765f87741a4812bc952ec6fbf21/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Chhattisgarh",
+                "logo": "dd-chhattisgarh.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/5078083881bc489ea14f4c85e7abe4d6/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Haryana",
+                "logo": "dd-haryana.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/950fc69666474351bde0a32b9600c804/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Himachal Pradesh",
+                "logo": "dd-himachal-pradesh.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/afd2e335b0ba40eb9bdf1096118c6ede/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Jharkhand",
+                "logo": "dd-jharkhand.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/e8c3741f8c154d3185831f4e31777fb2/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Kashir",
+                "logo": "dd-kashir.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/8a59a828e80c49d0958925950cec0204/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Madhya Pradesh",
+                "logo": "dd-madhya-pradesh.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b5256b391a7c4ae6977535b73fd6f591/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Manipur",
+                "logo": "dd-manipur.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/8b75afc6576f450e8f554b6c877681d2/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Meghalaya",
+                "logo": "dd-meghalaya.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/4f81bc8d13dd49b484da35988abb8729/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Nagaland",
+                "logo": "dd-nagaland.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/29c92e0bef954a6d9b0908d1be29c1f0/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Rajasthan",
+                "logo": "dd-rajasthan.webp",
+                "stream_url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/5b6bbbf682b741ecbe279f75a4a9a3e6/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Urdu",
+                "logo": "dd-urdu.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/9b91e9007e754db39a8b32c6bfc5b24a/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Uttar Pradesh",
+                "logo": "dd-uttar-pradesh.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/70d4f6874fa64032a685e3123520f07d/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "DD Uttarakhand",
+                "logo": "dd-uttarakhand.webp",
+                "stream_url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/a70323c56ac647c2a8c8fc34e4c73912/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Flowers TV USA",
+                "logo": "flowers-tv-usa.webp",
+                "stream_url": "https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/flowers_nim_https/050522/flowers/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Fortis TV",
+                "logo": "fortis-tv.webp",
+                "stream_url": "https://stream.fortistv.com/hls/fortis-news/index.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Ishtar TV",
+                "logo": "ishtar-tv.webp",
+                "stream_url": "https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Kameme TV",
+                "logo": "kameme-tv.webp",
+                "stream_url": "https://kamemetv.co.ke/hls/ktv.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Kaumudy TV",
+                "logo": "kaumudy-tv.webp",
+                "stream_url": "https://oqgdrkxby4rm-hls-live.5centscdn.com/kaumudytv/live.stream/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "KTV Uganda",
+                "logo": "ktv-uganda.webp",
+                "stream_url": "https://stream.kingdommediaug.com/ktv/video.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Kurdsat",
+                "logo": "kurdsat.webp",
+                "stream_url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Latest TV",
+                "logo": "latest-tv.webp",
+                "stream_url": "https://5a0e89631aa14.streamlock.net/live/LatestTelevision/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Lixdof TV",
+                "logo": "lixdof-tv.webp",
+                "stream_url": "https://2nbyjq47d53k-hls-live.5centscdn.com/Lixdofmultimedia/f55247a8bae691deb0ae56982af2d6bf.sdp/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Med.TV",
+                "logo": "med-tv.webp",
+                "stream_url": "https://med-tv-it.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-medtv-1-restreaming/bitok/eyJzdGlkIjoiMGUzYjU2OWQtYTY3NC00ZDQxLThmZmMtNjA2NWU5YzMwNTViIiwibWt0IjoiaXQiLCJjaCI6IjUiLCJwdGYiOjV9/hls/main.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "MNB World",
+                "logo": "mnb-world.webp",
+                "stream_url": "https://live.mnb.mn/hls/mnb_world.stream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NTV Canada",
+                "logo": "ntv-canada.webp",
+                "stream_url": "https://2-fss-1.streamhoster.com/pl_122/201748-1431018-1/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "NTV+ Canada",
+                "logo": "ntv-plus-canada.webp",
+                "stream_url": "https://2-fss-1.streamhoster.com/pl_122/201748-1431018-1/chunklist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Peer TV South Tyrol",
+                "logo": "peer-tv-south-tyrol.webp",
+                "stream_url": "https://iptv.peer.biz/live/peertv-en.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Pointe TV",
+                "logo": "pointe-tv.webp",
+                "stream_url": "https://tv.pointville.ag/hls/mystream.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Qatar Television",
+                "logo": "qatar-television.webp",
+                "stream_url": "https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Qatar Television 2",
+                "logo": "qatar-television-2.webp",
+                "stream_url": "https://qatartv.akamaized.net/hls/live/20000611/qtv2/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Samarra TV",
+                "logo": "samarra-tv.webp",
+                "stream_url": "https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Silk Way",
+                "logo": "silk-way.webp",
+                "stream_url": "https://hlspackager.akamaized.net/live/DB/SILKWAY/SILKWAY/SILKWAY.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TLN",
+                "logo": "tln.webp",
+                "stream_url": "https://uni01rtmp.tulix.tv/kqsltv/kqsltv/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "TV10",
+                "logo": "tv10.webp",
+                "stream_url": "https://5c46fa289c89f.streamlock.net/pub1live/mystream/playlist.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Vii MEDIA",
+                "logo": "vii-media.webp",
+                "stream_url": "https://viimedia.akamaized.net/viimedia/master.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Wazobia Max TV Nigeria",
+                "logo": "wazobia-max-tv-nigeria.webp",
+                "stream_url": "https://wazobia.live:8333/channel/wmax.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Wazobia Max TV Port-Harcourt",
+                "logo": "wazobia-max-tv-port-harcourt.webp",
+                "stream_url": "https://wazobia.live:8333/channel/wmaxph.m3u8",
+                "is_featured": false
+            },
+            {
+                "name": "Zagros TV",
+                "logo": "zagros-tv.webp",
+                "stream_url": "https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8",
+                "is_featured": false
+            }
+        ]
+    }
+]

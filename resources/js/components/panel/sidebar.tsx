@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
 import { useNavigation } from '@/components/panel/navigation';
+import { useKeptScroll } from '@/lib/use-kept-scroll';
 import type { AuthUser } from '@/types';
 
 interface SidebarProps {
@@ -10,6 +11,7 @@ interface SidebarProps {
 
 export function Sidebar({ user, isCollapsed = false }: SidebarProps) {
     const sections = useNavigation(user);
+    const keptScroll = useKeptScroll<HTMLElement>();
     const labelClass = `whitespace-nowrap transition-opacity duration-200 ${isCollapsed ? 'opacity-0' : ''}`;
 
     return (
@@ -29,7 +31,7 @@ export function Sidebar({ user, isCollapsed = false }: SidebarProps) {
                 />
             </Link>
 
-            <nav aria-label="Panel" className="no-scrollbar flex-1 space-y-6 overflow-x-hidden overflow-y-auto px-3 py-5">
+            <nav {...keptScroll} aria-label="Panel" className="no-scrollbar flex-1 space-y-6 overflow-x-hidden overflow-y-auto px-3 py-5">
                 {sections.map((section) => (
                     <div key={section.title}>
                         <p className={`px-3 text-xs font-medium text-slate-500 ${labelClass}`}>{section.title}</p>

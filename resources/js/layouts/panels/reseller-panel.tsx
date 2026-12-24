@@ -7,17 +7,19 @@ import { NotificationBell } from '@/components/panel/notification-bell';
 import { PageHeading } from '@/components/panel/page-heading';
 import { UserMenu } from '@/components/panel/user-menu';
 import type { PanelProps } from '@/layouts/panel-layout';
+import { useKeptScroll } from '@/lib/use-kept-scroll';
 import type { AuthUser } from '@/types';
 
 function ResellerSidebar({ user }: { user: AuthUser }) {
     const sections = useNavigation(user);
+    const keptScroll = useKeptScroll<HTMLElement>();
 
     return (
         <div className="flex h-full flex-col bg-white">
             <Link href={user.dashboard_url} aria-label="Dashboard" className="flex h-20 shrink-0 items-center px-6">
                 <img src="/images/logo.svg" alt="" width={138} height={37} />
             </Link>
-            <nav aria-label="Panel" className="flex-1 space-y-6 overflow-y-auto px-4 py-3">
+            <nav {...keptScroll} aria-label="Panel" className="flex-1 space-y-6 overflow-y-auto px-4 py-3">
                 {sections.map((section) => (
                     <div key={section.title}>
                         <p className="px-3 text-xs font-medium text-slate-500">{section.title}</p>

@@ -1,6 +1,7 @@
 import { TriangleAlert } from 'lucide-react';
-import { useEffect, useId, useRef } from 'react';
+import { useId } from 'react';
 import { Button } from '@/components/ui/button';
+import { Modal } from '@/components/ui/modal';
 
 interface ConfirmDialogProps {
     isOpen: boolean;
@@ -22,28 +23,15 @@ export function ConfirmDialog({
     onConfirm,
     onClose,
 }: ConfirmDialogProps) {
-    const dialogRef = useRef<HTMLDialogElement>(null);
     const id = useId();
 
-    useEffect(() => {
-        const dialog = dialogRef.current;
-
-        if (isOpen && !dialog?.open) {
-            dialog?.showModal();
-        } else if (!isOpen) {
-            dialog?.close();
-        }
-    }, [isOpen]);
-
     return (
-        <dialog
-            ref={dialogRef}
+        <Modal
+            isOpen={isOpen}
+            onClose={onClose}
             role="alertdialog"
             aria-labelledby={`${id}-title`}
             aria-describedby={`${id}-description`}
-            onClose={onClose}
-            onClick={(event) => event.target === event.currentTarget && onClose()}
-            className="m-auto w-[calc(100%-2rem)] max-w-md scale-95 rounded-2xl bg-white p-0 opacity-0 shadow-2xl transition-all transition-discrete duration-200 backdrop:bg-slate-950/50 backdrop:opacity-0 backdrop:backdrop-blur-sm backdrop:transition-all backdrop:transition-discrete backdrop:duration-200 open:scale-100 open:opacity-100 open:backdrop:opacity-100 starting:open:scale-95 starting:open:opacity-0 starting:open:backdrop:opacity-0"
         >
             <div className="p-6 text-center sm:text-left">
                 <div className="sm:flex sm:gap-4">
@@ -68,6 +56,6 @@ export function ConfirmDialog({
                     </Button>
                 </div>
             </div>
-        </dialog>
+        </Modal>
     );
 }

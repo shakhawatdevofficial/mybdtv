@@ -17,11 +17,13 @@ use App\Http\Controllers\Admin\SmsSettingController;
 use App\Http\Controllers\Admin\SubscriberController;
 use App\Http\Controllers\Admin\TestMailController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\UserExportController;
 use App\Http\Controllers\Admin\UserStatusController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/users/export', UserExportController::class)->name('users.export');
     Route::patch('/users/{user}/status', UserStatusController::class)->name('users.status');
     Route::resource('users', UserController::class)->except('show');
     Route::patch('/channel-categories/{channel_category}/flags', ChannelCategoryFlagController::class)->name('channel-categories.flags');

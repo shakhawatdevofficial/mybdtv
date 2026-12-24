@@ -1,8 +1,9 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { Download, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { UserExportDialog } from '@/components/panel/user-export-dialog';
 import { Avatar } from '@/components/ui/avatar';
-import { buttonClass } from '@/components/ui/button';
+import { Button, buttonClass } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Pagination } from '@/components/ui/pagination';
@@ -34,6 +35,7 @@ export default function UsersIndex({ users, filters, roles }: UsersIndexProps) {
         setIsConfirmOpen(true);
     };
 
+    const [isExportOpen, setIsExportOpen] = useState(false);
     const [toDeactivate, setToDeactivate] = useState<UserData | null>(null);
     const [isDeactivateOpen, setIsDeactivateOpen] = useState(false);
     const [isSavingStatus, setIsSavingStatus] = useState(false);
@@ -99,10 +101,16 @@ export default function UsersIndex({ users, filters, roles }: UsersIndexProps) {
             title="Users"
             description="Create reseller and ISP accounts, and manage everyone who can sign in."
             action={
-                <Link href="/admin/users/create" className={buttonClass()}>
-                    <Plus className="size-4" />
-                    Add user
-                </Link>
+                <div className="flex flex-wrap gap-2">
+                    <Button type="button" variant="secondary" onClick={() => setIsExportOpen(true)}>
+                        <Download className="size-4" />
+                        Export
+                    </Button>
+                    <Link href="/admin/users/create" className={buttonClass()}>
+                        <Plus className="size-4" />
+                        Add user
+                    </Link>
+                </div>
             }
         >
             <Card>
@@ -229,6 +237,8 @@ export default function UsersIndex({ users, filters, roles }: UsersIndexProps) {
                     </div>
                 )}
             </Card>
+
+            <UserExportDialog isOpen={isExportOpen} roles={roles} role={role} active={active} onClose={() => setIsExportOpen(false)} />
 
             <ConfirmDialog
                 isOpen={isDeactivateOpen}
