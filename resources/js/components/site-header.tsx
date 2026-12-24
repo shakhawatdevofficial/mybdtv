@@ -1,5 +1,5 @@
-import { Link } from '@inertiajs/react';
-import { ChevronDown, LogIn, Menu, Search, X } from 'lucide-react';
+import { Link, usePage } from '@inertiajs/react';
+import { ChevronDown, LayoutDashboard, LogIn, Menu, Search, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 interface NavItem {
@@ -31,6 +31,17 @@ const navItems: NavItem[] = [
 
 const loginClass =
     'flex h-[35px] items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 text-sm font-semibold text-white transition hover:bg-white/20';
+
+function AccountLink({ className }: { className: string }) {
+    const { user } = usePage().props.auth;
+
+    return (
+        <Link href={user?.dashboard_url ?? '/login'} className={`${loginClass} ${className}`}>
+            {user ? <LayoutDashboard className="size-3.5" /> : <LogIn className="size-3.5" />}
+            {user ? 'Dashboard' : 'Login'}
+        </Link>
+    );
+}
 
 export function SiteHeader() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -107,10 +118,7 @@ export function SiteHeader() {
                         <a href="#live-tv" aria-label="Browse channels" className="text-white transition hover:text-emerald-400">
                             <Search className="size-4 text-slate-200" />
                         </a>
-                        <a href="#" className={`${loginClass} max-sm:hidden`}>
-                            <LogIn className="size-3.5" />
-                            Login
-                        </a>
+                        <AccountLink className="max-sm:hidden" />
                         <button
                             type="button"
                             className="p-1 text-white xl:hidden"
@@ -145,10 +153,7 @@ export function SiteHeader() {
                             <a href="#app" className="rounded-full border border-emerald-500/50 bg-white/10 px-4 py-2">
                                 Download App
                             </a>
-                            <a href="#" className={`${loginClass} sm:hidden`}>
-                                <LogIn className="size-3.5" />
-                                Login
-                            </a>
+                            <AccountLink className="sm:hidden" />
                         </div>
                     </nav>
                 )}

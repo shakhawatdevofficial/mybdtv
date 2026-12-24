@@ -2,7 +2,15 @@
 
 namespace App\Providers;
 
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +27,35 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        $isProduction = $this->app->isProduction();
+
+        Model::shouldBeStrict(! $isProduction);
+        DB::prohibitDestructiveCommands($isProduction);
+        URL::forceHttps($isProduction);
+
+        Password::defaults(function () use ($isProduction): Password {
+            $rule = Password::min(8)->max(255)->letters()->numbers();
+
+            return $isProduction ? $rule->uncompromised() : $rule;
+        });
+
+        $this->configureRateLimiting();
+    }
+
+    /**
+     * Many customers can share one ISP address, so limits by IP alone are generous.
+     */
+    private function configureRateLimiting(): void
+    {
+        RateLimiter::for('login', fn (Request $request): Limit => Limit::perMinute(30)->by($request->ip()));
+
+        RateLimiter::for('register', fn (Request $request): Limit => Limit::perMinute(10)->by($request->ip()));
+
+        RateLimiter::for('password-reset', fn (Request $request): array => [
+            Limit::perMinute(10)->by('ip:'.$request->ip()),
+            Limit::perMinute(3)->by('email:'.hash('sha256', Str::lower($request->string('email')->toString()))),
+        ]);
+
+        RateLimiter::for('account', fn (Request $request): Limit => Limit::perMinute(10)->by($request->user()->id));
     }
 }

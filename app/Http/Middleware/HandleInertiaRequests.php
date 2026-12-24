@@ -37,7 +37,30 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            //
+            'auth' => fn (): array => ['user' => $this->user($request)],
+            'flash' => fn (): array => [
+                'success' => $request->session()->get('success'),
+                'error' => $request->session()->get('error'),
+            ],
+        ];
+    }
+
+    /**
+     * Share only what the header and panel need.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function user(Request $request): ?array
+    {
+        $user = $request->user();
+
+        return $user === null ? null : [
+            'name' => $user->name,
+            'email' => $user->email,
+            'role' => $user->role->value,
+            'role_label' => $user->role->label(),
+            'photo_url' => $user->photoUrl(),
+            'dashboard_url' => route($user->role->dashboardRoute(), absolute: false),
         ];
     }
 }
