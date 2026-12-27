@@ -1,0 +1,1 @@
+var e={type:`tel`,inputMode:`numeric`,autoComplete:`tel-national`,pattern:`01[3-9][0-9]{8}`,title:`Enter an 11-digit Bangladeshi mobile number, for example 01712345678`,placeholder:`01712345678`,onChange:e=>{let t=e.target.value.replace(/\D/g,``).replace(/^(00)?88(?=0)/,``).slice(0,11);t!==e.target.value&&(e.target.value=t)}};export{e as t};

@@ -1,0 +1,1 @@
+function e(e){return[{label:`Email`,value:e.email},{label:`Phone`,value:e.phone},{label:`Account type`,value:e.role_label},{label:`Member since`,value:e.joined_at}]}export{e as t};

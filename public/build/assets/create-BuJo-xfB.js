@@ -1,0 +1,1 @@
+import{t}from"./user-form-xcV_28oF.js";import{t as e}from"./panel-layout-BSS-b-lc.js";import{t as n}from"./jsx-runtime-mEn3V4v3.js";var r=n();function i({roles:n}){return r.jsx(e,{title:`Add user`,description:`An active user can sign in straight away with this password.`,children:r.jsx(t,{roles:n})})}export{i as default};
