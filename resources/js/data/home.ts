@@ -1,15 +1,11 @@
 import {
-    Film,
     Layers,
     type LucideIcon,
     Monitor,
     MonitorSmartphone,
-    Newspaper,
     Palette,
     ShieldCheck,
-    Trophy,
     Tv,
-    Users,
     Volume2,
     Zap,
 } from 'lucide-react';
@@ -17,25 +13,6 @@ import {
 const image = (name: string) => `/images/home/${name}`;
 
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.mybdtv.app';
-
-export interface Channel {
-    name: string;
-    /** Shown instead of the TV icon when set. */
-    logo?: string;
-    iconColor: string;
-    tint: string;
-}
-
-export const channels: Channel[] = [
-    { name: 'News 24 HD', iconColor: '#0a4da8', tint: '#eefbfc' },
-    { name: 'Sports+', iconColor: '#1a7431', tint: '#f0f6f1' },
-    { name: 'NTV', iconColor: '#14b8a6', tint: '#fff4f4' },
-    { name: 'Somoy TV', iconColor: '#f97316', tint: '#fff6f0' },
-    { name: 'Zee Bangla', iconColor: '#3b82f6', tint: '#f2f6fe' },
-    { name: 'Sony Sports Ten 1 HD', iconColor: '#8b5cf6', tint: '#f7f6ff' },
-    { name: 'Movie Time', iconColor: '#701043', tint: '#f6f1f3' },
-    { name: 'Channel i', iconColor: '#1a7431', tint: '#fef3f5' },
-];
 
 export interface SportsEvent {
     title: string;
@@ -50,22 +27,6 @@ export const sportsEvents: SportsEvent[] = [
     { title: 'Premier League Night', league: 'English Premier League', image: image('event-premier-league.webp'), isLive: false },
     { title: 'BPL T20 Qualifier', league: 'Bangladesh Premier League', image: image('event-bpl.webp'), isLive: false },
     { title: 'Champions League Clash', league: 'UEFA Champions League', image: image('event-champions-league.webp'), isLive: false },
-];
-
-export interface Category {
-    name: string;
-    icon: LucideIcon;
-    from: string;
-    to: string;
-}
-
-export const categories: Category[] = [
-    { name: 'Bangladesh Channels', icon: Tv, from: '#1f9050', to: '#064e26' },
-    { name: 'Premium Sports Live Coverage', icon: Trophy, from: '#1c7030', to: '#05330e' },
-    { name: 'Movies & Entertainment', icon: Film, from: '#d62f35', to: '#7a0d12' },
-    { name: 'Entertainment', icon: Film, from: '#1a57aa', to: '#052355' },
-    { name: 'Kids Channels', icon: Tv, from: '#9f2bab', to: '#4d0d59' },
-    { name: 'News Channels', icon: Newspaper, from: '#1d7433', to: '#063610' },
 ];
 
 export const benefits: { title: string; description: string; icon: LucideIcon }[] = [
@@ -90,40 +51,6 @@ export const partners = [
     { name: 'bKash', logo: image('partner-bkash.webp') },
     { name: 'Fingerprint Technology', logo: image('partner-fingerprint.webp') },
     { name: 'MyBDsms', logo: image('partner-mybdsms.webp') },
-];
-
-export interface Plan {
-    name: string;
-    description: string;
-    price: number;
-    period: string;
-    channels: string;
-    devices: string;
-    icon: LucideIcon;
-    isPopular: boolean;
-}
-
-export const plans: Plan[] = [
-    {
-        name: 'Basic',
-        description: 'Basic entertainment package.',
-        price: 200,
-        period: '3 months',
-        channels: '100+ Channels',
-        devices: '1 Device',
-        icon: Tv,
-        isPopular: false,
-    },
-    {
-        name: 'Standard',
-        description: 'Family entertainment package.',
-        price: 200,
-        period: '3 months',
-        channels: '150+ Channels',
-        devices: '2 Devices',
-        icon: Users,
-        isPopular: true,
-    },
 ];
 
 export interface Offer {
@@ -163,7 +90,7 @@ export const offers: Offer[] = [
         amount: '10%',
         description: 'On every successful recharge, get up to 10% bonus balance.',
         action: 'Recharge Now',
-        href: '#recharge',
+        href: '#packages',
         image: image('offer-recharge.webp'),
         imageClass: 'right-[9px] top-[81px] w-[128px]',
         cardClass:

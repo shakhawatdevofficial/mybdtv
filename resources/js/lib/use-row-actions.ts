@@ -5,7 +5,7 @@ interface Row {
     id: number;
 }
 
-/** The switches and the confirmed delete of a list of channels or categories. */
+/** The switches and the confirmed delete of an admin list. */
 export function useRowActions<Item extends Row>(url: string) {
     const [savingId, setSavingId] = useState<number | null>(null);
     const [itemToDelete, setItemToDelete] = useState<Item | null>(null);

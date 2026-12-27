@@ -2,10 +2,8 @@
 
 namespace Tests\Feature\Mail;
 
-use App\Mail\CampaignMail;
 use App\Mail\ConfirmSubscriptionMail;
 use App\Mail\TestMail;
-use App\Models\Campaign;
 use App\Models\MailSetting;
 use App\Models\User;
 use App\Notifications\ResetPasswordLink;
@@ -73,26 +71,6 @@ class OutgoingMailTest extends TestCase
             Mail::to('viewer@example.com')->sendNow($mail);
             $this->assertBranded($this->lastSentEmail(), 'viewer@example.com');
         }
-    }
-
-    public function test_campaign_email_escapes_html_and_offers_one_click_unsubscribe(): void
-    {
-        $campaign = Campaign::factory()->make([
-            'subject' => 'Eid offer',
-            'body' => "Line one\nLine two\n\n<script>alert(1)</script>",
-            'button_label' => 'See offer',
-            'button_url' => 'https://example.com/offer?a=1&b=2',
-        ]);
-
-        Mail::to('viewer@example.com')->sendNow(new CampaignMail($campaign, 'viewer@example.com'));
-
-        $email = $this->lastSentEmail();
-        $this->assertBranded($email, 'viewer@example.com');
-        $this->assertMatchesRegularExpression('/Line one<br\s*\/?>\s*Line two/', $email->getHtmlBody());
-        $this->assertStringNotContainsString('<script>', $email->getHtmlBody());
-        $this->assertStringContainsString('https://example.com/offer?a=1&amp;b=2', $email->getHtmlBody());
-        $this->assertSame('<'.SubscriptionLink::unsubscribe('viewer@example.com').'>', $email->getHeaders()->get('List-Unsubscribe')->getBodyAsString());
-        $this->assertSame('List-Unsubscribe=One-Click', $email->getHeaders()->get('List-Unsubscribe-Post')->getBodyAsString());
     }
 
     public function test_running_worker_uses_newly_saved_settings(): void

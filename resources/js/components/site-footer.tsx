@@ -4,11 +4,11 @@ import { SubscribeForm } from '@/components/subscribe-form';
 import { PLAY_STORE_URL } from '@/data/home';
 
 const supportLinks = [
-    { label: 'Help Center', href: '#support' },
+    { label: 'Help Center', href: '/#support' },
     { label: 'FAQs', href: '#' },
-    { label: 'How to Recharge', href: '#recharge' },
+    { label: 'How to Recharge', href: '/#packages' },
     { label: 'Connection Guide', href: '#' },
-    { label: 'Contact Support', href: '#support' },
+    { label: 'Contact Support', href: '/#support' },
 ];
 
 const legalLinks = ['Terms & Conditions', 'Privacy Policy', 'Refund & Cancellation', 'Cookie Policy'];

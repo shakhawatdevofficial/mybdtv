@@ -1,1 +1,0 @@
-import{t}from"./channel-category-form-CmyybGso.js";import{t as e}from"./panel-layout-BSS-b-lc.js";import{t as n}from"./jsx-runtime-mEn3V4v3.js";var r=n();function i({category:n}){return r.jsx(e,{title:`Edit category`,description:n.name,children:r.jsx(t,{category:n})})}export{i as default};

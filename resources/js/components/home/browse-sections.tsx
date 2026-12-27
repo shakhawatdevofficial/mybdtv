@@ -1,7 +1,10 @@
+import { Link } from '@inertiajs/react';
 import { ArrowRight, Play, Trophy, Tv } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { ChannelCard } from '@/components/channel-card';
 import { Carousel } from '@/components/home/carousel';
-import { categories, type Channel, channels, type SportsEvent, sportsEvents } from '@/data/home';
+import { type SportsEvent, sportsEvents } from '@/data/home';
+import type { PublicCategory, PublicChannel } from '@/types';
 
 interface BrowseHeadingProps {
     icon?: ReactNode;
@@ -19,39 +22,23 @@ function BrowseHeading({ icon, title, description, link }: BrowseHeadingProps) {
             </h2>
             <p className="mt-1 text-sm leading-5 text-slate-500">{description}</p>
             {link && (
-                <a
+                <Link
                     href={link.href}
                     className="right-0 mt-2 inline-flex items-center gap-1 text-sm font-bold text-brand-red hover:underline md:absolute md:top-[18px] md:mt-0"
                 >
                     {link.label}
                     <ArrowRight className="size-4" />
-                </a>
+                </Link>
             )}
         </div>
     );
 }
 
-function ChannelCard({ channel }: { channel: Channel }) {
+function EventCard({ event, tabIndex }: { event: SportsEvent; tabIndex?: number }) {
     return (
         <a
             href="#packages"
-            className="flex h-28 flex-col items-center rounded-xl border border-[#e8edf3] pt-3.5 text-center text-[11.7px] font-semibold text-slate-600 transition hover:border-emerald-300"
-            style={{ backgroundImage: `linear-gradient(to bottom, #fff 45%, ${channel.tint})` }}
-        >
-            {channel.logo ? (
-                <img src={channel.logo} alt="" className="mb-[7px] h-14 w-16 object-contain" />
-            ) : (
-                <Tv className="mt-2 mb-1.5 size-[42px]" strokeWidth={1.8} style={{ color: channel.iconColor }} />
-            )}
-            <span className="w-full truncate px-1 leading-4">{channel.name}</span>
-        </a>
-    );
-}
-
-function EventCard({ event }: { event: SportsEvent }) {
-    return (
-        <a
-            href="#packages"
+            tabIndex={tabIndex}
             className="group relative flex h-[132px] items-end overflow-hidden rounded-xl bg-slate-900 bg-cover bg-center p-3 text-white"
             style={{
                 backgroundImage: `linear-gradient(to top, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.36) 50%, rgb(0 0 0 / 0.2)), url('${event.image}')`,
@@ -82,7 +69,11 @@ function EventCard({ event }: { event: SportsEvent }) {
 
 const sectionClass = 'mx-auto max-w-[1366px] px-4 lg:px-8';
 
-export function LiveChannelsSection() {
+export function LiveChannelsSection({ channels }: { channels: PublicChannel[] }) {
+    if (channels.length === 0) {
+        return null;
+    }
+
     return (
         <section id="live-tv" className="border-b border-slate-100 bg-white">
             <div className={`${sectionClass} pt-7 pb-[35px]`}>
@@ -90,15 +81,16 @@ export function LiveChannelsSection() {
                     icon={<Tv className="size-5 text-brand-red" />}
                     title="Live TV Channels"
                     description="Watch your favorite live HD channels anytime, anywhere."
-                    link={{ label: 'View All Channels', href: '#packages' }}
+                    link={{ label: 'View All Channels', href: '/channels' }}
                 />
                 <div className="mt-8">
                     <Carousel
                         items={channels}
-                        label="Next channel"
-                        className="auto-cols-[148px] gap-2.5 xl:auto-cols-fr"
-                        getKey={(channel) => channel.name}
-                        renderItem={(channel) => <ChannelCard channel={channel} />}
+                        itemLabel="channel"
+                        autoPlayMs={1000}
+                        className="auto-cols-[148px] gap-2.5 xl:auto-cols-[calc((100%-70px)/8)]"
+                        getKey={(channel) => channel.id}
+                        renderItem={(channel, tabIndex) => <ChannelCard channel={channel} tabIndex={tabIndex} />}
                     />
                 </div>
             </div>
@@ -123,10 +115,10 @@ export function SportsEventsSection() {
                 <div className="mt-7">
                     <Carousel
                         items={sportsEvents}
-                        label="Next event"
-                        className="auto-cols-[242px] gap-3 xl:auto-cols-fr"
+                        itemLabel="event"
+                        className="auto-cols-[242px] gap-3 xl:auto-cols-[calc((100%-48px)/5)]"
                         getKey={(event) => event.title}
-                        renderItem={(event) => <EventCard event={event} />}
+                        renderItem={(event, tabIndex) => <EventCard event={event} tabIndex={tabIndex} />}
                     />
                 </div>
             </div>
@@ -134,7 +126,11 @@ export function SportsEventsSection() {
     );
 }
 
-export function CategoriesSection() {
+export function CategoriesSection({ categories }: { categories: PublicCategory[] }) {
+    if (categories.length === 0) {
+        return null;
+    }
+
     return (
         <section id="categories" className="bg-white">
             <div className={`${sectionClass} pt-[33px] pb-8`}>
@@ -142,19 +138,25 @@ export function CategoriesSection() {
                     title="Explore TV Categories"
                     description="Discover live HD channels across sports, news, entertainment, kids and more."
                 />
-                <ul className="mx-auto mt-6 grid max-w-[1068px] grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                    {categories.map(({ name, icon: Icon, from, to }) => (
-                        <li key={name}>
-                            <a
-                                href="#live-tv"
-                                className="flex h-[100px] flex-col items-center justify-center gap-1.5 rounded-lg px-3 text-center text-[13px] leading-4 font-bold tracking-tight text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"
-                                style={{
-                                    backgroundImage: `radial-gradient(ellipse at 50% 20%, transparent 15%, rgb(0 0 0 / 0.25)), linear-gradient(to bottom, ${from}, ${to})`,
-                                }}
+                <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+                    {categories.map((category) => (
+                        <li key={category.slug}>
+                            <Link
+                                href={`/channels?category=${encodeURIComponent(category.slug)}`}
+                                className="group relative flex aspect-video items-end overflow-hidden rounded-lg bg-linear-to-b from-[#1f9050] to-[#064e26] text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                             >
-                                <Icon className="size-7" />
-                                {name}
-                            </a>
+                                {category.image_url && (
+                                    <img
+                                        src={category.image_url}
+                                        alt=""
+                                        loading="lazy"
+                                        className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                    />
+                                )}
+                                <span className="relative w-full truncate bg-linear-to-t from-black/85 to-transparent px-2.5 pt-6 pb-2 text-center text-[13px] leading-4 font-bold tracking-tight">
+                                    {category.name}
+                                </span>
+                            </Link>
                         </li>
                     ))}
                 </ul>

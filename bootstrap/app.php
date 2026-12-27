@@ -22,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
             __DIR__.'/../routes/isp.php',
             __DIR__.'/../routes/user.php',
             __DIR__.'/../routes/subscription.php',
+            __DIR__.'/../routes/support.php',
         ],
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
@@ -32,6 +33,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->authenticateSessions();
         // Mail apps post here without a session. The link itself is signed.
         $middleware->validateCsrfTokens(except: ['unsubscribe']);
+        // A push during a deployment must not get lost.
+        $middleware->preventRequestsDuringMaintenance(except: ['deploy']);
         $middleware->web(append: [
             EnsureUserIsActive::class,
             HandleInertiaRequests::class,

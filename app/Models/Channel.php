@@ -8,6 +8,8 @@ use App\Models\Concerns\HasSlugAndOrder;
 use Database\Factories\ChannelFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -21,6 +23,9 @@ class Channel extends Model
 {
     /** @use HasFactory<ChannelFactory> */
     use HasFactory, HasImageFile, HasSlugAndOrder;
+
+    /** Columns that toPublicArray() needs. */
+    public const array PUBLIC_COLUMNS = ['id', 'name', 'logo'];
 
     /**
      * @var array<string, mixed>
@@ -50,6 +55,27 @@ class Channel extends Model
     public static function imageColumn(): string
     {
         return 'logo';
+    }
+
+    /**
+     * What everyone may know about a channel.
+     *
+     * @return array{id: int, name: string, logo_url: string|null}
+     */
+    public function toPublicArray(): array
+    {
+        return ['id' => $this->id, 'name' => $this->name, 'logo_url' => $this->imageUrl()];
+    }
+
+    /**
+     * Channels that viewers can see. Turning a category off hides its channels too.
+     *
+     * @param  Builder<static>  $query
+     */
+    #[Scope]
+    protected function visible(Builder $query): void
+    {
+        $query->where('is_active', true)->whereRelation('category', 'is_active', true);
     }
 
     /**

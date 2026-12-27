@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
-import { ChevronDown, LayoutDashboard, LogIn, Menu, Search, X } from 'lucide-react';
+import { ChevronDown, LogIn, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { AccountMenu } from '@/components/account-menu';
 
 interface NavItem {
     label: string;
@@ -10,21 +11,20 @@ interface NavItem {
 
 const navItems: NavItem[] = [
     { label: 'Home', href: '/' },
-    { label: 'Live TV', href: '#live-tv' },
+    { label: 'Live TV', href: '/#live-tv' },
     {
         label: 'Offers',
-        href: '#offers',
+        href: '/#offers',
         children: [
-            { label: 'Latest Offers', href: '#offers' },
-            { label: 'Subscription Packages', href: '#packages' },
+            { label: 'Latest Offers', href: '/#offers' },
+            { label: 'Subscription Packages', href: '/#packages' },
         ],
     },
     {
         label: 'Support',
-        href: '#support',
+        href: '/#support',
         children: [
-            { label: 'Contact Support', href: '#support' },
-            { label: 'Quick Recharge', href: '#recharge' },
+            { label: 'Contact Support', href: '/#support' },
         ],
     },
 ];
@@ -32,23 +32,25 @@ const navItems: NavItem[] = [
 const loginClass =
     'flex h-[35px] items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 text-sm font-semibold text-white transition hover:bg-white/20';
 
-function AccountLink({ className }: { className: string }) {
-    const { user } = usePage().props.auth;
-
+function LoginLink({ className }: { className: string }) {
     return (
-        <Link href={user?.dashboard_url ?? '/login'} className={`${loginClass} ${className}`}>
-            {user ? <LayoutDashboard className="size-3.5" /> : <LogIn className="size-3.5" />}
-            {user ? 'Dashboard' : 'Login'}
+        <Link href="/login" className={`${loginClass} ${className}`}>
+            <LogIn className="size-3.5" />
+            Login
         </Link>
     );
 }
 
+/** Floats over the top of the page as a rounded bar. After a little scrolling it sticks to the top edge in full width. */
 export function SiteHeader() {
+    const { url, props } = usePage();
+    const { user } = props.auth;
+    const isHome = url.split(/[?#]/)[0] === '/';
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
 
     useEffect(() => {
-        const updateScrolled = () => setIsScrolled(window.scrollY > 40);
+        const updateScrolled = () => setIsScrolled(window.scrollY > 20);
         updateScrolled();
         window.addEventListener('scroll', updateScrolled, { passive: true });
 
@@ -58,13 +60,17 @@ export function SiteHeader() {
     const isSolid = isScrolled || isMenuOpen;
 
     return (
-        <header className="fixed inset-x-0 top-3.5 z-50 px-4 lg:px-[79px]">
+        <header
+            className={`fixed inset-x-0 z-50 transition-[top,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isScrolled ? 'top-0 px-0' : 'top-3.5 px-4 lg:px-[79px]'
+            }`}
+        >
             <div
-                className={`mx-auto max-w-[1208px] rounded-[34px] border border-white/20 backdrop-blur-md transition-colors ${
-                    isSolid ? 'bg-[#0c1823]/90' : 'bg-[#0c1823]/60'
-                }`}
+                className={`mx-auto border backdrop-blur-md transition-[max-width,border-radius,border-color,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isScrolled ? 'max-w-[100vw] rounded-none border-transparent shadow-lg shadow-black/20' : 'max-w-[1208px] rounded-[34px] border-white/20'
+                } ${isSolid ? 'bg-[#0c1823]/95' : 'bg-[#0c1823]/60'}`}
             >
-                <div className="relative flex h-[66px] items-center justify-between pr-4 pl-5 lg:pr-[25px] lg:pl-8">
+                <div className="relative mx-auto flex h-[66px] max-w-[1208px] items-center justify-between pr-4 pl-5 lg:pr-[25px] lg:pl-8">
                     <Link href="/" aria-label="MyBDTV home">
                         <img src="/images/logo-light.svg" alt="MyBDTV" width={131} height={35} />
                     </Link>
@@ -96,29 +102,26 @@ export function SiteHeader() {
                                 <a
                                     key={item.label}
                                     href={item.href}
-                                    aria-current={index === 0 ? 'page' : undefined}
-                                    className={`transition hover:text-emerald-400 ${index === 0 ? 'text-[#1fae7c]' : ''}`}
+                                    aria-current={isHome && index === 0 ? 'page' : undefined}
+                                    className={`transition hover:text-emerald-400 ${isHome && index === 0 ? 'text-[#1fae7c]' : ''}`}
                                 >
                                     {item.label}
                                 </a>
                             ),
                         )}
-                        <a href="#packages" className="flex h-8 items-center rounded-full bg-[#10b981] px-4 transition hover:bg-emerald-600">
+                        <a href="/#packages" className="flex h-8 items-center rounded-full bg-brand-red px-4 transition-colors duration-300 hover:bg-red-700">
                             Subscribe Now
                         </a>
                         <a
-                            href="#app"
-                            className="flex h-[34px] items-center rounded-full border border-emerald-500/50 bg-white/10 px-4 transition hover:bg-white/20"
+                            href="/#app"
+                            className="flex h-[34px] items-center rounded-full border border-emerald-500/50 bg-white/10 px-4 transition-colors duration-300 hover:border-brand-red hover:bg-brand-red"
                         >
                             Download App
                         </a>
                     </nav>
 
                     <div className="flex items-center gap-3 lg:gap-[18px]">
-                        <a href="#live-tv" aria-label="Browse channels" className="text-white transition hover:text-emerald-400">
-                            <Search className="size-4 text-slate-200" />
-                        </a>
-                        <AccountLink className="max-sm:hidden" />
+                        {user ? <AccountMenu user={user} /> : <LoginLink className="max-sm:hidden" />}
                         <button
                             type="button"
                             className="p-1 text-white xl:hidden"
@@ -134,7 +137,7 @@ export function SiteHeader() {
                 {isMenuOpen && (
                     <nav
                         aria-label="Mobile"
-                        className="flex flex-col gap-1 border-t border-white/10 px-5 pt-3 pb-5 text-sm font-semibold text-white xl:hidden"
+                        className="mx-auto flex max-h-[calc(100dvh-80px)] max-w-[1208px] animate-fade-up flex-col gap-1 overflow-y-auto border-t border-white/10 px-5 pt-3 pb-5 text-sm font-semibold text-white xl:hidden"
                         onClick={(event) => {
                             if ((event.target as HTMLElement).closest('a')) {
                                 setIsMenuOpen(false);
@@ -147,13 +150,13 @@ export function SiteHeader() {
                             </a>
                         ))}
                         <div className="mt-2 flex flex-wrap gap-3">
-                            <a href="#packages" className="rounded-full bg-emerald-500 px-4 py-2">
+                            <a href="/#packages" className="rounded-full bg-brand-red px-4 py-2 transition-colors duration-300 hover:bg-red-700">
                                 Subscribe Now
                             </a>
-                            <a href="#app" className="rounded-full border border-emerald-500/50 bg-white/10 px-4 py-2">
+                            <a href="/#app" className="rounded-full border border-emerald-500/50 bg-white/10 px-4 py-2 transition-colors duration-300 hover:border-brand-red hover:bg-brand-red">
                                 Download App
                             </a>
-                            <AccountLink className="sm:hidden" />
+                            {!user && <LoginLink className="sm:hidden" />}
                         </div>
                     </nav>
                 )}

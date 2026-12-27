@@ -44,4 +44,14 @@ class AnnouncementController extends Controller
 
         return back()->with('success', 'Announcement sent to '.Str::plural('user', $announcement->recipients_count, prependCount: true).'.');
     }
+
+    /**
+     * The database also deletes the notifications that users got from this announcement.
+     */
+    public function destroy(Announcement $announcement): RedirectResponse
+    {
+        $announcement->delete();
+
+        return back()->with('success', 'Announcement deleted.');
+    }
 }

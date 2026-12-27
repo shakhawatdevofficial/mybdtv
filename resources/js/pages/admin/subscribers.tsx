@@ -1,7 +1,6 @@
-import { Link, router } from '@inertiajs/react';
-import { Search, Send, Trash2 } from 'lucide-react';
+import { router } from '@inertiajs/react';
+import { Search, Trash2 } from 'lucide-react';
 import { type SyntheticEvent, useState } from 'react';
-import { buttonClass } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Pagination } from '@/components/ui/pagination';
@@ -59,13 +58,7 @@ export default function Subscribers({ subscribers, filters, statuses }: Subscrib
     return (
         <PanelLayout
             title="Subscribers"
-            description="People who asked for news and offers by email. Only confirmed subscribers receive campaigns."
-            action={
-                <Link href="/admin/campaigns" className={buttonClass()}>
-                    <Send className="size-4" />
-                    Write a campaign
-                </Link>
-            }
+            description="People who asked for news and offers by email."
         >
             <Card>
                 <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:px-6 lg:flex-row">

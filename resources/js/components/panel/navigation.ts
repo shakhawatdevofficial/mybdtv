@@ -1,5 +1,5 @@
 import { usePage } from '@inertiajs/react';
-import { CreditCard, FolderOpen, KeyRound, LayoutDashboard, type LucideIcon, Mail, MailCheck, Megaphone, MessageSquareText, Send, Tv, User, Users } from 'lucide-react';
+import { CreditCard, FolderOpen, KeyRound, LayoutDashboard, LifeBuoy, type LucideIcon, Mail, MailCheck, Megaphone, MessageSquareText, Package, Tv, User, Users } from 'lucide-react';
 import type { AuthUser, Role } from '@/types';
 
 interface NavItem {
@@ -13,6 +13,11 @@ interface NavSection {
     items: NavItem[];
 }
 
+const supportSection: NavSection = {
+    title: 'Help',
+    items: [{ label: 'Support', href: '/support', icon: LifeBuoy }],
+};
+
 /** Links only one role can open. The server enforces access; this only decides what is shown. */
 const roleSections: Partial<Record<Role, NavSection[]>> = {
     admin: [
@@ -21,6 +26,7 @@ const roleSections: Partial<Record<Role, NavSection[]>> = {
             items: [
                 { label: 'Categories', href: '/admin/channel-categories', icon: FolderOpen },
                 { label: 'Channels', href: '/admin/channels', icon: Tv },
+                { label: 'Packages', href: '/admin/packages', icon: Package },
             ],
         },
         {
@@ -28,13 +34,13 @@ const roleSections: Partial<Record<Role, NavSection[]>> = {
             items: [
                 { label: 'Users', href: '/admin/users', icon: Users },
                 { label: 'Announcements', href: '/admin/announcements', icon: Megaphone },
+                { label: 'Support Tickets', href: '/admin/support-tickets', icon: LifeBuoy },
             ],
         },
         {
             title: 'Email marketing',
             items: [
                 { label: 'Subscribers', href: '/admin/subscribers', icon: MailCheck },
-                { label: 'Campaigns', href: '/admin/campaigns', icon: Send },
             ],
         },
         {
@@ -46,6 +52,9 @@ const roleSections: Partial<Record<Role, NavSection[]>> = {
             ],
         },
     ],
+    reseller: [supportSection],
+    isp: [supportSection],
+    user: [supportSection],
 };
 
 const accountSection: NavSection = {

@@ -27,16 +27,4 @@ return [
 
     ],
 
-    /*
-    |--------------------------------------------------------------------------
-    | Campaign Speed
-    |--------------------------------------------------------------------------
-    |
-    | Promotional email is spread out at this pace, so the mail server does not
-    | refuse it. Raise it only when the mail provider allows more.
-    |
-    */
-
-    'campaign_emails_per_minute' => 30,
-
 ];

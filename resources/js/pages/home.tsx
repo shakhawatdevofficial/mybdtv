@@ -10,21 +10,28 @@ import { QualitySection } from '@/components/home/quality-section';
 import { WhySection } from '@/components/home/why-section';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
+import type { PublicCategory, PublicChannel, PublicPackage } from '@/types';
 
-export default function Home() {
+interface HomeProps {
+    channels: PublicChannel[];
+    categories: PublicCategory[];
+    packages: PublicPackage[];
+}
+
+export default function Home({ channels, categories, packages }: HomeProps) {
     return (
         <>
             <Head title="Live TV, Sports & Entertainment" />
             <SiteHeader />
             <main className="reveal-sections">
                 <HeroSection />
-                <LiveChannelsSection />
+                <LiveChannelsSection channels={channels} />
                 <SportsEventsSection />
-                <CategoriesSection />
+                <CategoriesSection categories={categories} />
                 <WhySection />
                 <QualitySection />
                 <PartnersSection />
-                <PackagesSection />
+                <PackagesSection packages={packages} />
                 <OffersSection />
                 <AppSection />
                 <ContactSection />

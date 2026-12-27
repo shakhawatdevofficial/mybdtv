@@ -7,7 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 /**
- * Turns one switch of a channel or category on or off, straight from the list. Only channels have pricing.
+ * Turns one switch of a channel, category or package on or off, straight from the list. Only channels have pricing.
  */
 class UpdateChannelFlagsRequest extends FormRequest
 {

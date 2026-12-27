@@ -1,0 +1,1 @@
+function e(e){return e===1?`1 month`:`${e} months`}export{e as t};

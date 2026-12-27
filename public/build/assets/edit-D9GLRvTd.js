@@ -1,0 +1,1 @@
+import{t}from"./channel-category-form-DaRdMoct.js";import{t as e}from"./panel-layout-CYc2TVG3.js";import{t as n}from"./jsx-runtime-pGZUyPTl.js";var r=n();function i({category:n}){return r.jsx(e,{title:`Edit category`,description:n.name,children:r.jsx(t,{category:n})})}export{i as default};

@@ -3,8 +3,10 @@
 namespace Tests\Feature\Mail;
 
 use App\Enums\SubscriberStatus;
+use App\Enums\UserRole;
 use App\Mail\ConfirmSubscriptionMail;
 use App\Models\Subscriber;
+use App\Models\User;
 use App\Support\SubscriptionLink;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -87,5 +89,29 @@ class SubscriptionTest extends TestCase
         $this->post(str_replace('unsubscribe', 'subscribe/confirm', SubscriptionLink::unsubscribe('victim@example.com')))->assertForbidden();
 
         $this->assertTrue($victim->fresh()->isActive());
+    }
+
+    public function test_other_roles_cannot_see_or_delete_subscribers(): void
+    {
+        $subscriber = Subscriber::factory()->create();
+        $this->actingAs(User::factory()->role(UserRole::Reseller)->create());
+
+        $this->get('/admin/subscribers')->assertForbidden();
+        $this->delete("/admin/subscribers/{$subscriber->id}")->assertForbidden();
+    }
+
+    public function test_admin_can_filter_and_delete_subscribers(): void
+    {
+        $subscriber = Subscriber::factory()->create(['email' => 'rahim@example.com']);
+        Subscriber::factory()->status(SubscriberStatus::Unsubscribed)->create(['email' => 'karim@example.com']);
+        $this->actingAs(User::factory()->role(UserRole::Admin)->create());
+
+        $this->get('/admin/subscribers?status=active&search=rah')->assertInertia(fn (AssertableInertia $page) => $page
+            ->has('subscribers.data', 1)
+            ->where('subscribers.data.0.email', 'rahim@example.com')
+            ->where('subscribers.meta.total', 1));
+        $this->delete("/admin/subscribers/{$subscriber->id}");
+
+        $this->assertModelMissing($subscriber);
     }
 }

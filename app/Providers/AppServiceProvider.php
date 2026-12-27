@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Support\DatabaseMailTransport;
+use App\Support\HomeContent;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -46,6 +47,8 @@ class AppServiceProvider extends ServiceProvider
 
         Queue::before(fn () => DatabaseMailTransport::forgetWhenSettingsChanged());
 
+        HomeContent::forgetWhenChanged();
+
         $this->configureRateLimiting();
     }
 
@@ -66,6 +69,12 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('subscribe', fn (Request $request): array => [
             Limit::perMinute(10)->by('ip:'.$request->ip()),
             Limit::perHour(3)->by('email:'.hash('sha256', Str::lower($request->string('email')->toString()))),
+        ]);
+
+        // Every ticket and reply also emails the admins.
+        RateLimiter::for('support', fn (Request $request): array => [
+            Limit::perMinute(5)->by('minute:'.$request->user()->id),
+            Limit::perHour(30)->by('hour:'.$request->user()->id),
         ]);
 
         RateLimiter::for('account', fn (Request $request): Limit => Limit::perMinute(10)->by($request->user()->id));

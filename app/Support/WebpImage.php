@@ -54,15 +54,15 @@ class WebpImage
     }
 
     /**
-     * Save under a random name on the public disk and return the path.
+     * Save under a random name on a disk and return the path.
      */
-    public function store(string $directory): string
+    public function store(string $directory, string $disk = 'public'): string
     {
         ob_start();
         imagewebp($this->image, null, 85);
 
         $path = $directory.'/'.Str::random(40).'.webp';
-        Storage::disk('public')->put($path, (string) ob_get_clean());
+        Storage::disk($disk)->put($path, (string) ob_get_clean());
 
         return $path;
     }

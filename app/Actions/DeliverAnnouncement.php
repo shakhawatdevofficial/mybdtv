@@ -31,6 +31,7 @@ class DeliverAnnouncement
                     'notifiable_type' => $notifiableType,
                     'notifiable_id' => $user->id,
                     'data' => $data,
+                    'announcement_id' => $announcement->id,
                     'created_at' => $sentAt,
                     'updated_at' => $sentAt,
                 ])->all(),

@@ -1,0 +1,1 @@
+import{t}from"./package-form-DoXiDeeW.js";import{t as e}from"./panel-layout-CYc2TVG3.js";import{t as n}from"./jsx-runtime-pGZUyPTl.js";var r=n();function i({package:n}){return r.jsx(e,{title:`Edit package`,description:n.name,children:r.jsx(t,{item:n})})}export{i as default};

@@ -62,6 +62,24 @@ class AnnouncementTest extends TestCase
         $this->post('/admin/announcements', ['title' => 'A', 'body' => 'B', 'audience' => ''])->assertForbidden();
 
         $this->assertDatabaseCount('announcements', 0);
+
+        $announcement = Announcement::factory()->create();
+        $this->delete("/admin/announcements/{$announcement->id}")->assertForbidden();
+        $this->assertModelExists($announcement);
+    }
+
+    public function test_deleted_announcement_disappears_for_everyone_and_others_stay(): void
+    {
+        $this->actingAs(User::factory()->role(UserRole::Admin)->create());
+        $user = User::factory()->create();
+        $this->post('/admin/announcements', ['title' => 'Wrong', 'body' => 'B', 'audience' => '']);
+        $this->post('/admin/announcements', ['title' => 'Right', 'body' => 'B', 'audience' => '']);
+
+        $this->delete('/admin/announcements/'.Announcement::query()->where('title', 'Wrong')->sole()->id)->assertSessionHas('success');
+
+        $this->assertSame(['Right'], Announcement::query()->pluck('title')->all());
+        $this->assertSame(['Right'], $user->notifications()->get()->pluck('data.title')->all());
+        $this->assertDatabaseCount('notifications', 2);
     }
 
     public function test_deleting_a_user_deletes_their_notifications(): void

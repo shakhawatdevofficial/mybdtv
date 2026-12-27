@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Admin\AnnouncementController;
-use App\Http\Controllers\Admin\CampaignController;
 use App\Http\Controllers\Admin\ChannelCategoryController;
 use App\Http\Controllers\Admin\ChannelCategoryExportController;
 use App\Http\Controllers\Admin\ChannelCategoryFlagController;
@@ -12,9 +11,11 @@ use App\Http\Controllers\Admin\ChannelFlagController;
 use App\Http\Controllers\Admin\ChannelImportController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MailSettingController;
+use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\PaymentGatewayController;
 use App\Http\Controllers\Admin\SmsSettingController;
 use App\Http\Controllers\Admin\SubscriberController;
+use App\Http\Controllers\Admin\SupportTicketController;
 use App\Http\Controllers\Admin\TestMailController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserExportController;
@@ -36,18 +37,21 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/channels/import', [ChannelImportController::class, 'create'])->name('channels.import.create');
     Route::get('/channels/import/sample', [ChannelImportController::class, 'sample'])->name('channels.import.sample');
     Route::resource('channels', ChannelController::class)->except('show');
+    Route::patch('/packages/{package}/flags', [PackageController::class, 'updateFlags'])->name('packages.flags');
+    Route::resource('packages', PackageController::class)->except('show');
     Route::get('/mail-settings', [MailSettingController::class, 'edit'])->name('mail-settings.edit');
     Route::get('/sms-settings', [SmsSettingController::class, 'edit'])->name('sms-settings.edit');
     Route::get('/payment-gateway', [PaymentGatewayController::class, 'edit'])->name('payment-gateway.edit');
     Route::get('/announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
+    Route::delete('/announcements/{announcement}', [AnnouncementController::class, 'destroy'])->name('announcements.destroy');
+    Route::resource('support-tickets', SupportTicketController::class)->only(['index', 'show', 'destroy']);
+    Route::patch('/support-tickets/{support_ticket}/status', [SupportTicketController::class, 'updateStatus'])->name('support-tickets.status');
+    Route::post('/support-tickets/{support_ticket}/replies', [SupportTicketController::class, 'reply'])->middleware('throttle:30,1')->name('support-tickets.reply');
     Route::resource('subscribers', SubscriberController::class)->only(['index', 'destroy']);
-    Route::get('/campaigns', [CampaignController::class, 'index'])->name('campaigns.index');
     Route::middleware('throttle:account')->group(function (): void {
         Route::post('/channel-categories/import', [ChannelCategoryImportController::class, 'store'])->name('channel-categories.import.store');
         Route::post('/channels/import', [ChannelImportController::class, 'store'])->name('channels.import.store');
         Route::post('/announcements', [AnnouncementController::class, 'store'])->name('announcements.store');
-        Route::post('/campaigns', [CampaignController::class, 'store'])->name('campaigns.store');
-        Route::post('/campaigns/preview', [CampaignController::class, 'preview'])->name('campaigns.preview');
         Route::put('/sms-settings', [SmsSettingController::class, 'update'])->name('sms-settings.update');
         Route::post('/sms-settings/balance', [SmsSettingController::class, 'balance'])->name('sms-settings.balance');
         Route::post('/sms-settings/test', [SmsSettingController::class, 'test'])->name('sms-settings.test');

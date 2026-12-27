@@ -1,24 +1,29 @@
 import { Form } from '@inertiajs/react';
-import { Send } from 'lucide-react';
+import { Send, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input, Select, Textarea } from '@/components/ui/input';
 import { PanelLayout } from '@/layouts/panel-layout';
+import { useRowActions } from '@/lib/use-row-actions';
 import type { RoleOption } from '@/types';
 
+interface AnnouncementData {
+    id: number;
+    title: string;
+    body: string;
+    audience: string;
+    recipients_count: number;
+    sent_at: string;
+}
+
 interface AnnouncementsProps {
-    announcements: {
-        id: number;
-        title: string;
-        body: string;
-        audience: string;
-        recipients_count: number;
-        sent_at: string;
-    }[];
+    announcements: AnnouncementData[];
     roles: RoleOption[];
 }
 
 export default function Announcements({ announcements, roles }: AnnouncementsProps) {
+    const { askToDelete, itemToDelete, confirmProps } = useRowActions<AnnouncementData>('/admin/announcements');
     const audiences = [{ value: '', label: 'Everyone' }, ...roles.map((role) => ({ ...role, label: `${role.label} accounts` }))];
 
     return (
@@ -52,19 +57,36 @@ export default function Announcements({ announcements, roles }: AnnouncementsPro
                     ) : (
                         <ul className="divide-y divide-slate-100">
                             {announcements.map((announcement) => (
-                                <li key={announcement.id} className="px-5 py-4 sm:px-6">
-                                    <p className="text-sm font-semibold break-words">{announcement.title}</p>
-                                    <p className="mt-0.5 text-sm break-words whitespace-pre-line text-slate-600">{announcement.body}</p>
-                                    <p className="mt-2 text-xs text-slate-500">
-                                        {announcement.audience}, {announcement.recipients_count.toLocaleString('en-US')}{' '}
-                                        {announcement.recipients_count === 1 ? 'recipient' : 'recipients'}, {announcement.sent_at}
-                                    </p>
+                                <li key={announcement.id} className="flex items-start gap-3 py-4 pr-3 pl-5 transition-colors hover:bg-slate-50 sm:pr-4 sm:pl-6">
+                                    <div className="min-w-0 flex-1">
+                                        <p className="text-sm font-semibold break-words">{announcement.title}</p>
+                                        <p className="mt-0.5 text-sm break-words whitespace-pre-line text-slate-600">{announcement.body}</p>
+                                        <p className="mt-2 text-xs text-slate-500">
+                                            {announcement.audience}, {announcement.recipients_count.toLocaleString('en-US')}{' '}
+                                            {announcement.recipients_count === 1 ? 'recipient' : 'recipients'}, {announcement.sent_at}
+                                        </p>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        aria-label={`Delete ${announcement.title}`}
+                                        onClick={() => askToDelete(announcement)}
+                                        className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600"
+                                    >
+                                        <Trash2 className="size-4" />
+                                    </button>
                                 </li>
                             ))}
                         </ul>
                     )}
                 </Card>
             </div>
+
+            <ConfirmDialog
+                {...confirmProps}
+                title="Delete this announcement?"
+                description={`“${itemToDelete?.title}” will also disappear from the notifications of everyone who received it. This cannot be undone.`}
+                confirmLabel="Delete announcement"
+            />
         </PanelLayout>
     );
 }

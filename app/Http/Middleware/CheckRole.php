@@ -10,13 +10,13 @@ use Symfony\Component\HttpFoundation\Response;
 class CheckRole
 {
     /**
-     * Allow the request only when the signed-in user has the given role.
+     * Allow the request only when the signed-in user has one of the given roles.
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next, string $role): Response
+    public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        abort_unless($request->user()?->role === UserRole::from($role), 403);
+        abort_unless(in_array($request->user()?->role, array_map(UserRole::from(...), $roles), true), 403);
 
         return $next($request);
     }
