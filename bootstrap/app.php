@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\CheckRole;
+use App\Http\Middleware\EnsureCustomer;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SecurityHeaders;
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             __DIR__.'/../routes/user.php',
             __DIR__.'/../routes/subscription.php',
             __DIR__.'/../routes/support.php',
+            __DIR__.'/../routes/checkout.php',
         ],
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
@@ -39,7 +41,7 @@ return Application::configure(basePath: dirname(__DIR__))
             EnsureUserIsActive::class,
             HandleInertiaRequests::class,
         ]);
-        $middleware->alias(['role' => CheckRole::class]);
+        $middleware->alias(['role' => CheckRole::class, 'customer' => EnsureCustomer::class]);
         $middleware->redirectGuestsTo(fn (): string => route('login'));
         $middleware->redirectUsersTo(fn (Request $request): string => route($request->user()->role->dashboardRoute()));
     })

@@ -1,0 +1,1 @@
+import{t}from"./channel-form-CuBYZkaK.js";import{t as e}from"./panel-layout-D4u1ZpFn.js";import{t as n}from"./jsx-runtime-BlTtJSBZ.js";var r=n();function i({channel:n,categories:i,pricings:a}){return r.jsx(e,{title:`Edit channel`,description:n.name,children:r.jsx(t,{channel:n,categories:i,pricings:a})})}export{i as default};

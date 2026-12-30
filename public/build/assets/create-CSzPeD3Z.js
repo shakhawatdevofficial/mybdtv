@@ -1,1 +1,0 @@
-import{t}from"./channel-category-form-DaRdMoct.js";import{t as e}from"./panel-layout-CYc2TVG3.js";import{t as n}from"./jsx-runtime-pGZUyPTl.js";var r=n();function i({nextOrder:n}){return r.jsx(e,{title:`Add category`,description:`Channels are listed under their category.`,children:r.jsx(t,{nextOrder:n})})}export{i as default};

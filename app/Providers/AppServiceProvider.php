@@ -77,6 +77,9 @@ class AppServiceProvider extends ServiceProvider
             Limit::perHour(30)->by('hour:'.$request->user()->id),
         ]);
 
+        // Also stops trying out coupon codes.
+        RateLimiter::for('checkout', fn (Request $request): Limit => Limit::perMinute(20)->by($request->user()->id));
+
         RateLimiter::for('account', fn (Request $request): Limit => Limit::perMinute(10)->by($request->user()->id));
     }
 }

@@ -9,4 +9,6 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
+Schedule::command('app:check-payments')->everyFiveMinutes()->withoutOverlapping(10);
+
 Schedule::command('app:deploy')->everyMinute()->when(fn (): bool => DeployRequest::isWaiting())->evenInMaintenanceMode();

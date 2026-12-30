@@ -1,4 +1,4 @@
-import { LifeBuoy, Megaphone, ShieldAlert, UserCheck, UserPlus } from 'lucide-react';
+import { LifeBuoy, Megaphone, ShieldAlert, ShoppingBag, UserCheck, UserPlus } from 'lucide-react';
 import type { NotificationData } from '@/types';
 
 const icons = {
@@ -7,6 +7,7 @@ const icons = {
     'new-user': UserPlus,
     security: ShieldAlert,
     support: LifeBuoy,
+    order: ShoppingBag,
 };
 
 export function NotificationIcon({ kind }: { kind: NotificationData['kind'] }) {

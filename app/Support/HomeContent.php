@@ -84,7 +84,7 @@ class HomeContent
             ->ordered()
             ->get()
             ->map(fn (Package $package): array => $package->only([
-                'id', 'name', 'description', 'price', 'months', 'channel_count', 'device_count', 'is_featured',
+                'id', 'name', 'slug', 'description', 'price', 'months', 'channel_count', 'device_count', 'is_featured',
             ]))
             ->all();
     }

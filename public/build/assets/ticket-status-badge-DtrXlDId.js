@@ -1,0 +1,1 @@
+import{t}from"./jsx-runtime-BlTtJSBZ.js";var e=t(),n={open:`bg-sky-50 text-sky-800`,processing:`bg-amber-50 text-amber-800`,answered:`bg-emerald-50 text-emerald-800`,closed:`bg-slate-100 text-slate-600`};function r({status:t,label:r}){return e.jsx(`span`,{className:`inline-flex rounded-md px-2 py-0.5 text-xs font-medium whitespace-nowrap ${n[t]}`,children:r})}export{r as t};

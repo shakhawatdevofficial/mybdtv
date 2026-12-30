@@ -61,14 +61,16 @@ export function Sidebar({ user, isCollapsed = false }: SidebarProps) {
                 ))}
             </nav>
 
-            <Link
+            <a
                 href="/"
+                target="_blank"
+                rel="noopener"
                 title={isCollapsed ? 'View website' : undefined}
                 className="flex h-14 shrink-0 items-center gap-3 border-t border-white/10 px-6.5 text-sm font-medium text-slate-400 transition-colors hover:text-white"
             >
                 <ExternalLink className="size-5 shrink-0" />
                 <span className={labelClass}>View website</span>
-            </Link>
+            </a>
         </div>
     );
 }

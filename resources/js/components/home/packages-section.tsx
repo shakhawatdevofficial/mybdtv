@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { ArrowRight, Crown, Smartphone, Tv, Users } from 'lucide-react';
 import { formatMonths } from '@/lib/format-months';
 import type { PublicPackage } from '@/types';
@@ -37,17 +38,17 @@ function PackageCard({ item }: { item: PublicPackage }) {
                     {item.device_count} {item.device_count === 1 ? 'Device' : 'Devices'}
                 </li>
             </ul>
-            <a
-                href="#support"
+            <Link
+                href={`/checkout/${item.slug}`}
                 className={`mt-auto flex items-center justify-center gap-2 rounded-full text-sm font-semibold transition ${
                     item.is_featured
                         ? 'h-10 bg-[#0d6b2d] text-white shadow-md hover:bg-green-800'
                         : 'h-[42px] border border-green-700 bg-white text-green-700 hover:bg-green-50'
                 }`}
             >
-                View Details
+                Buy Now
                 <ArrowRight className="size-3.5" />
-            </a>
+            </Link>
         </article>
     );
 }

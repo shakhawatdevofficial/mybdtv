@@ -1,5 +1,5 @@
 import { usePage } from '@inertiajs/react';
-import { CreditCard, FolderOpen, KeyRound, LayoutDashboard, LifeBuoy, type LucideIcon, Mail, MailCheck, Megaphone, MessageSquareText, Package, Tv, User, Users } from 'lucide-react';
+import { CalendarCheck, CreditCard, FolderOpen, KeyRound, LayoutDashboard, LifeBuoy, type LucideIcon, Mail, MailCheck, Megaphone, MessageSquareText, Package, ShoppingBag, TicketPercent, Tv, User, Users } from 'lucide-react';
 import type { AuthUser, Role } from '@/types';
 
 interface NavItem {
@@ -30,6 +30,14 @@ const roleSections: Partial<Record<Role, NavSection[]>> = {
             ],
         },
         {
+            title: 'Sales',
+            items: [
+                { label: 'Orders', href: '/admin/orders', icon: ShoppingBag },
+                { label: 'Subscriptions', href: '/admin/subscriptions', icon: CalendarCheck },
+                { label: 'Coupons', href: '/admin/coupons', icon: TicketPercent },
+            ],
+        },
+        {
             title: 'Management',
             items: [
                 { label: 'Users', href: '/admin/users', icon: Users },
@@ -54,7 +62,7 @@ const roleSections: Partial<Record<Role, NavSection[]>> = {
     ],
     reseller: [supportSection],
     isp: [supportSection],
-    user: [supportSection],
+    user: [{ title: 'Packages', items: [{ label: 'My Orders', href: '/user/orders', icon: ShoppingBag }] }, supportSection],
 };
 
 const accountSection: NavSection = {

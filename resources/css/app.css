@@ -99,6 +99,10 @@
         scroll-padding-top: 90px;
     }
 
+    input::-ms-reveal {
+        display: none;
+    }
+
     button:not(:disabled) {
         cursor: pointer;
     }

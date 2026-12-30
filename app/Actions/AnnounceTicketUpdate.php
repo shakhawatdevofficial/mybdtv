@@ -5,11 +5,10 @@ namespace App\Actions;
 use App\Enums\TicketStatus;
 use App\Enums\UserRole;
 use App\Mail\SupportTicketMail;
-use App\Models\MailSetting;
 use App\Models\SupportTicket;
 use App\Models\User;
 use App\Notifications\SupportTicketUpdated;
-use Illuminate\Support\Facades\Mail;
+use App\Support\OutgoingMail;
 
 /**
  * Tells the other side of a ticket what happened. The panel shows it at once, and email goes through the queue.
@@ -26,7 +25,7 @@ class AnnounceTicketUpdate
             ->get()
             ->each(function (User $admin) use ($ticket, $sender, $message, $title): void {
                 $admin->notify(new SupportTicketUpdated($ticket, $title, "{$sender->name} ({$sender->role->label()}): {$ticket->subject}"));
-                $this->email($admin, new SupportTicketMail(
+                OutgoingMail::send($admin, new SupportTicketMail(
                     ticket: $ticket,
                     heading: $title,
                     from: "{$sender->name} ({$sender->role->label()})",
@@ -57,22 +56,12 @@ class AnnounceTicketUpdate
     private function tellOwner(SupportTicket $ticket, string $title, string $summary, ?string $message = null): void
     {
         $ticket->user->notify(new SupportTicketUpdated($ticket, $title, $summary));
-        $this->email($ticket->user, new SupportTicketMail(
+        OutgoingMail::send($ticket->user, new SupportTicketMail(
             ticket: $ticket,
             heading: $title,
             from: config('app.name').' Support',
             url: route('support.show', $ticket),
             message: $message,
         ));
-    }
-
-    /**
-     * A site that cannot send email yet still has working tickets. The panel notification is there either way.
-     */
-    private function email(User $recipient, SupportTicketMail $email): void
-    {
-        if (MailSetting::current() !== null) {
-            Mail::to($recipient->email)->send($email);
-        }
     }
 }

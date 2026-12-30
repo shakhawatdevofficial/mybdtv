@@ -1,0 +1,1 @@
+import{t}from"./package-form-DLxTFK_4.js";import{t as e}from"./panel-layout-D4u1ZpFn.js";import{t as n}from"./jsx-runtime-BlTtJSBZ.js";var r=n();function i({nextOrder:n}){return r.jsx(e,{title:`Add package`,description:`Active packages are shown on the home page.`,children:r.jsx(t,{nextOrder:n})})}export{i as default};

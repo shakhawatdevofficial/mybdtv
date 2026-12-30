@@ -8,6 +8,7 @@ use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
 use App\Notifications\NewUserRegistered;
 use App\Notifications\WelcomeUser;
+use App\Support\AfterSignIn;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
@@ -31,6 +32,6 @@ class RegisterController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return to_route($user->role->dashboardRoute());
+        return AfterSignIn::redirect($request, $user);
     }
 }
