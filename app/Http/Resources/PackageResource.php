@@ -25,6 +25,7 @@ class PackageResource extends JsonResource
             'months' => $this->months,
             'channel_count' => $this->channel_count,
             'device_count' => $this->device_count,
+            'features' => $this->features,
             'is_active' => $this->is_active,
             'is_featured' => $this->is_featured,
             'sort_order' => $this->sort_order,

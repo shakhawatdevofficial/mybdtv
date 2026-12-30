@@ -20,11 +20,11 @@ enum UserRole: string
     }
 
     /**
-     * Get the name of the route this role lands on after signing in.
+     * Get the name of the route this role lands on after signing in. Viewers go straight to the player.
      */
     public function dashboardRoute(): string
     {
-        return $this->value.'.dashboard';
+        return $this === self::User ? 'user.live' : $this->value.'.dashboard';
     }
 
     /**

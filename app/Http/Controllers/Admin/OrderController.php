@@ -7,8 +7,10 @@ use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\OrderResource;
 use App\Models\Order;
+use App\Models\Payment;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 use RuntimeException;
@@ -47,23 +49,43 @@ class OrderController extends Controller
     }
 
     /**
-     * Ask Dgepay again, which also works for a payment that was given up.
+     * Ask the payment gateway again, which also works for a payment that was given up. For Moneybag, the payment number
+     * can be copied from its panel when it never arrived here.
      */
-    public function check(Order $order, SettlePayment $settlePayment): RedirectResponse
+    public function check(Request $request, Order $order, SettlePayment $settlePayment): RedirectResponse
     {
         if ($order->payment === null || $order->payment->status === PaymentStatus::Paid) {
             return back()->with('success', 'This order needs no check.');
         }
 
         try {
-            $settlePayment->handle($order->payment);
+            $settlePayment->handle($order->payment, $request->input('gateway_number'));
         } catch (RuntimeException $exception) {
             return back()->with('error', $exception->getMessage());
         }
 
+        $gateway = $order->payment->gateway->label();
+
         return back()->with('success', $order->payment->refresh()->status === PaymentStatus::Paid
-            ? 'Dgepay confirmed the payment. The subscription is active.'
-            : 'Dgepay does not report a completed payment for this order.');
+            ? "{$gateway} confirmed the payment. The subscription is active."
+            : "{$gateway} does not report a completed payment for this order.");
+    }
+
+    /**
+     * For a payment that the gateway cannot confirm. The number is kept, so that it can be found again.
+     */
+    public function approve(Request $request, Order $order, SettlePayment $settlePayment): RedirectResponse
+    {
+        abort_if($order->payment === null || $order->payment->status === PaymentStatus::Paid, 404);
+
+        $details = $request->validate(
+            ['number' => ['required', 'string', 'max:100', 'regex:/\A[A-Za-z0-9_-]+\z/', Rule::unique(Payment::class, 'gateway_number')->ignore($order->payment)]],
+            ['number.unique' => 'Another order already has this payment number.', 'number.regex' => 'The payment number can only have letters, numbers, - and _.'],
+            ['number' => 'payment number'],
+        );
+        $settlePayment->approve($order->payment, $details['number'], $request->user());
+
+        return back()->with('success', 'The payment is approved. The subscription is active.');
     }
 
     /**

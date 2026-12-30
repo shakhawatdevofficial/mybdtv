@@ -32,6 +32,7 @@ export function OrderDetails({ order }: { order: OrderData }) {
             <Row label="Total">
                 <span className="text-base font-bold">{taka(order.total)}</span>
             </Row>
+            {payment && <Row label="Payment through">{payment.gateway}</Row>}
             {payment?.method && <Row label="Paid with">{payment.method}</Row>}
             {payment && <Row label="Transaction">{payment.transaction_id}</Row>}
             {payment?.gateway_number && <Row label="Payment number">{payment.gateway_number}</Row>}

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Checkout;
 
 use App\Actions\PlaceOrder;
 use App\Actions\StartPayment;
+use App\Enums\PaymentGateway;
 use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Package;
@@ -38,13 +39,18 @@ class CheckoutController extends Controller
         }
 
         $discount = $coupon?->discountOn($package->price) ?? 0;
+        $total = $package->price - $discount;
         $plan = SubscriptionPlan::for($request->user(), $package->id, $package->months);
 
         return Inertia::render('checkout', [
-            'package' => $package->only(['name', 'slug', 'description', 'price', 'months', 'channel_count', 'device_count']),
+            'package' => $package->only(['name', 'slug', 'description', 'price', 'months', 'channel_count', 'device_count', 'features']),
             'coupon' => $coupon === null ? null : ['code' => $coupon->code, 'discount' => $discount],
             'couponProblem' => $couponProblem,
-            'total' => $package->price - $discount,
+            'total' => $total,
+            'gateways' => array_map(
+                fn (PaymentGateway $gateway): array => ['value' => $gateway->value, 'label' => $gateway->label()],
+                $total === 0 ? [] : PaymentGateway::availableFor($total),
+            ),
             'plan' => [
                 'starts_at' => $plan->startsAt->format('d M Y'),
                 'ends_at' => $plan->endsAt->format('d M Y'),
@@ -65,7 +71,14 @@ class CheckoutController extends Controller
         $details = $request->validate([
             'coupon' => ['nullable', 'string', 'max:30'],
             'total' => ['required', 'integer'],
+            'gateway' => ['nullable', 'string'],
         ]);
+        $gateway = PaymentGateway::tryFrom((string) ($details['gateway'] ?? ''));
+
+        if ((int) $details['total'] > 0 && ! in_array($gateway, PaymentGateway::availableFor((int) $details['total']), true)) {
+            throw ValidationException::withMessages(['gateway' => 'This way to pay is not available right now. Please choose another one.']);
+        }
+
         $order = $placeOrder->handle($request->user(), $package, $details['coupon'] ?? null, (int) $details['total']);
 
         if ($order->status === PaymentStatus::Paid) {
@@ -73,7 +86,7 @@ class CheckoutController extends Controller
         }
 
         try {
-            return Inertia::location($startPayment->handle($order));
+            return Inertia::location($startPayment->handle($order, $gateway));
         } catch (RuntimeException $exception) {
             return back()->with('error', $exception->getMessage());
         }

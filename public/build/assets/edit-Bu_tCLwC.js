@@ -1,1 +1,0 @@
-import{t}from"./user-form-CUnl8BEk.js";import{t as e}from"./panel-layout-D4u1ZpFn.js";import{t as n}from"./jsx-runtime-BlTtJSBZ.js";var r=n();function i({user:n,roles:i}){return r.jsx(e,{title:`Edit user`,description:n.email,children:r.jsx(t,{user:n,roles:i})})}export{i as default};

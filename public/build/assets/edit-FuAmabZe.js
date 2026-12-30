@@ -1,1 +1,0 @@
-import{t}from"./coupon-form-DBm6UwW9.js";import{t as e}from"./panel-layout-D4u1ZpFn.js";import{t as n}from"./jsx-runtime-BlTtJSBZ.js";var r=n();function i({coupon:n,types:i,packages:a}){return r.jsx(e,{title:`Edit coupon`,description:n.code,children:r.jsx(t,{coupon:n,types:i,packages:a})})}export{i as default};

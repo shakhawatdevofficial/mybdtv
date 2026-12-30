@@ -11,7 +11,7 @@ interface NavItem {
 
 const navItems: NavItem[] = [
     { label: 'Home', href: '/' },
-    { label: 'Live TV', href: '/#live-tv' },
+    { label: 'Live TV', href: '/channels' },
     {
         label: 'Offers',
         href: '/#offers',
@@ -45,7 +45,7 @@ function LoginLink({ className }: { className: string }) {
 export function SiteHeader() {
     const { url, props } = usePage();
     const { user } = props.auth;
-    const isHome = url.split(/[?#]/)[0] === '/';
+    const currentPath = url.split(/[?#]/)[0];
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
 
@@ -79,7 +79,7 @@ export function SiteHeader() {
                         aria-label="Main"
                         className="absolute left-[304px] hidden items-center gap-6 text-sm font-semibold whitespace-nowrap text-white xl:flex"
                     >
-                        {navItems.map((item, index) =>
+                        {navItems.map((item) =>
                             item.children ? (
                                 <div key={item.label} className="group relative">
                                     <a href={item.href} className="flex items-center gap-[3px] py-2 transition hover:text-emerald-400">
@@ -102,8 +102,8 @@ export function SiteHeader() {
                                 <a
                                     key={item.label}
                                     href={item.href}
-                                    aria-current={isHome && index === 0 ? 'page' : undefined}
-                                    className={`transition hover:text-emerald-400 ${isHome && index === 0 ? 'text-[#1fae7c]' : ''}`}
+                                    aria-current={item.href === currentPath ? 'page' : undefined}
+                                    className={`transition hover:text-emerald-400 ${item.href === currentPath ? 'text-[#1fae7c]' : ''}`}
                                 >
                                     {item.label}
                                 </a>

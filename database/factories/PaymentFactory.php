@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\PaymentGateway;
 use App\Models\Order;
 use App\Models\Payment;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -20,6 +21,7 @@ class PaymentFactory extends Factory
     {
         return [
             'order_id' => Order::factory(),
+            'gateway' => PaymentGateway::Dgepay,
             'transaction_id' => fake()->unique()->numerify('MB#################'),
             'amount' => 200,
         ];

@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Support\DatabaseMailTransport;
 use App\Support\HomeContent;
+use App\Support\LiveChannels;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -48,6 +49,7 @@ class AppServiceProvider extends ServiceProvider
         Queue::before(fn () => DatabaseMailTransport::forgetWhenSettingsChanged());
 
         HomeContent::forgetWhenChanged();
+        LiveChannels::forgetWhenChanged();
 
         $this->configureRateLimiting();
     }
@@ -79,6 +81,13 @@ class AppServiceProvider extends ServiceProvider
 
         // Also stops trying out coupon codes.
         RateLimiter::for('checkout', fn (Request $request): Limit => Limit::perMinute(20)->by($request->user()->id));
+
+        RateLimiter::for('favorites', fn (Request $request): Limit => Limit::perMinute(60)->by($request->user()->id));
+
+        // A channel asks for a piece of video every few seconds.
+        RateLimiter::for('stream', fn (Request $request): Limit => Limit::perMinute(600)->by('stream:'.$request->user()->id));
+
+        RateLimiter::for('payment-notification', fn (Request $request): Limit => Limit::perMinute(20)->by($request->path()));
 
         RateLimiter::for('account', fn (Request $request): Limit => Limit::perMinute(10)->by($request->user()->id));
     }

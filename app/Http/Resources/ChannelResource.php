@@ -30,6 +30,7 @@ class ChannelResource extends JsonResource
             'category_name' => $this->whenLoaded('category', fn (): string => $this->category->name),
             'pricing' => $this->pricing->value,
             'pricing_label' => $this->pricing->label(),
+            'packages' => $this->whenLoaded('packages', fn (): array => $this->packages->map->only(['id', 'name'])->all()),
             'is_active' => $this->is_active,
             'is_featured' => $this->is_featured,
             'sort_order' => $this->sort_order,

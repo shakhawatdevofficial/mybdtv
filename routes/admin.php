@@ -9,9 +9,11 @@ use App\Http\Controllers\Admin\ChannelController;
 use App\Http\Controllers\Admin\ChannelExportController;
 use App\Http\Controllers\Admin\ChannelFlagController;
 use App\Http\Controllers\Admin\ChannelImportController;
+use App\Http\Controllers\Admin\ChannelPackageController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MailSettingController;
+use App\Http\Controllers\Admin\MoneybagController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\PaymentGatewayController;
@@ -39,6 +41,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/channels/export', ChannelExportController::class)->name('channels.export');
     Route::get('/channels/import', [ChannelImportController::class, 'create'])->name('channels.import.create');
     Route::get('/channels/import/sample', [ChannelImportController::class, 'sample'])->name('channels.import.sample');
+    Route::post('/channels/packages', ChannelPackageController::class)->name('channels.packages');
     Route::resource('channels', ChannelController::class)->except('show');
     Route::patch('/packages/{package}/flags', [PackageController::class, 'updateFlags'])->name('packages.flags');
     Route::resource('packages', PackageController::class)->except('show');
@@ -46,6 +49,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('coupons', CouponController::class)->except('show');
     Route::resource('orders', OrderController::class)->only(['index', 'show']);
     Route::post('/orders/{order}/check', [OrderController::class, 'check'])->middleware('throttle:account')->name('orders.check');
+    Route::post('/orders/{order}/approve', [OrderController::class, 'approve'])->middleware('throttle:account')->name('orders.approve');
     Route::get('/subscriptions', [SubscriptionController::class, 'index'])->name('subscriptions.index');
     Route::get('/mail-settings', [MailSettingController::class, 'edit'])->name('mail-settings.edit');
     Route::get('/sms-settings', [SmsSettingController::class, 'edit'])->name('sms-settings.edit');
@@ -65,6 +69,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
         Route::post('/sms-settings/test', [SmsSettingController::class, 'test'])->name('sms-settings.test');
         Route::put('/payment-gateway', [PaymentGatewayController::class, 'update'])->name('payment-gateway.update');
         Route::post('/payment-gateway/test', [PaymentGatewayController::class, 'test'])->name('payment-gateway.test');
+        Route::put('/payment-gateway/moneybag', [MoneybagController::class, 'update'])->name('moneybag.update');
+        Route::post('/payment-gateway/moneybag/test', [MoneybagController::class, 'test'])->name('moneybag.test');
         Route::put('/mail-settings', [MailSettingController::class, 'update'])->name('mail-settings.update');
         Route::post('/mail-settings/test', TestMailController::class)->name('mail-settings.test');
     });

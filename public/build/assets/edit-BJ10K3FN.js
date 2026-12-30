@@ -1,0 +1,1 @@
+import{t}from"./package-form-7Ga9iC_Q.js";import{t as e}from"./panel-layout-CYdl8uPM.js";import{t as n}from"./jsx-runtime-A4pTkZG5.js";var r=n();function i({package:n}){return r.jsx(e,{title:`Edit package`,description:n.name,children:r.jsx(t,{item:n})})}export{i as default};

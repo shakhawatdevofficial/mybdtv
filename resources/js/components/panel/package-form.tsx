@@ -1,5 +1,6 @@
 import { Link, useForm } from '@inertiajs/react';
 import type { SyntheticEvent } from 'react';
+import { FeatureListField } from '@/components/panel/feature-list-field';
 import { Button, buttonClass } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -23,6 +24,7 @@ export function PackageForm({ item, nextOrder }: PackageFormProps) {
         months: (item?.months ?? 1).toString(),
         channel_count: (item?.channel_count ?? '').toString(),
         device_count: (item?.device_count ?? 1).toString(),
+        features: item?.features ?? [''],
         is_active: item?.is_active ?? true,
         is_featured: item?.is_featured ?? false,
         sort_order: (item?.sort_order ?? nextOrder ?? '').toString(),
@@ -110,6 +112,13 @@ export function PackageForm({ item, nextOrder }: PackageFormProps) {
                         hint="Filled in for you. Lower numbers come first."
                         error={errors.sort_order}
                     />
+                    <div className="sm:col-span-2">
+                        <FeatureListField
+                            features={data.features}
+                            onChange={(features) => setData('features', features)}
+                            error={Object.entries(errors).find(([field]) => field.startsWith('features'))?.[1]}
+                        />
+                    </div>
                     <div className="grid gap-5 sm:col-span-2 sm:grid-cols-2">
                         <SwitchField
                             label="Active"

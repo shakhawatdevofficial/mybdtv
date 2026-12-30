@@ -13,7 +13,8 @@ use Illuminate\Support\Facades\DB;
  */
 class HomeContent
 {
-    private const string CACHE_KEY = 'home-content';
+    /** The number goes up whenever the content gets other fields, so that a new version never reads old content. */
+    private const string CACHE_KEY = 'home-content-3';
 
     private const int CACHE_SECONDS = 600;
 
@@ -84,7 +85,7 @@ class HomeContent
             ->ordered()
             ->get()
             ->map(fn (Package $package): array => $package->only([
-                'id', 'name', 'slug', 'description', 'price', 'months', 'channel_count', 'device_count', 'is_featured',
+                'id', 'name', 'slug', 'description', 'price', 'months', 'channel_count', 'device_count', 'features', 'is_featured',
             ]))
             ->all();
     }

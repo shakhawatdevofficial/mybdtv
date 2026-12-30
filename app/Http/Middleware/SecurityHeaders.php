@@ -41,6 +41,7 @@ class SecurityHeaders
 
     /**
      * The policy is production-only because the Vite dev server and Boost inject their own scripts.
+     * Channels come through our own server, and the player hands the video to the browser as a blob.
      */
     private function contentSecurityPolicy(string $nonce): string
     {
@@ -51,6 +52,8 @@ class SecurityHeaders
             "img-src 'self' data: ".config('filesystems.disks.public.url'),
             "font-src 'self'",
             "connect-src 'self'",
+            "media-src 'self' blob:",
+            "worker-src 'self' blob:",
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",

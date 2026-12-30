@@ -1,8 +1,8 @@
 import { usePage } from '@inertiajs/react';
-import { CalendarCheck, CreditCard, FolderOpen, KeyRound, LayoutDashboard, LifeBuoy, type LucideIcon, Mail, MailCheck, Megaphone, MessageSquareText, Package, ShoppingBag, TicketPercent, Tv, User, Users } from 'lucide-react';
+import { CalendarCheck, CreditCard, FolderOpen, Heart, KeyRound, LayoutDashboard, LifeBuoy, type LucideIcon, Mail, MailCheck, Megaphone, MessageSquareText, Package, ShoppingBag, TicketPercent, Tv, User, Users } from 'lucide-react';
 import type { AuthUser, Role } from '@/types';
 
-interface NavItem {
+export interface NavItem {
     label: string;
     href: string;
     icon: LucideIcon;
@@ -16,6 +16,14 @@ interface NavSection {
 const supportSection: NavSection = {
     title: 'Help',
     items: [{ label: 'Support', href: '/support', icon: LifeBuoy }],
+};
+
+const watchSection: NavSection = {
+    title: 'Watch',
+    items: [
+        { label: 'Live TV', href: '/user/live', icon: Tv },
+        { label: 'Favorites', href: '/user/favorites', icon: Heart },
+    ],
 };
 
 /** Links only one role can open. The server enforces access; this only decides what is shown. */
@@ -62,7 +70,16 @@ const roleSections: Partial<Record<Role, NavSection[]>> = {
     ],
     reseller: [supportSection],
     isp: [supportSection],
-    user: [{ title: 'Packages', items: [{ label: 'My Orders', href: '/user/orders', icon: ShoppingBag }] }, supportSection],
+    user: [
+        {
+            title: 'Packages',
+            items: [
+                { label: 'My Package', href: '/user/dashboard', icon: Package },
+                { label: 'My Orders', href: '/user/orders', icon: ShoppingBag },
+            ],
+        },
+        supportSection,
+    ],
 };
 
 const accountSection: NavSection = {
@@ -77,7 +94,7 @@ const accountSection: NavSection = {
 export function useNavigation(user: AuthUser) {
     const path = usePage().url.split('?')[0];
     const sections: NavSection[] = [
-        { title: 'Overview', items: [{ label: 'Dashboard', href: user.dashboard_url, icon: LayoutDashboard }] },
+        user.role === 'user' ? watchSection : { title: 'Overview', items: [{ label: 'Dashboard', href: user.dashboard_url, icon: LayoutDashboard }] },
         ...(roleSections[user.role] ?? []),
         accountSection,
     ];

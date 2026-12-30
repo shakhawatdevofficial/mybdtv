@@ -60,7 +60,7 @@ class PaymentTest extends TestCase
      */
     private function pay(array $answer = []): Payment
     {
-        $this->post('/checkout/basic', ['total' => 200])->assertRedirect($this->page);
+        $this->post('/checkout/basic', ['total' => 200, 'gateway' => 'dgepay'])->assertRedirect($this->page);
         $payment = Payment::query()->latest('id')->firstOrFail();
         $this->answer = [
             'status_code' => '3', 'unique_txn_id' => $payment->transaction_id, 'amount' => 200.0,
@@ -135,6 +135,7 @@ class PaymentTest extends TestCase
     {
         return [
             'cancelled' => [['status_code' => '8'], PaymentStatus::Cancelled],
+            'failed' => [['status_code' => '4'], PaymentStatus::Failed],
             'not finished' => [['status_code' => '1'], PaymentStatus::Pending],
             'unknown' => [['status_code' => null], PaymentStatus::Pending],
             'paid less' => [['amount' => 1], PaymentStatus::Pending],
@@ -155,6 +156,53 @@ class PaymentTest extends TestCase
 
         $this->assertSame($status, $order->fresh()->status);
         $this->assertSame(0, Subscription::count());
+    }
+
+    /**
+     * What the customer brings back from Dgepay, which cannot confirm it itself.
+     *
+     * @param  array<string, mixed>  $details
+     */
+    private function comeBack(Order $order, array $details): void
+    {
+        $this->answer = ['error' => ['Merchant development details not found']];
+        $data = openssl_encrypt((string) json_encode(['unique_txn_id' => $order->payment->transaction_id, ...$details]), 'AES-128-ECB', self::SECRET);
+        $this->get("/payments/return/{$order->number}?data={$data}")->assertRedirect("/user/orders/{$order->number}");
+    }
+
+    public function test_returning_customer_can_end_a_payment_but_not_confirm_one(): void
+    {
+        $failed = $this->pay()->order;
+        $this->comeBack($failed, ['status_code' => 4]);
+        $this->assertSame(PaymentStatus::Failed, $failed->fresh()->status);
+
+        $other = $this->pay()->order;
+        $this->comeBack($other, ['status_code' => 8, 'unique_txn_id' => 'MB999']);
+        $this->assertSame(PaymentStatus::Pending, $other->fresh()->status);
+
+        $this->comeBack($other, ['status_code' => 3, 'amount' => 200]);
+        $this->travel(25)->hours();
+        $this->artisan('app:check-payments');
+        $this->assertSame(PaymentStatus::Pending, $other->fresh()->status);
+        $this->assertStringContainsString('did not confirm', $other->payment->fresh()->note);
+        $this->assertSame(0, Subscription::count());
+    }
+
+    public function test_admin_can_approve_a_payment_once_with_its_own_number(): void
+    {
+        $order = $this->pay(['status_code' => '1'])->order;
+        Payment::factory()->create(['gateway_number' => 'USED-1']);
+        $this->post("/admin/orders/{$order->number}/approve", ['number' => 'GW-9'])->assertForbidden();
+        $this->actingAs(User::factory()->role(UserRole::Admin)->create(['name' => 'Boss']));
+
+        $this->post("/admin/orders/{$order->number}/approve", ['number' => ''])->assertSessionHasErrors('number');
+        $this->post("/admin/orders/{$order->number}/approve", ['number' => 'USED-1'])->assertSessionHasErrors('number');
+        $this->post("/admin/orders/{$order->number}/approve", ['number' => 'GW-9'])->assertSessionHas('success');
+        $this->post("/admin/orders/{$order->number}/approve", ['number' => 'GW-9'])->assertNotFound();
+
+        $payment = $order->payment->fresh();
+        $this->assertSame([PaymentStatus::Paid, 'GW-9', 'Approved by Boss.'], [$payment->status, $payment->gateway_number, $payment->note]);
+        $this->assertSame(1, Subscription::count());
     }
 
     public function test_payment_is_found_when_the_customer_never_comes_back(): void
@@ -201,7 +249,7 @@ class PaymentTest extends TestCase
     {
         $this->page = 'https://evil.example.com/pay';
 
-        $this->from('/checkout/basic')->post('/checkout/basic', ['total' => 200])->assertRedirect('/checkout/basic')->assertSessionHas('error');
+        $this->from('/checkout/basic')->post('/checkout/basic', ['total' => 200, 'gateway' => 'dgepay'])->assertRedirect('/checkout/basic')->assertSessionHas('error');
 
         $this->assertSame(PaymentStatus::Failed, Order::sole()->status);
     }
@@ -210,9 +258,10 @@ class PaymentTest extends TestCase
     {
         DgepaySetting::query()->update(['is_active' => false]);
 
-        $this->post('/checkout/basic', ['total' => 200])->assertSessionHas('error');
+        $this->post('/checkout/basic', ['total' => 200, 'gateway' => 'dgepay'])->assertSessionHasErrors('gateway');
+        $this->get('/checkout/basic')->assertInertia(fn (AssertableInertia $page) => $page->where('gateways', []));
 
-        $this->assertSame(PaymentStatus::Failed, Order::sole()->status);
+        $this->assertSame(0, Order::count());
         Http::assertNothingSent();
     }
 

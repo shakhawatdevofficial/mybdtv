@@ -1,5 +1,6 @@
 import { Link, useForm } from '@inertiajs/react';
 import type { SyntheticEvent } from 'react';
+import { PackageCheckboxes, type PackageOption } from '@/components/panel/package-checkboxes';
 import { Button, buttonClass } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ImageField } from '@/components/ui/image-field';
@@ -14,11 +15,12 @@ interface ChannelFormProps {
     channel?: EditableChannel;
     categories: SelectOption[];
     pricings: SelectOption[];
+    packages: PackageOption[];
     /** The order given to a new channel. */
     nextOrder?: number;
 }
 
-export function ChannelForm({ channel, categories, pricings, nextOrder }: ChannelFormProps) {
+export function ChannelForm({ channel, categories, pricings, packages, nextOrder }: ChannelFormProps) {
     /* Files can only be sent with POST, so an update names its real method in the data. */
     const { data, setData, post, processing, errors } = useForm({
         _method: channel ? 'put' : 'post',
@@ -27,6 +29,9 @@ export function ChannelForm({ channel, categories, pricings, nextOrder }: Channe
         stream_url: channel?.stream_url ?? '',
         pricing: channel?.pricing ?? 'free',
         sort_order: (channel?.sort_order ?? nextOrder ?? '').toString(),
+        /* A form cannot send an empty list, so this says that the packages belong to it. */
+        has_packages: true,
+        packages: channel?.packages?.map((item) => item.id) ?? [],
         is_active: channel?.is_active ?? true,
         is_featured: channel?.is_featured ?? false,
         logo: null as File | null,
@@ -88,6 +93,23 @@ export function ChannelForm({ channel, categories, pricings, nextOrder }: Channe
                         hint="Filled in for you. Lower numbers come first."
                         error={errors.sort_order}
                     />
+                    {packages.length > 0 && (
+                        <div className="sm:col-span-2">
+                            <PackageCheckboxes
+                                packages={packages}
+                                chosen={data.packages}
+                                onChange={(chosen) => setData('packages', chosen)}
+                                hint={
+                                    data.pricing === 'free'
+                                        ? 'This channel is Free, so everyone can watch it. Choose Paid to keep it for the packages.'
+                                        : data.packages.length === 0
+                                          ? 'Choose at least one package, or nobody can watch this paid channel.'
+                                          : 'Only customers with these packages can watch this channel.'
+                                }
+                                error={errors.packages}
+                            />
+                        </div>
+                    )}
                     <div className="sm:col-span-2">
                         <Input
                             label="Streaming URL"

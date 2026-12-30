@@ -11,7 +11,7 @@ use Illuminate\Console\Command;
 use RuntimeException;
 
 #[Signature('app:check-payments')]
-#[Description('Ask Dgepay about payments whose customer never came back')]
+#[Description('Ask the payment gateway about payments whose customer never came back')]
 class CheckPendingPayments extends Command
 {
     /** Customers normally come back by themselves, so new payments are left alone. */
@@ -39,7 +39,8 @@ class CheckPendingPayments extends Command
                     return;
                 }
 
-                if ($payment->created_at->lte(now()->subHours(self::GIVE_UP_HOURS))) {
+                // A note means that an admin still has to look at the payment.
+                if ($payment->note === null && $payment->created_at->lte(now()->subHours(self::GIVE_UP_HOURS))) {
                     $settlePayment->close($payment, PaymentStatus::Failed);
                 }
             });

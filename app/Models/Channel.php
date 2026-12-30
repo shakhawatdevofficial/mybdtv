@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * The streaming URL is hidden so that it never reaches a browser by accident.
@@ -25,7 +26,7 @@ class Channel extends Model
     use HasFactory, HasImageFile, HasSlugAndOrder;
 
     /** Columns that toPublicArray() needs. */
-    public const array PUBLIC_COLUMNS = ['id', 'name', 'logo'];
+    public const array PUBLIC_COLUMNS = ['id', 'name', 'logo', 'pricing'];
 
     /**
      * @var array<string, mixed>
@@ -60,11 +61,16 @@ class Channel extends Model
     /**
      * What everyone may know about a channel.
      *
-     * @return array{id: int, name: string, logo_url: string|null}
+     * @return array{id: int, name: string, logo_url: string|null, is_paid: bool}
      */
     public function toPublicArray(): array
     {
-        return ['id' => $this->id, 'name' => $this->name, 'logo_url' => $this->imageUrl()];
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'logo_url' => $this->imageUrl(),
+            'is_paid' => $this->pricing === ChannelPricing::Paid,
+        ];
     }
 
     /**
@@ -84,5 +90,13 @@ class Channel extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(ChannelCategory::class, 'channel_category_id');
+    }
+
+    /**
+     * @return BelongsToMany<Package, $this>
+     */
+    public function packages(): BelongsToMany
+    {
+        return $this->belongsToMany(Package::class);
     }
 }

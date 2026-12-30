@@ -6,6 +6,7 @@ use App\Enums\CouponType;
 use App\Enums\PaymentStatus;
 use App\Enums\UserRole;
 use App\Models\Coupon;
+use App\Models\DgepaySetting;
 use App\Models\Order;
 use App\Models\Package;
 use App\Models\Subscription;
@@ -55,7 +56,7 @@ class CheckoutTest extends TestCase
     public function test_other_pages_and_roles_still_lead_to_the_dashboard(): void
     {
         $this->get('/admin/users');
-        $this->post('/login', ['login' => $this->customer->email, 'password' => 'password'])->assertRedirect('/user/dashboard');
+        $this->post('/login', ['login' => $this->customer->email, 'password' => 'password'])->assertRedirect('/user/live');
         $this->post('/logout');
 
         $reseller = User::factory()->role(UserRole::Reseller)->create();
@@ -174,7 +175,9 @@ class CheckoutTest extends TestCase
 
     public function test_price_that_changed_is_shown_before_anyone_pays_it(): void
     {
-        $this->actingAs($this->customer)->post('/checkout/basic', ['total' => 150])->assertSessionHasErrors('total');
+        DgepaySetting::factory()->create();
+
+        $this->actingAs($this->customer)->post('/checkout/basic', ['total' => 150, 'gateway' => 'dgepay'])->assertSessionHasErrors('total');
 
         $this->assertSame(0, Order::count());
     }

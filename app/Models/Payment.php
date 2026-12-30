@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\PaymentGateway;
 use App\Enums\PaymentStatus;
 use Database\Factories\PaymentFactory;
 use Illuminate\Database\Eloquent\Attributes\Unguarded;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * One attempt to pay for an order through Dgepay. Request data is never passed to it.
+ * One attempt to pay for an order through a payment gateway. Request data is never passed to it.
  */
 #[Unguarded]
 class Payment extends Model
@@ -37,6 +38,7 @@ class Payment extends Model
     protected function casts(): array
     {
         return [
+            'gateway' => PaymentGateway::class,
             'amount' => 'integer',
             'status' => PaymentStatus::class,
             'paid_at' => 'datetime',

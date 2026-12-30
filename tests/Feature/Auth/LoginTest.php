@@ -31,7 +31,7 @@ class LoginTest extends TestCase
     {
         $user = User::factory()->create(['email' => 'viewer@example.com', 'phone' => '01712345678']);
 
-        $this->post('/login', ['login' => $login, 'password' => 'password'])->assertRedirect('/user/dashboard');
+        $this->post('/login', ['login' => $login, 'password' => 'password'])->assertRedirect('/user/live');
 
         $this->assertAuthenticatedAs($user);
     }

@@ -30,6 +30,7 @@ class OrderResource extends JsonResource
             'paid_at' => $this->paid_at?->format('d M Y, h:i A'),
             'customer' => ['name' => $this->customer_name, 'email' => $this->customer_email, 'phone' => $this->customer_phone],
             'payment' => $this->whenLoaded('payment', fn (): array => [
+                'gateway' => $this->payment->gateway->label(),
                 'transaction_id' => $this->payment->transaction_id,
                 'gateway_number' => $this->payment->gateway_number,
                 'method' => $this->payment->method,

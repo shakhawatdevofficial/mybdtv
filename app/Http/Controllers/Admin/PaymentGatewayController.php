@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateDgepaySettingRequest;
 use App\Models\DgepaySetting;
+use App\Models\MoneybagSetting;
 use App\Support\DgepayClient;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
@@ -14,12 +15,13 @@ use RuntimeException;
 class PaymentGatewayController extends Controller
 {
     /**
-     * The secret key and API key are write-only: the page only learns that settings exist.
+     * The keys are write-only: the page only learns that settings exist.
      */
     public function edit(): Response
     {
         return Inertia::render('admin/payment-gateway', [
-            'setting' => DgepaySetting::current()?->only(['base_url', 'client_id', 'is_active']),
+            'dgepay' => DgepaySetting::current()?->only(['base_url', 'client_id', 'is_active']),
+            'moneybag' => MoneybagSetting::current()?->only(['base_url', 'is_active']),
         ]);
     }
 
@@ -48,11 +50,11 @@ class PaymentGatewayController extends Controller
         }
 
         try {
-            (new DgepayClient($setting))->authenticate();
+            (new DgepayClient($setting))->verifyAccount();
         } catch (RuntimeException $exception) {
             return back()->with('error', $exception->getMessage());
         }
 
-        return back()->with('success', 'Connected. Dgepay accepted the client ID and secret key.');
+        return back()->with('success', 'Connected. Dgepay accepted the sign-in and the merchant account.');
     }
 }

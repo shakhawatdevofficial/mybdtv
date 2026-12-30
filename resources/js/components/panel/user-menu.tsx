@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { ChevronDown, KeyRound, LogOut, User } from 'lucide-react';
 import { useRef } from 'react';
+import type { NavItem } from '@/components/panel/navigation';
 import { Avatar } from '@/components/ui/avatar';
 import { usePopover } from '@/lib/use-popover';
 import type { AuthUser } from '@/types';
@@ -10,9 +11,11 @@ const itemClass = 'flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm
 interface UserMenuProps {
     user: AuthUser;
     isOnDark?: boolean;
+    /** More pages, for a panel that has no other place for them. */
+    links?: NavItem[];
 }
 
-export function UserMenu({ user, isOnDark = false }: UserMenuProps) {
+export function UserMenu({ user, isOnDark = false, links = [] }: UserMenuProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     const { isOpen, setIsOpen } = usePopover(containerRef);
 
@@ -40,6 +43,12 @@ export function UserMenu({ user, isOnDark = false }: UserMenuProps) {
                         <p className="truncate text-sm text-slate-500">{user.email}</p>
                     </div>
                     <div className="pt-2">
+                        {links.map(({ label, href, icon: Icon }) => (
+                            <Link key={href} href={href} className={`${itemClass} text-slate-700 hover:bg-slate-100`}>
+                                <Icon className="size-4 text-slate-500" />
+                                {label}
+                            </Link>
+                        ))}
                         <Link href="/account/profile" className={`${itemClass} text-slate-700 hover:bg-slate-100`}>
                             <User className="size-4 text-slate-500" />
                             My Profile

@@ -8,9 +8,12 @@ use App\Http\Requests\Admin\SaveChannelRequest;
 use App\Http\Resources\ChannelResource;
 use App\Models\Channel;
 use App\Models\ChannelCategory;
+use App\Models\Package;
+use App\Support\ChannelFilters;
 use App\Support\WebpImage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -18,18 +21,11 @@ class ChannelController extends Controller
 {
     public function index(Request $request): Response|RedirectResponse
     {
-        $search = $request->string('search')->trim()->limit(100, '')->toString();
-        $categoryId = $request->integer('category');
-        $pricing = $request->enum('pricing', ChannelPricing::class);
-        $isActive = $request->filled('active') ? $request->boolean('active') : null;
+        $filters = ChannelFilters::fromRequest($request);
 
-        $channels = Channel::query()
+        $channels = $filters->query()
             ->select(ChannelResource::COLUMNS)
-            ->with('category:id,name')
-            ->when($search !== '', fn ($query) => $query->nameContains($search))
-            ->when($categoryId > 0, fn ($query) => $query->where('channel_category_id', $categoryId))
-            ->when($pricing, fn ($query) => $query->where('pricing', $pricing))
-            ->when($isActive !== null, fn ($query) => $query->where('is_active', $isActive))
+            ->with(['category:id,name', 'packages:id,name'])
             ->ordered()
             ->paginate(20)
             ->withQueryString();
@@ -40,14 +36,10 @@ class ChannelController extends Controller
 
         return Inertia::render('admin/channels/index', [
             'channels' => ChannelResource::collection($channels),
-            'filters' => [
-                'search' => $search,
-                'category' => $categoryId > 0 ? (string) $categoryId : '',
-                'pricing' => $pricing->value ?? '',
-                'active' => $isActive === null ? '' : (string) (int) $isActive,
-            ],
+            'filters' => $filters->toArray(),
             'categories' => fn (): array => ChannelCategory::options(),
             'pricings' => ChannelPricing::options(),
+            'packages' => Package::query()->ordered()->get(['id', 'name']),
         ]);
     }
 
@@ -56,6 +48,7 @@ class ChannelController extends Controller
         return Inertia::render('admin/channels/create', [
             'categories' => ChannelCategory::options(),
             'pricings' => ChannelPricing::options(),
+            'packages' => Package::query()->ordered()->get(['id', 'name']),
             'nextOrder' => Channel::nextSortOrder(),
         ]);
     }
@@ -70,9 +63,10 @@ class ChannelController extends Controller
     public function edit(Request $request, Channel $channel): Response
     {
         return Inertia::render('admin/channels/edit', [
-            'channel' => [...ChannelResource::make($channel)->resolve($request), 'stream_url' => $channel->stream_url],
+            'channel' => [...ChannelResource::make($channel->load('packages:id,name'))->resolve($request), 'stream_url' => $channel->stream_url],
             'categories' => ChannelCategory::options(),
             'pricings' => ChannelPricing::options(),
+            'packages' => Package::query()->ordered()->get(['id', 'name']),
         ]);
     }
 
@@ -92,7 +86,7 @@ class ChannelController extends Controller
 
     private function save(SaveChannelRequest $request, Channel $channel): Channel
     {
-        $channel->fill($request->safe()->except(['logo', 'remove_logo']));
+        $channel->fill($request->safe()->except(['logo', 'remove_logo', 'packages']));
 
         if ($request->hasFile('logo')) {
             $channel->logo = WebpImage::fromUpload($request->file('logo'), 'logo')->fit(400, 400)->store('channel-logos');
@@ -100,7 +94,13 @@ class ChannelController extends Controller
             $channel->logo = null;
         }
 
-        $channel->save();
+        DB::transaction(function () use ($request, $channel): void {
+            $channel->save();
+
+            if ($request->has('has_packages')) {
+                $channel->packages()->sync($request->validated('packages') ?? []);
+            }
+        });
 
         return $channel;
     }

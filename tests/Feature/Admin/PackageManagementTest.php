@@ -42,6 +42,29 @@ class PackageManagementTest extends TestCase
         $this->assertSame(0, Package::count());
     }
 
+    public function test_features_are_shown_to_customers_in_their_order(): void
+    {
+        $this->post('/admin/packages', [...self::DETAILS, 'features' => ['HD quality', '', ' No ads ', null]])->assertSessionHasNoErrors();
+        $package = Package::sole();
+        $this->assertSame(['HD quality', 'No ads'], $package->features);
+
+        $this->get('/')->assertInertia(fn (AssertableInertia $page) => $page->where('packages.0.features', ['HD quality', 'No ads']));
+        $this->put("/admin/packages/{$package->id}", [...self::DETAILS, 'features' => ['4K']]);
+        $this->get('/')->assertInertia(fn (AssertableInertia $page) => $page->where('packages.0.features', ['4K']));
+        $this->actingAs(User::factory()->create())->get('/checkout/premium')
+            ->assertInertia(fn (AssertableInertia $page) => $page->where('package.features', ['4K']));
+    }
+
+    public function test_repeated_long_and_too_many_features_are_refused(): void
+    {
+        foreach ([['No ads', 'no ads'], [str_repeat('a', 81)], [['nested']]] as $features) {
+            $this->post('/admin/packages', [...self::DETAILS, 'features' => $features])->assertSessionHasErrors('features.0');
+        }
+
+        $this->post('/admin/packages', [...self::DETAILS, 'features' => range('a', 'p')])->assertSessionHasErrors('features');
+        $this->assertSame(0, Package::count());
+    }
+
     public function test_wrong_numbers_and_a_used_name_are_refused(): void
     {
         Package::factory()->create(['name' => 'Premium']);

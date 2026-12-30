@@ -20,9 +20,11 @@ class ChannelSeeder extends Seeder
 {
     private const DATA_PATH = 'seeders/data';
 
+    protected const string CHANNELS_FILE = 'channels.json';
+
     public function run(): void
     {
-        $categories = File::json(database_path(self::DATA_PATH.'/channels.json'), JSON_THROW_ON_ERROR);
+        $categories = File::json(database_path(self::DATA_PATH.'/'.static::CHANNELS_FILE), JSON_THROW_ON_ERROR);
 
         $added = DB::transaction(function () use ($categories): int {
             $knownNames = Channel::query()->pluck('name')->mapWithKeys(fn (string $name): array => [Str::lower($name) => true])->all();
@@ -67,7 +69,7 @@ class ChannelSeeder extends Seeder
     }
 
     /**
-     * @param  array{name: string, logo: string, stream_url: string, is_featured: bool}  $data
+     * @param  array{name: string, logo: string|null, stream_url: string, is_featured: bool}  $data
      */
     private function createChannel(ChannelCategory $category, array $data, int $sortOrder): void
     {
@@ -78,7 +80,7 @@ class ChannelSeeder extends Seeder
             'is_featured' => $data['is_featured'],
             'sort_order' => $sortOrder,
         ]);
-        $channel->logo = $this->copyImage('channel-logos', $data['logo']);
+        $channel->logo = $data['logo'] === null ? null : $this->copyImage('channel-logos', $data['logo']);
         $channel->save();
     }
 

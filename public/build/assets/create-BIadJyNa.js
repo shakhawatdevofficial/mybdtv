@@ -1,0 +1,1 @@
+import{t}from"./coupon-form-jXH6MY1P.js";import{t as e}from"./panel-layout-CYdl8uPM.js";import{t as n}from"./jsx-runtime-A4pTkZG5.js";var r=n();function i(n){return r.jsx(e,{title:`Add coupon`,description:`Customers enter the code at checkout.`,children:r.jsx(t,{types:n.types,packages:n.packages})})}export{i as default};

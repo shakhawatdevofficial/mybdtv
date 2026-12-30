@@ -1,5 +1,6 @@
 import { Link, useForm } from '@inertiajs/react';
 import type { SyntheticEvent } from 'react';
+import { PackageCheckboxes, type PackageOption } from '@/components/panel/package-checkboxes';
 import { Button, buttonClass } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input, Select } from '@/components/ui/input';
@@ -10,7 +11,7 @@ const URL = '/admin/coupons';
 
 export interface CouponOptions {
     types: SelectOption[];
-    packages: { id: number; name: string }[];
+    packages: PackageOption[];
 }
 
 interface CouponFormProps extends CouponOptions {
@@ -42,9 +43,6 @@ export function CouponForm({ coupon, types, packages }: CouponFormProps) {
             post(URL);
         }
     };
-
-    const togglePackage = (id: number, isChosen: boolean) =>
-        setData('packages', isChosen ? [...data.packages, id] : data.packages.filter((packageId) => packageId !== id));
 
     return (
         <Card className="max-w-3xl">
@@ -136,26 +134,14 @@ export function CouponForm({ coupon, types, packages }: CouponFormProps) {
                         error={errors.ends_at}
                     />
                     {packages.length > 0 && (
-                        <fieldset className="sm:col-span-2">
-                            <legend className="mb-1.5 text-sm font-medium text-slate-700">Packages</legend>
-                            <div className="flex flex-wrap gap-2">
-                                {packages.map((item) => (
-                                    <label
-                                        key={item.id}
-                                        className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm transition-colors hover:border-slate-400 has-checked:border-accent-600 has-checked:bg-accent-50"
-                                    >
-                                        <input
-                                            type="checkbox"
-                                            checked={data.packages.includes(item.id)}
-                                            onChange={(event) => togglePackage(item.id, event.target.checked)}
-                                            className="size-4 accent-accent-600"
-                                        />
-                                        {item.name}
-                                    </label>
-                                ))}
-                            </div>
-                            <p className="mt-1.5 text-sm text-slate-500">Choose none to allow every package.</p>
-                        </fieldset>
+                        <div className="sm:col-span-2">
+                            <PackageCheckboxes
+                                packages={packages}
+                                chosen={data.packages}
+                                onChange={(chosen) => setData('packages', chosen)}
+                                hint="Choose none to allow every package."
+                            />
+                        </div>
                     )}
                     <div className="sm:col-span-2">
                         <SwitchField

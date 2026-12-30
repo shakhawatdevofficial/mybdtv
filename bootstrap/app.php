@@ -33,8 +33,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustHosts();
         $middleware->append(SecurityHeaders::class);
         $middleware->authenticateSessions();
-        // Mail apps post here without a session. The link itself is signed.
-        $middleware->validateCsrfTokens(except: ['unsubscribe']);
+        // Mail apps and Moneybag post here without a session. The unsubscribe link is signed, and what Moneybag sends
+        // is checked with Moneybag itself.
+        $middleware->validateCsrfTokens(except: ['unsubscribe', 'payments/notify/*']);
         // A push during a deployment must not get lost.
         $middleware->preventRequestsDuringMaintenance(except: ['deploy']);
         $middleware->web(append: [
@@ -47,13 +48,13 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+            fn (Request $request) => $request->is('api/*', 'user/stream') || $request->expectsJson(),
         );
 
         $exceptions->respond(function (Response $response, Throwable $exception, Request $request): Response {
             $status = $response->getStatusCode();
 
-            if ($request->is('api/*') || $request->expectsJson()) {
+            if ($request->is('api/*', 'user/stream') || $request->expectsJson()) {
                 return $response;
             }
 

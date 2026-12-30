@@ -82,15 +82,67 @@
 }
 
 [data-panel='user'] {
-    --color-accent-50: #f5f3ff;
-    --color-accent-100: #ede9fe;
-    --color-accent-300: #c4b4ff;
-    --color-accent-500: #8e51ff;
-    --color-accent-600: #7f22fe;
-    --color-accent-700: #7008e7;
-    --color-accent-800: #5d0ec0;
-    --radius-xl: 1rem;
-    --radius-2xl: 1.5rem;
+    --color-accent-50: #eefbf3;
+    --color-accent-100: #d6f5e1;
+    --color-accent-300: #7fdca4;
+    --color-accent-500: #16a34a;
+    --color-accent-600: #067a37;
+    --color-accent-700: #05652e;
+    --color-accent-800: #064d25;
+    --radius-xl: 0.625rem;
+    --radius-2xl: 0.75rem;
+}
+
+/*
+ * The dark theme turns the greys around and darkens the tints, so every page of the panel follows without its own
+ * dark classes. White is a surface here, except where an element has white text.
+ */
+[data-panel='user'][data-theme='dark'] {
+    color-scheme: dark;
+    --color-white: #101a17;
+    --color-slate-50: #16221e;
+    --color-slate-100: #1d2b26;
+    --color-slate-200: #263731;
+    --color-slate-300: #395048;
+    --color-slate-400: #789088;
+    --color-slate-500: #94a9a2;
+    --color-slate-600: #aabdb6;
+    --color-slate-700: #c9d6d1;
+    --color-slate-800: #e0e9e5;
+    --color-slate-900: #f1f6f4;
+    --color-accent-50: #10291b;
+    --color-accent-100: #143a25;
+    --color-accent-300: #1f7a45;
+    --color-accent-700: #4ade80;
+    --color-accent-800: #86efac;
+    --color-red-50: #2d1517;
+    --color-red-200: #5f2529;
+    --color-red-700: #fca5a5;
+    --color-red-800: #fecaca;
+    --color-amber-50: #2b2110;
+    --color-amber-200: #5c4517;
+    --color-amber-700: #fcd34d;
+    --color-amber-800: #fde68a;
+    --color-emerald-50: #10291b;
+    --color-emerald-200: #1c5434;
+    --color-emerald-700: #6ee7b7;
+    --color-emerald-800: #a7f3d0;
+
+    [class*='text-white'] {
+        --color-white: #fff;
+        --color-accent-700: #05652e;
+        --color-red-700: #b91c1c;
+        --color-slate-900: #0b1311;
+    }
+
+    .channel-logo {
+        padding: 0.25rem;
+        background: #fff;
+    }
+
+    .channel-logo .text-accent-700 {
+        --color-accent-700: #05652e;
+    }
 }
 
 @layer base {
@@ -137,6 +189,19 @@
                 animation-range: entry 0% entry 35%;
             }
         }
+    }
+}
+
+/* The small bars beside the channel that plays. */
+.playing-bar {
+    height: 100%;
+    transform-origin: bottom;
+    animation: playing-bar 1s ease-in-out infinite alternate;
+}
+
+@keyframes playing-bar {
+    from {
+        transform: scaleY(0.3);
     }
 }
 

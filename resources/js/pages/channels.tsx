@@ -49,7 +49,7 @@ export default function Channels({ channels, categories, currentCategory }: Chan
             <main className="min-h-dvh bg-slate-50">
                 <header className="bg-footer px-4 pt-32 pb-10 text-center text-white">
                     <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{category?.name ?? 'All'} channels</h1>
-                    <p className="mt-2 text-slate-300">Live TV in HD, anytime and anywhere.</p>
+                    <p className="mt-2 text-slate-300">Log in to watch the free channels. Paid channels need a package.</p>
                 </header>
                 <div className="mx-auto max-w-[1366px] px-4 py-8 lg:px-8">
                     <nav aria-label="Categories" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-wrap lg:px-0">

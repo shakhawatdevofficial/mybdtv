@@ -2,17 +2,17 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Enums\PaymentGateway;
 use App\Enums\UserRole;
 use App\Models\DgepaySetting;
+use App\Models\MoneybagSetting;
 use App\Models\User;
-use App\Support\DgepayClient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Inertia\Testing\AssertableInertia;
 use PHPUnit\Framework\Attributes\DataProvider;
-use RuntimeException;
 use Tests\TestCase;
 
 class PaymentGatewayTest extends TestCase
@@ -66,7 +66,7 @@ class PaymentGatewayTest extends TestCase
             ->assertDontSee('test-api-key')
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('admin/payment-gateway')
-                ->where('setting.client_id', 'test-client'));
+                ->where('dgepay.client_id', 'test-client'));
     }
 
     public function test_empty_keys_keep_the_saved_ones(): void
@@ -125,22 +125,38 @@ class PaymentGatewayTest extends TestCase
         $this->post('/admin/payment-gateway/test')->assertSessionHas('error');
 
         DgepaySetting::factory()->create();
-        Http::fakeSequence()->push(['message' => 'Invalid client'], 401)->push(['data' => null])->pushFailedConnection();
+        Http::fakeSequence()->push(['message' => 'Invalid client'], 401)->push(['data' => null])->push(['success' => 0, 'error' => ['Credentials are not valid']])->pushFailedConnection();
 
         $this->post('/admin/payment-gateway/test')->assertSessionHas('error', 'Dgepay refused the sign-in (HTTP 401): Invalid client');
         $this->post('/admin/payment-gateway/test')->assertSessionHas('error', 'Dgepay refused the sign-in (HTTP 200).');
+        $this->post('/admin/payment-gateway/test')->assertSessionHas('error', 'Dgepay refused the sign-in (HTTP 200): Credentials are not valid');
         $this->post('/admin/payment-gateway/test')->assertSessionHas('error', 'Dgepay could not be reached. Check the base URL and try again.');
+    }
+
+    public function test_account_that_cannot_take_payments_is_not_called_connected(): void
+    {
+        DgepaySetting::factory()->create();
+        $signIn = ['data' => ['access_token' => 'token-1']];
+        Http::fakeSequence()
+            ->push($signIn)->push(['data' => null, 'error' => ['Merchant development details not found']])
+            ->push($signIn)->push('')
+            ->push($signIn)->push(['data' => null, 'error' => ['Transaction not found']]);
+
+        $this->post('/admin/payment-gateway/test')->assertSessionHas('error', fn (string $error): bool => str_contains($error, 'Merchant development details not found'));
+        $this->post('/admin/payment-gateway/test')->assertSessionHas('error', fn (string $error): bool => str_contains($error, 'empty answer'));
+        $this->post('/admin/payment-gateway/test')->assertSessionHas('success');
     }
 
     public function test_payments_are_only_possible_while_the_gateway_is_active(): void
     {
         $setting = DgepaySetting::factory()->create();
-        $this->assertInstanceOf(DgepayClient::class, DgepayClient::forPayments());
+        MoneybagSetting::factory()->create();
+        $this->assertSame([PaymentGateway::Moneybag, PaymentGateway::Dgepay], PaymentGateway::availableFor(10));
+        $this->assertSame([PaymentGateway::Dgepay], PaymentGateway::availableFor(9));
 
         $setting->update(['is_active' => false]);
 
-        $this->expectException(RuntimeException::class);
-        DgepayClient::forPayments();
+        $this->assertSame([PaymentGateway::Moneybag], PaymentGateway::availableFor(10));
     }
 
     public function test_other_roles_cannot_open_or_change_the_settings(): void

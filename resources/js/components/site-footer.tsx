@@ -98,7 +98,7 @@ export function SiteFooter() {
                     <address className="mt-[15px] space-y-3.5 not-italic">
                         <p className="flex gap-2.5 leading-[19px] text-slate-300">
                             <MapPin className="mt-0.5 size-4 shrink-0 text-emerald-500" />
-                            <span className="lg:whitespace-nowrap">
+                            <span className="min-[1366px]:whitespace-nowrap">
                                 Wakil Tower (8th Floor)Ta-131.Gulshan-1
                                 <br />
                                 Badda Link Road,Gulshan,Dhaka-1212

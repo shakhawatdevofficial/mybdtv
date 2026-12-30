@@ -24,6 +24,7 @@ class SecurityHeadersTest extends TestCase
 
         $response = $this->get('https://localhost/')->assertOk()->assertHeader('Strict-Transport-Security');
 
+        $this->assertStringContainsString("media-src 'self' blob:;", $response->headers->get('Content-Security-Policy'));
         $this->assertMatchesRegularExpression("/script-src 'self' 'nonce-\w+';/", $response->headers->get('Content-Security-Policy'));
     }
 

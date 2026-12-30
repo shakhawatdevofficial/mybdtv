@@ -1,5 +1,5 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
-import { ArrowLeft, CalendarDays, Lock, Smartphone, Tag, TriangleAlert, Tv, X } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Check, Lock, Smartphone, Tag, TriangleAlert, Tv, X } from 'lucide-react';
 import { type SyntheticEvent, useState } from 'react';
 import { SiteHeader } from '@/components/site-header';
 import { Button } from '@/components/ui/button';
@@ -9,20 +9,23 @@ import { taka } from '@/lib/taka';
 import type { PackageData } from '@/types';
 
 interface CheckoutProps {
-    package: Pick<PackageData, 'name' | 'slug' | 'description' | 'price' | 'months' | 'channel_count' | 'device_count'>;
+    package: Pick<PackageData, 'name' | 'slug' | 'description' | 'price' | 'months' | 'channel_count' | 'device_count' | 'features'>;
     coupon: { code: string; discount: number } | null;
     couponProblem: string | null;
     total: number;
+    gateways: { value: string; label: string }[];
     plan: { starts_at: string; ends_at: string; is_renewal: boolean; replaced_package: string | null; lost_days: number };
 }
 
 const cardClass = 'rounded-2xl border border-slate-200 bg-white';
 
-export default function Checkout({ package: item, coupon, couponProblem, total, plan }: CheckoutProps) {
+export default function Checkout({ package: item, coupon, couponProblem, total, gateways, plan }: CheckoutProps) {
     const url = `/checkout/${item.slug}`;
     const [code, setCode] = useState('');
     const [isApplying, setIsApplying] = useState(false);
-    const { post, processing, errors, transform } = useForm<{ coupon: string | null; total: number }>({ coupon: null, total: 0 });
+    const { post, processing, errors, transform } = useForm<{ coupon: string | null; total: number; gateway: string | null }>({ coupon: null, total: 0, gateway: null });
+    const [chosen, setChosen] = useState(gateways[0]?.value);
+    const gateway = gateways.find(({ value }) => value === chosen) ?? gateways[0];
     const couponError = errors.coupon ?? couponProblem;
 
     const showPrice = (couponCode?: string) =>
@@ -43,7 +46,7 @@ export default function Checkout({ package: item, coupon, couponProblem, total, 
     };
 
     const pay = () => {
-        transform(() => ({ coupon: coupon?.code ?? null, total }));
+        transform(() => ({ coupon: coupon?.code ?? null, total, gateway: gateway?.value ?? null }));
         post(url, { preserveScroll: true });
     };
 
@@ -87,6 +90,16 @@ export default function Checkout({ package: item, coupon, couponProblem, total, 
                                         {plan.starts_at} – {plan.ends_at}
                                     </li>
                                 </ul>
+                                {item.features.length > 0 && (
+                                    <ul className="mt-4 grid gap-x-6 gap-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700 sm:grid-cols-2">
+                                        {item.features.map((feature) => (
+                                            <li key={feature} className="flex gap-2">
+                                                <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" strokeWidth={2.5} />
+                                                <span className="min-w-0 break-words">{feature}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
                                 {plan.is_renewal && (
                                     <p className="mt-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
                                         You already have this package. The new period starts when the current one ends, so you lose no days.
@@ -174,18 +187,56 @@ export default function Checkout({ package: item, coupon, couponProblem, total, 
                                     <dd className="text-2xl font-extrabold tracking-tight tabular-nums">{taka(total)}</dd>
                                 </div>
                             </dl>
+                            {total > 0 && gateways.length > 0 && (
+                                <fieldset className="mt-5 border-t border-slate-100 pt-4">
+                                    <legend className="float-left mb-2.5 w-full text-sm font-semibold">Pay with</legend>
+                                    <div className="clear-both space-y-2">
+                                        {gateways.map(({ value, label }) => (
+                                            <label
+                                                key={value}
+                                                className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium transition-colors duration-200 hover:border-slate-300 has-checked:border-accent-600 has-checked:bg-accent-50"
+                                            >
+                                                <input
+                                                    type="radio"
+                                                    name="gateway"
+                                                    value={value}
+                                                    checked={value === gateway?.value}
+                                                    onChange={() => setChosen(value)}
+                                                    className="size-4 accent-accent-600"
+                                                />
+                                                {label}
+                                            </label>
+                                        ))}
+                                    </div>
+                                </fieldset>
+                            )}
+                            {total > 0 && gateways.length === 0 && (
+                                <p role="note" className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-950">
+                                    Online payment is not available right now. Please try again later.
+                                </p>
+                            )}
+                            {errors.gateway && (
+                                <p role="alert" className="mt-3 text-sm text-red-600">
+                                    {errors.gateway}
+                                </p>
+                            )}
                             {errors.total && (
                                 <p role="alert" className="mt-3 text-sm text-red-600">
                                     {errors.total}
                                 </p>
                             )}
-                            <Button type="button" disabled={processing || isApplying} onClick={pay} className="mt-5 w-full">
+                            <Button type="button" disabled={processing || isApplying || (total > 0 && !gateway)} onClick={pay} className="mt-5 w-full">
                                 {processing ? 'Please wait…' : total === 0 ? 'Start for free' : 'Proceed to Payment'}
                             </Button>
-                            {total > 0 && (
+                            {processing && total > 0 && (
+                                <p role="status" className="mt-3 animate-fade-up text-center text-sm text-slate-600">
+                                    Opening the payment page. This can take up to a minute, so please keep this page open.
+                                </p>
+                            )}
+                            {total > 0 && gateway && (
                                 <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
                                     <Lock className="size-3.5" />
-                                    You pay on the secure page of Dgepay.
+                                    You pay on the secure page of {gateway.label}.
                                 </p>
                             )}
                             <p className="mt-4 border-t border-slate-100 pt-4 text-center text-sm text-slate-500">

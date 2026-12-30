@@ -81,13 +81,13 @@ function SubscriptionCard({ subscription }: { subscription: CurrentSubscription 
 export default function UserDashboard({ account, subscription, orders }: UserDashboardProps) {
     return (
         <PanelLayout
-            title="Dashboard"
+            title="My Package"
             heading={`Hello, ${account.name}`}
             description="Your MyBDTV account."
             action={
-                <Link href="/channels" className={buttonClass('secondary')}>
+                <Link href="/user/live" className={buttonClass('secondary')}>
                     <Tv className="size-4" />
-                    Browse channels
+                    Watch live TV
                 </Link>
             }
         >

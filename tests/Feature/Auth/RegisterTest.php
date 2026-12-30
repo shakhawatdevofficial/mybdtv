@@ -31,7 +31,7 @@ class RegisterTest extends TestCase
     public function test_visitor_can_register_and_is_signed_in(): void
     {
         $this->post('/register', $this->details(['email' => 'New@Example.com', 'phone' => '+8801812345678']))
-            ->assertRedirect('/user/dashboard');
+            ->assertRedirect('/user/live');
 
         $user = User::query()->sole();
         $this->assertAuthenticatedAs($user);

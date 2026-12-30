@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { ArrowRight, Crown, Smartphone, Tv, Users } from 'lucide-react';
+import { ArrowRight, Check, Crown, Smartphone, Tv, Users } from 'lucide-react';
 import { formatMonths } from '@/lib/format-months';
 import type { PublicPackage } from '@/types';
 
@@ -38,6 +38,16 @@ function PackageCard({ item }: { item: PublicPackage }) {
                     {item.device_count} {item.device_count === 1 ? 'Device' : 'Devices'}
                 </li>
             </ul>
+            {item.features.length > 0 && (
+                <ul className="mb-5 space-y-2 text-[13px] leading-5 text-slate-700">
+                    {item.features.map((feature) => (
+                        <li key={feature} className="flex gap-2">
+                            <Check className="mt-0.5 size-4 shrink-0 text-green-700" strokeWidth={2.5} />
+                            <span className="min-w-0 break-words">{feature}</span>
+                        </li>
+                    ))}
+                </ul>
+            )}
             <Link
                 href={`/checkout/${item.slug}`}
                 className={`mt-auto flex items-center justify-center gap-2 rounded-full text-sm font-semibold transition ${

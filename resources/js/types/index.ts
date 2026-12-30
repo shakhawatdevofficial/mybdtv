@@ -50,6 +50,7 @@ export interface ChannelData {
     category_name?: string;
     pricing: 'free' | 'paid';
     pricing_label: string;
+    packages?: { id: number; name: string }[];
     is_active: boolean;
     is_featured: boolean;
     sort_order: number;
@@ -66,13 +67,33 @@ export interface PackageData {
     months: number;
     channel_count: number;
     device_count: number;
+    features: string[];
     is_active: boolean;
     is_featured: boolean;
     sort_order: number;
 }
 
 /** The parts of a channel, category and package that visitors receive. */
-export type PublicChannel = Pick<ChannelData, 'id' | 'name' | 'logo_url'>;
+export type PublicChannel = Pick<ChannelData, 'id' | 'name' | 'logo_url'> & { is_paid: boolean };
+
+/** Matches App\Support\LiveChannels. */
+export interface LiveChannel extends PublicChannel {
+    category_id: number;
+}
+
+export interface LiveCategory {
+    id: number;
+    name: string;
+}
+
+/** The channel in the player. Without a streaming URL, the viewer first needs one of the packages. */
+export interface WatchedChannel extends PublicChannel {
+    category_id: number;
+    category_name: string;
+    stream_url: string | null;
+    packages: Pick<PackageData, 'name' | 'slug' | 'price' | 'months'>[];
+}
+
 export type PublicCategory = Pick<ChannelCategoryData, 'name' | 'slug' | 'image_url'>;
 export type PublicPackage = Omit<PackageData, 'is_active' | 'sort_order'>;
 
@@ -104,7 +125,7 @@ export interface OrderData {
     ordered_at: string;
     paid_at: string | null;
     customer: { name: string; email: string; phone: string };
-    payment?: { transaction_id: string; gateway_number: string | null; method: string | null } | null;
+    payment?: { gateway: string; transaction_id: string; gateway_number: string | null; method: string | null } | null;
     subscription?: SubscriptionData | null;
 }
 
